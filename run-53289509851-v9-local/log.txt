@@ -1,0 +1,425 @@
+=== deploy
+Unable to find image 'node:22-bookworm-slim' locally
+22-bookworm-slim: Pulling from library/node
+4f533ded4139: Pulling fs layer
+a76610da9493: Pulling fs layer
+3a21b1da1e87: Pulling fs layer
+9fb583cfce91: Pulling fs layer
+08f88a020ab2: Pulling fs layer
+9fb583cfce91: Waiting
+08f88a020ab2: Waiting
+a76610da9493: Verifying Checksum
+a76610da9493: Download complete
+4f533ded4139: Verifying Checksum
+4f533ded4139: Download complete
+3a21b1da1e87: Verifying Checksum
+3a21b1da1e87: Download complete
+9fb583cfce91: Verifying Checksum
+9fb583cfce91: Download complete
+08f88a020ab2: Verifying Checksum
+08f88a020ab2: Download complete
+4f533ded4139: Pull complete
+a76610da9493: Pull complete
+3a21b1da1e87: Pull complete
+9fb583cfce91: Pull complete
+08f88a020ab2: Pull complete
+Digest: sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+Status: Downloaded newer image for node:22-bookworm-slim
+11:16:28 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 1000000.0 LTH
+11:16:28 1. Deploy
+11:16:28    PoseidonT3: 0xda52b25ddB0e3B9CC393b0690Ac62245Ac772527  (block 1, gas 65399103)
+11:16:29    WithdrawVerifier: 0x11B57FE348584f042E436c6Bf7c3c3deF171de49  (block 2, gas 13038473)
+11:16:29    DiscloseVerifier: 0x1294b86822ff4976BfE136cB06CF43eC7FCF2574  (block 3, gas 13097241)
+11:16:29    Pool100: 0xA6E41fFD769491a42A6e5Ce453259b93983a22EF  (block 4, gas 21734667)
+11:16:29    Pool50: 0xe1080224B632A93951A7CFA33EeEa9Fd81558b5e  (block 5, gas 21742667)
+11:16:30    Pool10: 0x7E32b54800705876d3b5cFbc7d9c226a211F7C1a  (block 6, gas 21702655)
+11:16:30    Pool1: 0x525c2aBA45F66987217323E8a05EA400C65D06DC  (block 7, gas 21694655)
+11:16:30    Router: 0x85D9a8a4bd77b9b5559c1B7FCb8eC9635922Ed49  (block 8, gas 21493972)
+11:16:30 2. Checks
+11:16:30    ✔ pool 100: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+11:16:30    ✔ pool 50: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+11:16:30    ✔ pool 10: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+11:16:30    ✔ pool 1: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+11:16:30    ✔ router: native coin
+11:16:30    ✔ router: pool 0 and denomination 100
+11:16:30    ✔ router: pool 1 and denomination 50
+11:16:30    ✔ router: pool 2 and denomination 10
+11:16:30    ✔ router: pool 3 and denomination 1
+11:16:30    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+11:16:30    downloading withdraw_v3/withdraw_v3.wasm
+11:16:31    downloading withdraw_v3/withdraw_v3_final.zkey
+11:16:32    ✔ withdraw verifier accepts a real withdraw_v3 proof
+11:16:32    ✔ withdraw verifier rejects the same proof for another recipient
+11:16:32    downloading disclose/disclose.wasm
+11:16:32    downloading disclose/disclose_final.zkey
+11:16:32    ✔ disclosure verifier accepts a real disclose proof
+11:16:32 3. Public deployment entry
+11:16:32 Written /latheon/out/latheon-deployments.json
+=== deploy-v8
+11:16:35 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999999.981108 LTH
+11:16:35 Guardian: TimelockController, delay 60 s, proposer and executor 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E
+11:16:35 1. Deploy V8
+11:16:35    WithdrawVerifierV6: 0x4A2bA922052bA54e29c5417bC979Daaf7D5Fe4f4  (block 9, gas 13659438)
+11:16:36    DiscloseVerifierV2: 0x4Af567288e68caD4aA93A272fe6139Ca53859C70  (block 10, gas 12982473)
+11:16:36    DiscloseLinkVerifier: 0x3DF948c956e14175f43670407d5796b95Bb219D8  (block 11, gas 14326662)
+11:16:36    TimelockV8: 0x75E0E92A79880Bd81A69F72983D03c75e2B33dC8  (block 12, gas 36973936)
+11:16:36    PoolV8_100: 0xF5FfD11A55AFD39377411Ab9856474D2a7Cb697e  (block 13, gas 30164037)
+11:16:37    PoolV8_50: 0x408Da76E87511429485C32E4Ad647DD14823Fdc4  (block 14, gas 30156037)
+11:16:37    PoolV8_10: 0xDB2D15a3EB70C347E0D2C2c7861cAFb946baAb48  (block 15, gas 30156025)
+11:16:37    PoolV8_1: 0xA39FFA43ebA037D67a0f4fe91956038ABA0CA386  (block 16, gas 30108025)
+11:16:37    RouterV8: 0xdB3F4Ecb0298238a19eC5AFD087C6d9dF8041919  (block 17, gas 23843915)
+11:16:37 2. Checks
+11:16:37    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:37    ✔ pool 100: the empty tree's root is known
+11:16:37    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:37    ✔ pool 50: the empty tree's root is known
+11:16:37    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:37    ✔ pool 10: the empty tree's root is known
+11:16:38    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:38    ✔ pool 1: the empty tree's root is known
+11:16:38    ✔ timelock: delay 60 s, deployer is proposer and executor, nobody holds the admin role but the timelock itself
+11:16:38    ✔ router: native coin
+11:16:38    ✔ router: pool 0 and denomination 100
+11:16:38    ✔ router: pool 1 and denomination 50
+11:16:38    ✔ router: pool 2 and denomination 10
+11:16:38    ✔ router: pool 3 and denomination 1
+11:16:38    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+11:16:38    ✔ pool computes extDataHash as the SDK does
+11:16:38    downloading withdraw_v6/withdraw_v6.wasm
+11:16:38    downloading withdraw_v6/withdraw_v6_final.zkey
+11:16:40    ✔ withdraw verifier V6 accepts a real withdraw_v6 proof
+11:16:40    ✔ … and rejects it for another pool (ctx of the 50 pool)
+11:16:40    ✔ … and rejects it for another recipient
+11:16:40    ✔ … and rejects it for another fee
+11:16:40    downloading disclose_v2/disclose_v2.wasm
+11:16:40    downloading disclose_v2/disclose_v2_final.zkey
+11:16:40    ✔ disclosure verifier V2 accepts a real disclose_v2 proof
+11:16:40    ✔ … and rejects it for another auditor code
+11:16:40    downloading disclose_link/disclose_link.wasm
+11:16:40    downloading disclose_link/disclose_link_final.zkey
+11:16:41    ✔ disclose_link verifier accepts a real proof; its nullifier equals the withdrawal's
+11:16:41    ✔ … and rejects it for another pool
+11:16:41 3. Public V8 entry (separate file; the demo entry is unchanged)
+11:16:41 Written /latheon/out/latheon-deployments-v8.json
+=== deploy-v81
+11:16:44 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999999.9603464 LTH
+11:16:44 Guardian: the V8 TimelockController 0x75E0E92A79880Bd81A69F72983D03c75e2B33dC8
+11:16:44 1. Deploy V8.1
+11:16:44    WithdrawVerifierV7: 0x1B9CbDC65a7BebB0bE7F18d93A1896ea1FD46d7A  (block 18, gas 13579210)
+11:16:44    DiscloseLinkVerifierV2: 0x47Cec0749BD110bc11F9577a70061202b1b6C034  (block 19, gas 14318386)
+11:16:44    PoolV81_100: 0x841118047F42754332d0Ad4db8a2893761dD7F5d  (block 20, gas 31279096)
+11:16:45    PoolV81_50: 0xC2C0c3398915A2d2E9C33C186AbFEF3192Ee25E8  (block 21, gas 31255096)
+11:16:45    PoolV81_10: 0x8e1308925a26cb5cF400afb402d67B3523473379  (block 22, gas 31231084)
+11:16:45    PoolV81_1: 0xCe5303b8e8BFCa9d1857976F300fb29928522c6F  (block 23, gas 31271084)
+11:16:45    RouterV81: 0x84401CD7AbBeBB22ACb7aF2beCfd9bE56C30bcf1  (block 24, gas 23867991)
+11:16:45 2. Checks
+11:16:45    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:45    ✔ pool 100: the empty tree's root is known
+11:16:45    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:45    ✔ pool 50: the empty tree's root is known
+11:16:46    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:46    ✔ pool 10: the empty tree's root is known
+11:16:46    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+11:16:46    ✔ pool 1: the empty tree's root is known
+11:16:46    ✔ router: native coin
+11:16:46    ✔ router: pool 0 and denomination 100
+11:16:46    ✔ router: pool 1 and denomination 50
+11:16:46    ✔ router: pool 2 and denomination 10
+11:16:46    ✔ router: pool 3 and denomination 1
+11:16:46    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+11:16:46    ✔ pool computes extDataHash as the SDK does
+11:16:46    downloading withdraw_v7/withdraw_v7.wasm
+11:16:46    downloading withdraw_v7/withdraw_v7_final.zkey
+11:16:48    ✔ the V8.1 nullifier differs from the V8 formula (it depends on viewKey)
+11:16:48    ✔ withdraw verifier V7 accepts a real withdraw_v7 proof
+11:16:48    ✔ … and the V8 verifier (V6) rejects it
+11:16:48    ✔ … and rejects it for another pool (ctx of the 50 pool)
+11:16:48    ✔ … and rejects it for another recipient
+11:16:48    ✔ … and rejects it for another fee
+11:16:48    downloading disclose_link_v2/disclose_link_v2.wasm
+11:16:48    downloading disclose_link_v2/disclose_link_v2_final.zkey
+11:16:48    ✔ disclose_link_v2 verifier accepts a real proof; its nullifier equals the withdrawal's
+11:16:48    ✔ … and rejects it for another pool
+11:16:48 3. Public V8.1 entry (separate file; the demo entry is unchanged)
+11:16:48 Written /latheon/out/latheon-deployments-v81.json
+=== deploy-v81-pools
+11:16:51 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999999.943952 LTH
+11:16:51 1. Deploy: 5 new pools, the router over 9 pools, the pay router
+11:16:51    PoolV81_10000: 0x1D55838a9EC169488D360783D65e6CD985007b72  (block 25, gas 31303108)
+11:16:52    PoolV81_5000: 0x79b994D378518EAe46917Aa19F05cE6545fAAc26  (block 26, gas 31295108)
+11:16:52    PoolV81_1000: 0xd9bF5428C4a93aA2DEdd0161F299071b9D1FEc0a  (block 27, gas 31255096)
+11:16:52    PoolV81_500: 0xD92773693917F0fF664f85c3cB698c33420947ff  (block 28, gas 31295096)
+11:16:52    PoolV81_5: 0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D  (block 29, gas 31239084)
+11:16:53    RouterV81x9: 0x7AF2571dC86B7608DDc6AcfBf01B2BE6F0EfC244  (block 30, gas 27151294)
+11:16:53    PayRouterV3: 0x5f9f988cE4d2DcDcf57790548682728BaAeA8943  (block 31, gas 20343968)
+11:16:53 2. Checks
+11:16:53    ✔ pool 10000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+11:16:53    ✔ pool 5000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+11:16:53    ✔ pool 1000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+11:16:53    ✔ pool 500: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+11:16:53    ✔ pool 100: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+11:16:53    ✔ pool 50: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+11:16:53    ✔ pool 10: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+11:16:53    ✔ pool 5: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+11:16:53    ✔ pool 1: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+11:16:53    ✔ router: 9 pools, 32 notes per deposit, 16 per withdrawMany
+11:16:53    ✔ router and pay router: pool 0 is 10000 LTH
+11:16:53    ✔ router and pay router: pool 1 is 5000 LTH
+11:16:53    ✔ router and pay router: pool 2 is 1000 LTH
+11:16:53    ✔ router and pay router: pool 3 is 500 LTH
+11:16:53    ✔ router and pay router: pool 4 is 100 LTH
+11:16:53    ✔ router and pay router: pool 5 is 50 LTH
+11:16:53    ✔ router and pay router: pool 6 is 10 LTH
+11:16:54    ✔ router and pay router: pool 7 is 5 LTH
+11:16:54    ✔ router and pay router: pool 8 is 1 LTH
+11:16:54    ✔ router: 16666 LTH splits into one note of each pool
+11:16:54    ✔ pay router: works over the new router
+11:16:54 3. Public V8.1 entry
+11:16:54 Written /latheon/out/latheon-deployments-v81.json
+=== ArbOS 61 and the prices of the test chain
+ArbOS 61, nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+=== with it the same transaction goes through
+accepted
+=== plan, without a key
+11:17:02 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 15 of 15 contracts to install, then a first note into every pool (66666 LTH, which stay in the pools)
+11:17:02 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E has 999999.918248 LTH, needs about 66716.0: enough
+=== deploy, continued after it was stopped
+11:17:11 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 8 of 15 contracts to install, then a first note into every pool (66666 LTH, which stay in the pools)
+11:17:11 deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, 999997.264088 LTH
+11:17:11 1. Contracts
+11:17:11    verifier: 0xd01207dD6Eb9359F7572f658de0CB4eC98858Da5, already there
+11:17:11    registry: 0xFb8c3906979fA82ed9E9E18c3Ee21995761a13E7, already there
+11:17:11    pool-50000: 0x4De74F7B2a30a1Ee39b374f6F11859c334234A79, already there
+11:17:11    pool-10000: 0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c, already there
+11:17:11    pool-5000: 0x05d25474A141659BaA4497Afa7fa4a6932632A5a, already there
+11:17:11    pool-1000: 0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA, already there
+11:17:11    pool-500: 0x0702AA6Ec5fbC66a4CcdDaaa9B29CB667F6528e3, already there
+11:17:11    pool-100: 0x858c481353E5CD7485c35FcEc35b2c9150218d93  (gas 5,342,283 and 3,832,960,000 for data)
+11:17:12    pool-50: 0xD542490eBA60E4B4d28d23c5B392b1607438F3cc  (gas 5,342,283 and 3,832,960,000 for data)
+11:17:12    pool-10: 0x663e903Ff15A0e911258cEA2116b2071e80fED68  (gas 5,342,267 and 3,832,800,000 for data)
+11:17:12    pool-5: 0xED7EC2d4d4d9a6a702769679FB5A36f55EBf197B  (gas 5,342,267 and 3,832,800,000 for data)
+11:17:12    pool-1: 0x9268bB5C5f6403Ff02A89DCFf7ddBb07ff046F99  (gas 5,342,267 and 3,832,800,000 for data)
+11:17:13    router: 0x22963655Fe6EbbfA46400E9F01012E54bAE543c4  (gas 2,126,834 and 1,408,960,000 for data)
+11:17:13    router: activated (gas 3,418,670)
+11:17:13    pay: 0xACCa32fcCaf3220c1A3a31F7a5f879C231320642  (gas 2,078,874 and 1,373,440,000 for data)
+11:17:13    pay: activated (gas 3,389,074)
+11:17:14    mover: 0xE78b46AE59984D11A215B6F84C7de4CB111eF63C  (gas 942,467 and 385,600,000 for data)
+11:17:14 2. Checks
+11:17:14    ✔ registry: both verifiers, both proofs needed
+11:17:14    ✔ registry: changes only by the deployer and only after 7 days
+11:17:14    ✔ registry: bonds 1, 2 and 0.8 LTH; never in a single mode
+11:17:14    ✔ pool 50000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 10000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 5000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 1000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 500: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 100: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 50: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 10: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 5: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ pool 1: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:14    ✔ router and payment contract: the same ten pools in the same order
+11:17:14    ✔ mover: 13 old pools, this router
+11:17:14    ✔ the deployer cannot pause a pool past the timelock
+11:17:14    ✔ a stranger cannot propose a change
+11:17:14 3. A first note in every pool
+11:17:15    66666 LTH in ten notes, 0xfb75abb534fe9c66385ff1a9e7982a7a6bfa4c42f05b5801bec771670494790e (gas 24,159,202)
+11:17:15    ✔ no pool is empty
+11:17:15    ✔ both trees of every pool are what this computer computes
+11:17:15 Written /out/latheon-deployments-v9.json
+11:17:15 V9 is installed. Next: the relayer (v9-cmd.sh relayer-init, relayer-fund, relayer-setup).
+=== deploy again changes nothing
+11:17:18 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 0 of 15 contracts to install
+11:17:18 deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, 933329.008184 LTH
+11:17:18 1. Contracts
+11:17:18    verifier: 0xd01207dD6Eb9359F7572f658de0CB4eC98858Da5, already there
+11:17:18    registry: 0xFb8c3906979fA82ed9E9E18c3Ee21995761a13E7, already there
+11:17:18    pool-50000: 0x4De74F7B2a30a1Ee39b374f6F11859c334234A79, already there
+11:17:18    pool-10000: 0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c, already there
+11:17:18    pool-5000: 0x05d25474A141659BaA4497Afa7fa4a6932632A5a, already there
+11:17:18    pool-1000: 0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA, already there
+11:17:18    pool-500: 0x0702AA6Ec5fbC66a4CcdDaaa9B29CB667F6528e3, already there
+11:17:18    pool-100: 0x858c481353E5CD7485c35FcEc35b2c9150218d93, already there
+11:17:18    pool-50: 0xD542490eBA60E4B4d28d23c5B392b1607438F3cc, already there
+11:17:18    pool-10: 0x663e903Ff15A0e911258cEA2116b2071e80fED68, already there
+11:17:18    pool-5: 0xED7EC2d4d4d9a6a702769679FB5A36f55EBf197B, already there
+11:17:18    pool-1: 0x9268bB5C5f6403Ff02A89DCFf7ddBb07ff046F99, already there
+11:17:18    router: 0x22963655Fe6EbbfA46400E9F01012E54bAE543c4, already there
+11:17:18    pay: 0xACCa32fcCaf3220c1A3a31F7a5f879C231320642, already there
+11:17:18    mover: 0xE78b46AE59984D11A215B6F84C7de4CB111eF63C, already there
+11:17:18 2. Checks
+11:17:18    ✔ registry: both verifiers, both proofs needed
+11:17:18    ✔ registry: changes only by the deployer and only after 7 days
+11:17:18    ✔ registry: bonds 1, 2 and 0.8 LTH; never in a single mode
+11:17:18    ✔ pool 50000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 10000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 5000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 1000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 500: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 100: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 50: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 10: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 5: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ pool 1: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+11:17:18    ✔ router and payment contract: the same ten pools in the same order
+11:17:18    ✔ mover: 13 old pools, this router
+11:17:18    ✔ the deployer cannot pause a pool past the timelock
+11:17:18    ✔ a stranger cannot propose a change
+11:17:18 3. A first note in every pool
+11:17:19    ✔ no pool is empty
+11:17:19    ✔ both trees of every pool are what this computer computes
+11:17:19 Written /out/latheon-deployments-v9.json
+11:17:19 V9 is installed. Next: the relayer (v9-cmd.sh relayer-init, relayer-fund, relayer-setup).
+=== relayer-v9 and the proxy start before there is a key
+time="2027-01-02T11:18:47Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-02T11:18:47Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+ Container latheon-testnet-relayer-v9-1  Creating
+ Container latheon-testnet-caddy-1  Running
+ Container latheon-testnet-relayer-v9-1  Created
+ Container latheon-testnet-relayer-v9-1  Starting
+ Container latheon-testnet-relayer-v9-1  Started
+=== relayer-init
+created /secret/relayer.key (keep it private)
+V9's relayer: 0x5937c989a21D85021fD989aC0f28940242b4bbaa
+=== relayer-plan
+ 50000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+ 10000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+  5000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+  1000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+   500: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+   100: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+    50: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+    10: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+     5: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+     1: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0, not registered
+address 0x5937c989a21D85021fD989aC0f28940242b4bbaa: 0.0 LTH
+setup would put 460800.0 LTH into the pools and keep 200.0 for gas; still to send to the relayer: 461000.0 LTH
+=== relayer-fund
+sent 461000.0 LTH, 0xd3e3bbac417b88175ebe3b872eeacfb0165dc2a554372bc829d100b9011beabb; the relayer has 461000.0 LTH
+=== relayer-setup
+11:19:08 pool 50000: ready
+11:19:09 pool 10000: ready
+11:19:10 pool 5000: ready
+11:19:11 pool 1000: ready
+11:19:12 pool 500: ready
+11:19:13 pool 100: ready
+11:19:14 pool 50: ready
+11:19:15 pool 10: ready
+11:19:16 pool 5: ready
+11:19:17 pool 1: ready
+ 50000: vault 100000.0, on its way back 0.0, stake 1000.0, locked 0.0
+ 10000: vault 50000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  5000: vault 30000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  1000: vault 250000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   500: vault 10000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   100: vault 6000.0, on its way back 0.0, stake 1000.0, locked 0.0
+    50: vault 3000.0, on its way back 0.0, stake 1000.0, locked 0.0
+    10: vault 1000.0, on its way back 0.0, stake 1000.0, locked 0.0
+     5: vault 500.0, on its way back 0.0, stake 1000.0, locked 0.0
+     1: vault 300.0, on its way back 0.0, stake 1000.0, locked 0.0
+address 0x5937c989a21D85021fD989aC0f28940242b4bbaa: 199.8887476173 LTH
+=== the service restarts with its key
+time="2027-01-02T11:19:18Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-02T11:19:18Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+ Container latheon-testnet-relayer-v9-1  Restarting
+ Container latheon-testnet-relayer-v9-1  Started
+=== setup again sends nothing more
+ 50000: vault 100000.0, on its way back 0.0, stake 1000.0, locked 0.0
+ 10000: vault 50000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  5000: vault 30000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  1000: vault 250000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   500: vault 10000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   100: vault 6000.0, on its way back 0.0, stake 1000.0, locked 0.0
+    50: vault 3000.0, on its way back 0.0, stake 1000.0, locked 0.0
+    10: vault 1000.0, on its way back 0.0, stake 1000.0, locked 0.0
+     5: vault 500.0, on its way back 0.0, stake 1000.0, locked 0.0
+     1: vault 300.0, on its way back 0.0, stake 1000.0, locked 0.0
+address 0x5937c989a21D85021fD989aC0f28940242b4bbaa: 199.8887476173 LTH
+setup would put 0.0 LTH into the pools and keep 200.0 for gas; still to send to the relayer: 0.1112523827 LTH
+=== smoke
+   ✔ the relayer serves these contracts   https://explorer.localhost/relay9/api
+11:19:38 1. A deposit and a payment
+     0x06196cac8c134c60c55bd31258b31a25782f347ca902f3371663ed2d40e72e21  gas 5,526,075 and 98,720,000 for data, 0.0104246075 LTH
+   ✔ 161 deposited, found in four notes
+11:19:39 downloading withdraw_v7
+     0x7d761a331b47e6e8795bd56a5e060d021b32b17a473312da81a8f2a97d265ab5  gas 11,313,549 and 168,800,000 for data, 0.0180113549 LTH, 4821 ms
+   ✔ the shop sees 37, the buyer has 124
+   ✔ the same order cannot be paid again
+   ✔ the buyer proves the payment to one checker
+11:19:46 2. A refund
+     0xa2647f098801173966c6578956f035f25e0b5867e9da313fd5357e5ecdb3fd15  gas 8,388,914 and 142,240,000 for data, 0.0150628914 LTH
+   ✔ 17 came back
+11:19:50 3. Out of the pools
+     0x9497257cb18ff0528acc6e97cfffa8f4bb3cd0e02f6ac79335cdd58da7878412  gas 326,377 and 50,240,000 for data, 0.0050566377 LTH
+   ✔ 50 at an address that never had a coin
+     0xba02cd5d457569d9d0f10706f5ac2a78c0a3c033be558eda56681603840b9fa8  gas 2,491,860 and 9,582,720,000 for data, 0.958521186 LTH
+   ✔ 50 without any relayer
+11:19:56    the largest note, there and back
+     0x63fce009eb88f33093d569d8a0d7df00418c008c087380f758ad67feaecf260b  gas 360,564 and 50,240,000 for data, 0.0050600564 LTH
+   ✔ 50,000 in one note at a new address, to the last unit
+   ✔ and back to the deployer, 1 LTH left for the fee
+11:19:58 4. From V8.1 and V8
+     0x92ab85234dd4050d8862da646c146f3f81fd374dae3f259329b565368c932277  gas 5,033,017 and 241,280,000 for data, 0.0246313017 LTH
+   ✔ 16 moved from V8.1, the old key is empty
+11:20:03 downloading withdraw_v6
+     0x1da46030ab6405e6a7a5692742818fbd52c74551b3d8ee8b63b75da22e51d6df  gas 3,521,729 and 178,880,000 for data, 0.0182401729 LTH
+   ✔ 11 moved from V8, the old key is empty
+11:20:05 5. Somebody objects to an honest payment
+   ✔ a payment of the relayer that can still be challenged
+     0x6ab5bec6b0f0ca95d6174b92745e533187dd934a9059e75b268413edd9dba5af  gas 175,129 and 53,280,000 for data, 0.0053455129 LTH
+   ✔ the relayer defended it by itself with the whole proof   30 s
+     0xb63b81633650738c8e7d12e9ae8eb10f7d60673d220cba7d232181dad2169c8a  gas 2,451,491 and 9,819,520,000 for data, 0.9821971491 LTH
+   ✔ no contract keeps a coin
+11:20:35 All checks passed
+=== relayer-status
+ 50000: vault 50000.0, on its way back 50000.0, stake 1000.0, locked 2.0
+ 10000: vault 50000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  5000: vault 30000.0, on its way back 0.0, stake 1000.0, locked 0.0
+  1000: vault 250000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   500: vault 10000.0, on its way back 0.0, stake 1000.0, locked 0.0
+   100: vault 5900.0, on its way back 100.0, stake 1000.0, locked 2.0
+    50: vault 2900.0, on its way back 100.0, stake 1000.0, locked 4.0
+    10: vault 980.0, on its way back 20.0, stake 1000.0, locked 4.0
+     5: vault 500.0, on its way back 0.0, stake 1000.0, locked 0.0
+     1: vault 300.0, on its way back 0.0, stake 1000.0, locked 0.0
+address 0x5937c989a21D85021fD989aC0f28940242b4bbaa: 199.8123396049 LTH
+=== V8.1 works as before
+11:20:43 Deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 472138.0214304951 LTH
+11:20:43 1. Router deposit of 6 LTH
+11:20:43    ✔ router deposit 6 LTH (2 notes): gas 48149211 (execution 1749211)  https://explorer.localhost/tx/0xac4b8a989bf01491d4f58f0e7383cdebbfee5d232bf05e99f3ce479cf3ef1aba
+11:20:43 2. A QR payment: price 2 LTH from the 5 note, change 3 LTH
+11:20:43    ✔ pay router: orderRefOf() equals the reference formula
+11:20:44    ✔ the same payment with a lower price is refused
+11:20:45    ✔ QR payment 2 LTH from a 5 note: gas 128721771 (execution 2641771)  https://explorer.localhost/tx/0xd5c481cb2268b729ee83409f85ee5a997e217392f0fb3e911a03d2d65713f058
+11:20:45    ✔ the shop received exactly 2 LTH; the pay router holds nothing
+11:20:46    ✔ withdraw one change note: gas 96786066 (execution 306066)  https://explorer.localhost/tx/0x1791f456bfd4e1d4d537733576425023ca3d5dc0f255a7f62bd9c38d7c9b26cb
+11:20:46    ✔ the change is real money: 1 LTH withdrawn to an empty address
+11:20:46 3. Skipped (SMOKE_BIG=no): the larger pools were NOT tested with real money
+11:20:46    ✔ the router holds nothing
+11:20:46 All checks passed. Written /latheon/out/latheon-smoke-v81-pools.json
+=== test wallets: 30, then 45
+11:20:49 0 test wallets ready, 30 deposits to make
+11:20:56 30 test wallets of 1000 LTH, 7 s, 0.1622294264 LTH of gas
+=== test wallets: 15 more
+11:21:00 30 test wallets ready, 15 deposits to make
+11:21:04 45 test wallets of 1000 LTH, 4 s, 0.0812610337 LTH of gas
+=== a visitor's first minute
+ok: status {"enabled":true,"amount":1000,"left":45,"last24h":0,"dailyCap":200,"perIpDay":3}
+ok: three wallets, the fourth is refused You have already taken test wallets today. Come back tomorrow.
+moved to the visitor's own key in 2427 ms
+moved to the visitor's own key in 1946 ms
+moved to the visitor's own key in 2222 ms
+ok: 3000 LTH under a key the server does not know 3000
+ok: the first payment 
+=== relayer-unfund
+ 50000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+ 10000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+  5000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+  1000: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+   500: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+   100: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+    50: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+    10: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+     5: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+     1: vault 0.0, on its way back 0.0, stake 0.0, locked 0.0
+address 0x5937c989a21D85021fD989aC0f28940242b4bbaa: 460999.6752036132 LTH
