@@ -21,6 +21,10 @@ const MIN_BATCH_POSTER_ETH = 0.005, MIN_VALIDATOR_ETH = 0.003, MIN_DEPLOYER_ETH 
 const pub = JSON.parse(fs.readFileSync(CHAIN_JSON, 'utf8'));
 const core = pub.coreContracts;
 const lat = fs.existsSync(LATHEON_JSON) ? JSON.parse(fs.readFileSync(LATHEON_JSON, 'utf8')) : null;
+// V8 (deploy-v8 writes its own file next to the V7 one); its pools and router are listed first, as the current generation
+const LATHEON_JSON_V8 = process.env.LATHEON_JSON_V8 || LATHEON_JSON.replace(/latheon-deployments\.json$/, 'latheon-deployments-v8.json');
+const lat8 = fs.existsSync(LATHEON_JSON_V8) ? JSON.parse(fs.readFileSync(LATHEON_JSON_V8, 'utf8')) : null;
+const gen = (x, dflt) => String(x.version || dflt).replace(/-native$/, '');
 let faucet = null;
 try { faucet = privateKeyToAccount(fs.readFileSync(FAUCET_KEY_FILE, 'utf8').trim()).address; } catch { /* not initialised */ }
 
@@ -105,21 +109,25 @@ if (inBridge !== undefined) console.log(`    locked in the chain's bridge ${fmt(
 
 const rows = [['deployer', pub.deployer]];
 if (faucet) rows.push(['faucet', faucet]); else console.log('  faucet: no key yet (./faucet-cmd.sh init)');
-if (lat) {
-  for (const p of lat.pools || []) rows.push([`pool ${p.amount}`, p.address]);
-  for (const r of lat.routers || []) rows.push(['router', r.address]);
-}
+const allPools = [...((lat8 && lat8.pools) || []).map((p) => ({ ...p, g: gen(p, 'v8') })), ...((lat && lat.pools) || []).map((p) => ({ ...p, g: gen(p, '?') }))];
+const allRouters = [...((lat8 && lat8.routers) || []).map((r) => ({ ...r, g: gen(r, 'v8') })), ...((lat && lat.routers) || []).map((r) => ({ ...r, g: gen(r, '?') }))];
+for (const p of allPools) rows.push([`${p.g} pool ${p.amount}`, p.address]);
+for (const r of allRouters) rows.push([`${r.g} router`, r.address]);
 console.log('  on the chain (native coin):');
 for (const [label, addr] of rows) {
   const b = await get(`${label} LTH`, () => l3.getBalance({ address: addr }));
   if (b === undefined) continue;
-  console.log(`    ${label.padEnd(10)} ${addr}  ${fmt(b, 4)} LTH`);
+  console.log(`    ${label.padEnd(14)} ${addr}  ${fmt(b, 4)} LTH`);
   if (label === 'faucet' && Number(formatEther(b)) < MIN_FAUCET_LTH) warnings.push(`the faucet has ${fmt(b, 2)} LTH (below ${MIN_FAUCET_LTH})`);
 }
-if (lat) {
-  const poolsLth = await Promise.all((lat.pools || []).map((p) => get(`pool ${p.amount}`, () => l3.getBalance({ address: p.address }))));
-  const total = poolsLth.reduce((s, b) => s + (b || 0n), 0n);
-  console.log(`    (shielded in the four pools together: ${fmt(total, 4)} LTH)`);
+if (allPools.length) {
+  const byGen = new Map();
+  for (const p of allPools) {
+    const b = await get(`${p.g} pool ${p.amount}`, () => l3.getBalance({ address: p.address }));
+    byGen.set(p.g, (byGen.get(p.g) || 0n) + (b || 0n));
+  }
+  console.log(`    (shielded, by generation: ${[...byGen].map(([g, t]) => `${g} ${fmt(t, 4)} LTH`).join(', ')})`);
+  if (!lat8) warnings.push('no V8 deployment file next to the V7 one (latheon-deployments-v8.json)');
 }
 
 console.log(warnings.length ? `\nWARNINGS:\n${warnings.map((w) => `  - ${w}`).join('\n')}` : '\nNo warnings from the chain checks.');
