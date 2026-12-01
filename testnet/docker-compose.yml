@@ -11,10 +11,27 @@ x-logging: &logging
     max-file: "3"
 
 services:
+  parent-rpc:
+    logging: *logging
+    # Arbitrum Sepolia RPC proxy with failover (parent-rpc/erpc.yaml): the primary endpoint first (PARENT_RPC_PRIMARY,
+    # the paid Quicknode one on the server), free public endpoints only when it fails or rate-limits. Used by the node
+    # once chain/secret/node-config.json points at http://parent-rpc:4000/main/evm/421614 (README-RU.md). Without
+    # PARENT_RPC_PRIMARY it forwards to PARENT_RPC, so CI and fresh servers work unchanged. Host port for scripts only.
+    image: ${ERPC_IMAGE:-ghcr.io/erpc/erpc:0.5.0}
+    restart: unless-stopped
+    environment:
+      PARENT_RPC_PRIMARY: ${PARENT_RPC_PRIMARY:-${PARENT_RPC:-https://sepolia-rollup.arbitrum.io/rpc}}
+    volumes:
+      - ./parent-rpc/erpc.yaml:/erpc.yaml:ro
+    ports:
+      - "127.0.0.1:4100:4000"
+
   nitro:
     logging: *logging
     image: ${NITRO_IMAGE}
     restart: unless-stopped
+    depends_on:
+      - parent-rpc
     command: --conf.file /config/node-config.json ${NITRO_EXTRA_ARGS:-}
     volumes:
       - nitro-data:/home/user/.arbitrum
@@ -235,7 +252,8 @@ services:
       TG_BOT_TOKEN: ${TG_BOT_TOKEN:-}
       TG_CHAT_ID: ${TG_CHAT_ID:-}
       L3_RPC: http://nitro:8449
-      PARENT_RPC: ${PARENT_RPC:-https://sepolia-rollup.arbitrum.io/rpc}
+      # From inside the compose network; PARENT_RPC_INTERNAL=http://parent-rpc:4000/main/evm/421614 on the server.
+      PARENT_RPC: ${PARENT_RPC_INTERNAL:-${PARENT_RPC:-https://sepolia-rollup.arbitrum.io/rpc}}
       RPC_HOST: ${RPC_HOST}
       EXPLORER_HOST: ${EXPLORER_HOST}
     volumes:

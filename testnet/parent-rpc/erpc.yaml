@@ -1,0 +1,122 @@
+# Parent-chain (Arbitrum Sepolia) RPC proxy for the node, batch poster, validator and the operator's scripts.
+# eRPC (github.com/erpc/erpc, Apache-2.0), image pinned in docker-compose.yml.
+#
+# The node takes a single parent-chain URL (chain/secret/node-config.json, parent-chain.connection.url). It points at
+# this proxy; the proxy sends every request to the primary endpoint (PARENT_RPC_PRIMARY in .env, the paid Quicknode
+# endpoint) and moves to the free public endpoints below only when the primary fails or rate-limits (tier:fallback).
+# Each fallback endpoint was checked with ./parent-rpc/check-candidates.sh (wide eth_getLogs, state at "finalized").
+# Not usable as fallbacks: publicnode (no state at "finalized"), free Alchemy (eth_getLogs over 10 blocks), free
+# Quicknode (5 blocks).
+#
+# Inside the compose network: http://parent-rpc:4000/main/evm/421614
+# On the host (scripts with --network host): http://127.0.0.1:4100/main/evm/421614
+# Health: curl -s http://127.0.0.1:4100/main/evm/421614/healthcheck
+# Secrets: the primary URL holds an API key, so it is read from the environment (${...}), never written here.
+
+logLevel: warn
+
+server:
+  httpHostV4: "0.0.0.0"
+  httpPortV4: 4000
+  maxTimeout: 120s
+
+metrics:
+  enabled: false
+
+projects:
+  - id: main
+    networks:
+      - architecture: evm
+        evm:
+          chainId: 421614
+          # The node reads the inbox in ranges of up to thousands of blocks; split on the proxy, not in the node.
+          getLogsMaxAllowedRange: 100000
+          getLogsSplitOnError: true
+        failover:
+          # Primary first; the fallback tier only after the primary failed with a retryable error (including 429).
+          onDefaultsExhausted: true
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 90s
+            retry:
+              # Enough attempts to walk from the primary through the fallbacks within one request.
+              maxAttempts: 6
+              delay: 200ms
+            # No hedging: it would send duplicate requests to the free endpoints while the primary is healthy.
+
+    upstreams:
+      - id: primary
+        endpoint: ${PARENT_RPC_PRIMARY}
+        evm:
+          chainId: 421614
+          # The primary already serves the node's full ranges (since 5 Nov 2026); do not split them.
+          getLogsAutoSplittingRangeThreshold: 100000
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 60s
+            retry:
+              maxAttempts: 1
+
+      - id: arbitrum-public
+        endpoint: https://sepolia-rollup.arbitrum.io/rpc
+        tags: ["tier:fallback"]
+        rateLimitBudget: public-arbitrum
+        evm:
+          chainId: 421614
+          getLogsAutoSplittingRangeThreshold: 5000
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 30s
+            retry:
+              maxAttempts: 1
+
+      - id: drpc-public
+        endpoint: https://arbitrum-sepolia.drpc.org
+        tags: ["tier:fallback"]
+        rateLimitBudget: public-drpc
+        evm:
+          chainId: 421614
+          getLogsAutoSplittingRangeThreshold: 5000
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 30s
+            retry:
+              maxAttempts: 1
+
+      - id: tenderly-public
+        endpoint: https://arbitrum-sepolia.gateway.tenderly.co
+        tags: ["tier:fallback"]
+        rateLimitBudget: public-tenderly
+        evm:
+          chainId: 421614
+          getLogsAutoSplittingRangeThreshold: 5000
+        failsafe:
+          - matchMethod: "*"
+            timeout:
+              duration: 30s
+            retry:
+              maxAttempts: 1
+
+rateLimiters:
+  # One budget per free endpoint: stay well below what a public endpoint tolerates, so it does not block the server's IP.
+  # Above its budget the proxy moves on to the next endpoint instead of waiting.
+  budgets:
+    - id: public-arbitrum
+      rules:
+        - method: "*"
+          maxCount: 20
+          period: 1s
+    - id: public-drpc
+      rules:
+        - method: "*"
+          maxCount: 20
+          period: 1s
+    - id: public-tenderly
+      rules:
+        - method: "*"
+          maxCount: 20
+          period: 1s

@@ -47,6 +47,20 @@ nano .env          # RPC_HOST, EXPLORER_HOST, PARENT_RPC
 
 Скрипт можно перезапускать: готовые шаги пропускаются.
 
+## Резервный RPC Arbitrum Sepolia (parent-rpc)
+
+Узел, отправитель пакетов и валидатор принимают один адрес родительской сети. Чтобы отказ платного RPC (блокировка, 429, конец кредитов) не останавливал сеть, между ними и провайдерами стоит прокси eRPC (сервис `parent-rpc`, конфиг `parent-rpc/erpc.yaml`, образ закреплён в `docker-compose.yml`). Каждый запрос сначала идёт на основной адрес (`PARENT_RPC_PRIMARY`, платный Quicknode); на бесплатные публичные адреса из конфига (тег `tier:fallback`) прокси переходит, только если основной ответил ошибкой или 429. На каждый бесплатный адрес не больше 20 запросов в секунду, чтобы его не заблокировали по IP сервера. Узел ходит в прокси по `http://parent-rpc:4000/main/evm/421614`, бот так же (`PARENT_RPC_INTERNAL`), скрипты на хосте по `http://127.0.0.1:4100/main/evm/421614` (`PARENT_RPC`). Порт 4100 открыт только на 127.0.0.1.
+
+Проверка бесплатных кандидатов (только чтение, ключи не нужны; печатается только хост адреса):
+```bash
+./parent-rpc/check-candidates.sh
+```
+Годится, если `chain`, `logs1k`, `logs5k` и `final` равны `yes`, а `burst` близок к 30/30. В конфиг попадают только прошедшие проверку; publicnode не годится (нет состояния на `finalized`).
+
+Здоровье прокси: `curl -s http://127.0.0.1:4100/main/evm/421614/healthcheck`. Проверка конфига до запуска: `docker run --rm -v "$PWD/parent-rpc/erpc.yaml:/erpc.yaml:ro" -e PARENT_RPC_PRIMARY=https://sepolia-rollup.arbitrum.io/rpc ghcr.io/erpc/erpc:0.5.0 /erpc-server validate --config /erpc.yaml`.
+
+Откат: вернуть в `chain/secret/node-config.json` прежний адрес из резервной копии, в `.env` прежний `PARENT_RPC` и пустой `PARENT_RPC_INTERNAL`, затем `docker compose up -d nitro bot`.
+
 ## Что хранить и чего не публиковать
 
 - `chain/secret/` содержит ключи адреса публикации пакетов и валидатора и конфигурацию узла. Сделай резервную копию на ноутбук и никуда не выкладывай:
