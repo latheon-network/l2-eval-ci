@@ -4,9 +4,12 @@
 # The node takes a single parent-chain URL (chain/secret/node-config.json, parent-chain.connection.url). It points at
 # this proxy; the proxy sends every request to the primary endpoint (PARENT_RPC_PRIMARY in .env, the paid Quicknode
 # endpoint) and moves to the free public endpoints below only when the primary fails or rate-limits (tier:fallback).
-# Each fallback endpoint was checked with ./parent-rpc/check-candidates.sh (wide eth_getLogs, state at "finalized").
-# Not usable as fallbacks: publicnode (no state at "finalized"), free Alchemy (eth_getLogs over 10 blocks), free
-# Quicknode (5 blocks).
+# Each fallback endpoint was checked with ./parent-rpc/check-candidates.sh on the server (2 December 2026):
+#   sepolia-rollup.arbitrum.io: all checks pass, 30/30 in the burst;
+#   arbitrum-sepolia.gateway.tenderly.co: all checks pass, 21/30 in the burst (hence the lower budget).
+# Not usable as fallbacks: the keyless dRPC endpoint (no wide eth_getLogs, no state at "finalized"), publicnode (no
+# state at "finalized"), the public OnFinality and BlockPI endpoints (no answer), free Alchemy (eth_getLogs over 10
+# blocks), free Quicknode (5 blocks).
 #
 # Inside the compose network: http://parent-rpc:4000/main/evm/421614
 # On the host (scripts with --network host): http://127.0.0.1:4100/main/evm/421614
@@ -73,20 +76,6 @@ projects:
             retry:
               maxAttempts: 1
 
-      - id: drpc-public
-        endpoint: https://arbitrum-sepolia.drpc.org
-        tags: ["tier:fallback"]
-        rateLimitBudget: public-drpc
-        evm:
-          chainId: 421614
-          getLogsAutoSplittingRangeThreshold: 5000
-        failsafe:
-          - matchMethod: "*"
-            timeout:
-              duration: 30s
-            retry:
-              maxAttempts: 1
-
       - id: tenderly-public
         endpoint: https://arbitrum-sepolia.gateway.tenderly.co
         tags: ["tier:fallback"]
@@ -110,13 +99,8 @@ rateLimiters:
         - method: "*"
           maxCount: 20
           period: 1s
-    - id: public-drpc
-      rules:
-        - method: "*"
-          maxCount: 20
-          period: 1s
     - id: public-tenderly
       rules:
         - method: "*"
-          maxCount: 20
+          maxCount: 10
           period: 1s
