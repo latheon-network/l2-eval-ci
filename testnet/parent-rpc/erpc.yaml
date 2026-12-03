@@ -2,19 +2,21 @@
 # eRPC (github.com/erpc/erpc, Apache-2.0), image pinned in docker-compose.yml.
 #
 # The node takes a single parent-chain URL (chain/secret/node-config.json, parent-chain.connection.url). It points at
-# this proxy; the proxy sends every request to the primary endpoint (PARENT_RPC_PRIMARY in .env, the paid Quicknode
-# endpoint) and moves to the free public endpoints below only when the primary fails or rate-limits (tier:fallback).
-# Each fallback endpoint was checked with ./parent-rpc/check-candidates.sh on the server (2 December 2026):
+# this proxy. Since 3 December 2026 the free public endpoints below serve the requests first, and the paid endpoint
+# (PARENT_RPC_PRIMARY in .env, Quicknode; the variable keeps its old name) is the fallback (tier:fallback): it is
+# used only when the free endpoints fail or rate-limit, so it costs credits only then. From 2 to 3 December the order
+# was the reverse; it changed because the paid endpoint used about 430,000 credits an hour as the primary.
+# Each free endpoint was checked with ./parent-rpc/check-candidates.sh on the server (2 December 2026):
 #   sepolia-rollup.arbitrum.io: all checks pass, 30/30 in the burst;
 #   arbitrum-sepolia.gateway.tenderly.co: all checks pass, 21/30 in the burst (hence the lower budget).
-# Not usable as fallbacks: the keyless dRPC endpoint (no wide eth_getLogs, no state at "finalized"), publicnode (no
+# Not usable: the keyless dRPC endpoint (no wide eth_getLogs, no state at "finalized"), publicnode (no
 # state at "finalized"), the public OnFinality and BlockPI endpoints (no answer), free Alchemy (eth_getLogs over 10
 # blocks), free Quicknode (5 blocks).
 #
 # Inside the compose network: http://parent-rpc:4000/main/evm/421614
 # On the host (scripts with --network host): http://127.0.0.1:4100/main/evm/421614
 # Health: curl -s http://127.0.0.1:4100/main/evm/421614/healthcheck
-# Secrets: the primary URL holds an API key, so it is read from the environment (${...}), never written here.
+# Secrets: the paid URL holds an API key, so it is read from the environment (${...}), never written here.
 
 logLevel: warn
 
@@ -36,24 +38,25 @@ projects:
           getLogsMaxAllowedRange: 100000
           getLogsSplitOnError: true
         failover:
-          # Primary first; the fallback tier only after the primary failed with a retryable error (including 429).
+          # Free endpoints first; the paid fallback only after they failed with a retryable error (including 429).
           onDefaultsExhausted: true
         failsafe:
           - matchMethod: "*"
             timeout:
               duration: 90s
             retry:
-              # Enough attempts to walk from the primary through the fallbacks within one request.
+              # Enough attempts to walk through the free endpoints to the paid fallback within one request.
               maxAttempts: 6
               delay: 200ms
-            # No hedging: it would send duplicate requests to the free endpoints while the primary is healthy.
+            # No hedging: it would send duplicate requests and spend paid credits while the free endpoints are healthy.
 
     upstreams:
-      - id: primary
+      - id: paid
         endpoint: ${PARENT_RPC_PRIMARY}
+        tags: ["tier:fallback"]
         evm:
           chainId: 421614
-          # The primary already serves the node's full ranges (since 5 Nov 2026); do not split them.
+          # The paid endpoint served the node's full ranges from 5 Nov to 3 Dec 2026; do not split them.
           getLogsAutoSplittingRangeThreshold: 100000
         failsafe:
           - matchMethod: "*"
@@ -64,7 +67,6 @@ projects:
 
       - id: arbitrum-public
         endpoint: https://sepolia-rollup.arbitrum.io/rpc
-        tags: ["tier:fallback"]
         rateLimitBudget: public-arbitrum
         evm:
           chainId: 421614
@@ -78,7 +80,6 @@ projects:
 
       - id: tenderly-public
         endpoint: https://arbitrum-sepolia.gateway.tenderly.co
-        tags: ["tier:fallback"]
         rateLimitBudget: public-tenderly
         evm:
           chainId: 421614

@@ -13,10 +13,10 @@ x-logging: &logging
 services:
   parent-rpc:
     logging: *logging
-    # Arbitrum Sepolia RPC proxy with failover (parent-rpc/erpc.yaml): the primary endpoint first (PARENT_RPC_PRIMARY,
-    # the paid Quicknode one on the server), free public endpoints only when it fails or rate-limits. Used by the node
-    # once chain/secret/node-config.json points at http://parent-rpc:4000/main/evm/421614 (README-RU.md). Without
-    # PARENT_RPC_PRIMARY it forwards to PARENT_RPC, so CI and fresh servers work unchanged. Host port for scripts only.
+    # Arbitrum Sepolia RPC proxy with failover (parent-rpc/erpc.yaml): free public endpoints first, the paid endpoint
+    # (PARENT_RPC_PRIMARY, Quicknode on the server) only when they fail or rate-limit. Used by the node once
+    # chain/secret/node-config.json points at http://parent-rpc:4000/main/evm/421614 (README-RU.md). Without
+    # PARENT_RPC_PRIMARY the fallback is PARENT_RPC, so CI and fresh servers work unchanged. Host port for scripts only.
     image: ${ERPC_IMAGE:-ghcr.io/erpc/erpc:0.5.0}
     restart: unless-stopped
     environment:
