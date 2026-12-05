@@ -8,7 +8,8 @@
 #   1. nitro and parent-rpc containers are running;
 #   2. the parent-chain proxy answers and its latest Arbitrum Sepolia block is fresh (< 5 min old);
 #   3. the node log has no burst of parent-chain errors in the last 15 minutes (>= 5 lines);
-#   4. no chain block waits for a batch for more than 2 hours ("safe" lags "latest").
+#   4. no chain block waits for a batch for more than 2 hours (the last "BatchPoster: batch sent ... to=N" in the
+#      node log against the latest block; the node's "safe" tag lags posted batches, so it is not used).
 # Usage (from testnet/):
 #   ./monitor/server-check.sh            # print the checks, send nothing
 #   ./monitor/server-check.sh --alert    # cron mode: Telegram on a new or changed problem, a reminder every 2 hours
@@ -48,18 +49,18 @@ if [ "${n:-0}" -ge 5 ]; then bad "в логе узла $n ошибок чтен�
 
 # 4. blocks waiting for a batch
 latest=$(rpc "$L3" eth_blockNumber '[]' | jq -r '.result // empty' 2>/dev/null)
-safe=$(rpc "$L3" eth_getBlockByNumber '["safe",false]' | jq -r '.result.number // empty' 2>/dev/null)
+posted=$(docker compose logs nitro 2>/dev/null | grep 'BatchPoster: batch sent' | tail -1 | sed -nE 's/.* to=([0-9]+).*/\1/p')
 if [ -z "$latest" ]; then
   bad "RPC узла не отвечает ($L3)"
-elif [ -z "$safe" ]; then
-  ok "safe block not reported, batch check skipped"
-elif [ $((latest)) -gt $((safe)) ]; then
-  first=$(( safe + 1 ))
+elif [ -z "$posted" ]; then
+  ok "no 'batch sent' line in the node log (log rotated or node just started), batch check skipped"
+elif [ $((latest)) -gt "$posted" ]; then
+  first=$(( posted + 1 ))
   bts=$(rpc "$L3" eth_getBlockByNumber "[\"$(printf '0x%x' "$first")\",false]" | jq -r '.result.timestamp // empty' 2>/dev/null)
   if [ -n "$bts" ] && [ $(( now - bts )) -gt 7200 ]; then
     bad "блоки $first–$((latest)) не отправлены в Arbitrum Sepolia уже $(( (now - bts) / 3600 )) ч (пакеты не уходят)"
   else ok "blocks $first-$((latest)) waiting for a batch for less than 2 h"; fi
-else ok "all blocks batched (latest $((latest)), safe $((safe)))"; fi
+else ok "all blocks batched (latest $((latest)), last batch to $posted)"; fi
 
 # Output and alert
 [ -n "$problems" ] && status=fail || status=ok
