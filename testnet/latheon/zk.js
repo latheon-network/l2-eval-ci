@@ -74,7 +74,7 @@ async function discloseProof({ sk, vk, nonce }) {
 }
 
 // ---- V8 (circuits/latheon_v8.circom): tagged 3-input Poseidon, nullifier bound to the pool's ctx, extDataHash
-const { poseidon3 } = require('poseidon-lite');
+const { poseidon3, poseidon4 } = require('poseidon-lite');
 const { ethers } = require('ethers');
 const P = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
 const tagOf = (s) => BigInt(ethers.keccak256(ethers.toUtf8Bytes(s))) % P;
@@ -109,5 +109,26 @@ async function discloseLinkProof({ sk, vk, ctx, nonce }) {
   return calldata(proof, publicSignals);
 }
 
+// ---- V8.1 (circuits/latheon_v81.circom, docs/dev-ceremony-v81.md): the nullifier also depends on viewKey.
+// Commitment, tags, tree, ctx, extDataHash and disclose_v2 are V8's.
+const nullifierV81 = (sk, vk, ctx) => poseidon4([TAG8.NULL, sk, vk, BigInt(ctx)]);
+
+async function withdrawProofV81({ sk, vk, leaf, leaves, zeros, ctx, ext }) {
+  const t = tree(leaves, zeros);
+  const { el, idx } = t.path(leaf);
+  const input = { root: t.root.toString(), nullifierHash: nullifierV81(sk, vk, ctx).toString(), ctx: BigInt(ctx).toString(), extDataHash: extDataHashV8(ext).toString(),
+    spendKey: sk.toString(), viewKey: vk.toString(), pathElements: el, pathIndices: idx };
+  const { proof, publicSignals } = await snarkjs.groth16.fullProve(input, await circuitFile('withdraw_v7/withdraw_v7.wasm'), await circuitFile('withdraw_v7/withdraw_v7_final.zkey'));
+  const c = await calldata(proof, publicSignals);
+  return { ...c, root: c.pub[0], nullifierHash: c.pub[1] };
+}
+async function discloseLinkProofV81({ sk, vk, ctx, nonce }) {
+  const input = { commitment: commitmentV8(sk, vk).toString(), nullifierHash: nullifierV81(sk, vk, ctx).toString(), ctx: BigInt(ctx).toString(), auditorNonce: nonce.toString(),
+    disclosureTag: discTagV8(vk, nonce).toString(), spendKey: sk.toString(), viewKey: vk.toString() };
+  const { proof, publicSignals } = await snarkjs.groth16.fullProve(input, await circuitFile('disclose_link_v2/disclose_link_v2.wasm'), await circuitFile('disclose_link_v2/disclose_link_v2_final.zkey'));
+  return calldata(proof, publicSignals);
+}
+
 module.exports = { commitmentOf, nullifierOf, tree, withdrawProof, discloseProof,
-  commitmentV8, nullifierV8, discTagV8, extDataHashV8, extTupleV8, withdrawProofV8, discloseV2Proof, discloseLinkProof };
+  commitmentV8, nullifierV8, discTagV8, extDataHashV8, extTupleV8, withdrawProofV8, discloseV2Proof, discloseLinkProof,
+  nullifierV81, withdrawProofV81, discloseLinkProofV81 };

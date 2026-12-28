@@ -458,6 +458,10 @@ if (require.main === module) {
     let v8 = null; try { v8 = JSON.parse(fs.readFileSync(V8_JSON, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') log('V8 entry unreadable, V8 not relayed: ' + e.message); }
     const v8Ok = (x) => !x.frozen && !x.forgeable && String(x.version).startsWith('v8');
     const v8Pools = v8 ? v8.pools.filter(v8Ok).map((p) => p.address) : [], v8Routers = v8 ? (v8.routers || []).filter(v8Ok).map((r) => r.address) : [];
+    // V8.1 (deploy-v81): same interface as V8 (pool withdraw and router withdrawMany), its own file until the demo lists it.
+    const V81_JSON = env('LATHEON_JSON_V81', path.join(path.dirname(LATHEON_JSON), 'latheon-deployments-v81.json'));
+    let v81 = null; try { v81 = JSON.parse(fs.readFileSync(V81_JSON, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') log('V8.1 entry unreadable, V8.1 not relayed: ' + e.message); }
+    if (v81) { for (const p of v81.pools.filter(v8Ok)) v8Pools.push(p.address); for (const r of (v81.routers || []).filter(v8Ok)) v8Routers.push(r.address); }
     // the demo file may list V8 itself later: take V8 entries from it too, and keep them out of the V6/V7 buckets
     for (const p of dep.pools) if (v8Ok(p)) v8Pools.push(p.address);
     for (const r of dep.routers || []) if (v8Ok(r)) v8Routers.push(r.address);
