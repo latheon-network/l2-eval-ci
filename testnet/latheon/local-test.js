@@ -81,9 +81,24 @@ const KEY = '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'
   const s8 = await run('smoke-v8.js');
   check('smoke-v8: deposit 12, one note withdrawn directly, withdrawMany skips it and pays two with fees and references, 23-note deposit, invariants, disclose_v2 and disclose_link on chain', s8.status === 0 && /All checks passed/.test(s8.stdout));
 
+  const before81 = fs.readFileSync(path.join(envs.OUT_DIR, 'latheon-deployments.json'), 'utf8');
+  const v81a = await run('deploy-v81.js');
+  check('deploy-v81: verifier V7, disclose link V2, four V8.1 pools, V8 router over them, guardian the V8 timelock; every check passed', v81a.status === 0);
+  const v81b = await run('deploy-v81.js');
+  check('deploy-v81 again: every V8.1 contract reused', v81b.status === 0 && (v81b.stdout.match(/already deployed/g) || []).length === 7 && !/\(block \d+, gas \d/.test(v81b.stdout));
+  const e81 = JSON.parse(fs.readFileSync(path.join(envs.OUT_DIR, 'latheon-deployments-v81.json'), 'utf8'));
+  check('V8.1 entry: 4 pools 100/50/10/1 v8.1-native, 1 router v8.1, its own withdraw and link verifiers, V8\'s disclose verifier and guardian',
+    e81.pools.map((p) => p.amount).join() === '100,50,10,1' && e81.pools.every((p) => p.version === 'v8.1-native') && e81.routers[0].version === 'v8.1'
+    && e81.verifiers.withdraw !== e8.verifiers.withdraw && e81.verifiers.discloseLink !== e8.verifiers.discloseLink && e81.verifiers.disclose === e8.verifiers.disclose
+    && e81.guardian.address === e8.guardian.address);
+  check('the demo entry latheon-deployments.json is unchanged by deploy-v81', fs.readFileSync(path.join(envs.OUT_DIR, 'latheon-deployments.json'), 'utf8') === before81);
+  const s81 = await run('smoke-v81.js');
+  check('smoke-v81: smoke-v8\'s steps on V8.1 with withdraw_v7 proofs, a refused duplicate commitment, disclose_link_v2 on chain', s81.status === 0 && /All checks passed/.test(s81.stdout));
+
   const recKey = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-notes.json'), 'utf8')).recipientKey.slice(2).toLowerCase();
   const sm8 = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-v8-notes.json'), 'utf8'));
-  const rec8 = [sm8.recipientKey, sm8.earlyKey].map((k) => k.slice(2).toLowerCase());
+  const sm81 = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-v81-notes.json'), 'utf8'));
+  const rec8 = [sm8.recipientKey, sm8.earlyKey, sm81.recipientKey, sm81.earlyKey].map((k) => k.slice(2).toLowerCase());
   check('no private key (deployer or test recipient) in any output file', !fs.readdirSync(envs.OUT_DIR).some((f) => { const t = fs.readFileSync(path.join(envs.OUT_DIR, f), 'utf8').toLowerCase(); return t.includes(KEY.slice(2)) || t.includes(recKey) || rec8.some((k) => t.includes(k)); }));
 
   await server.close();

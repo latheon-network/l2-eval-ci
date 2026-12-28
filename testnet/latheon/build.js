@@ -78,6 +78,11 @@ const filesV8 = {
   'contracts/WithdrawVerifierV6.sol': path.join(REPO, 'contracts', 'WithdrawVerifierV6.sol'),
   'contracts/DiscloseVerifierV2.sol': path.join(REPO, 'contracts', 'DiscloseVerifierV2.sol'),
   'contracts/DiscloseLinkVerifier.sol': path.join(REPO, 'contracts', 'DiscloseLinkVerifier.sol'),
+  // V8.1 (docs/dev-ceremony-v81.md): pool with the duplicate guard and a fixed ctx, verifiers for withdraw_v7 and
+  // disclose_link_v2 (nullifier with viewKey); the V8 router and disclose_v2 are unchanged.
+  'contracts/LatheonShieldedPoolV81Native.sol': path.join(REPO, 'contracts', 'LatheonShieldedPoolV81Native.sol'),
+  'contracts/WithdrawVerifierV7.sol': path.join(REPO, 'contracts', 'WithdrawVerifierV7.sol'),
+  'contracts/DiscloseLinkVerifierV2.sol': path.join(REPO, 'contracts', 'DiscloseLinkVerifierV2.sol'),
   'contracts/Timelock.sol': null,
 };
 const sourcesV8 = {};
@@ -93,7 +98,8 @@ const pick8 = (file, name) => {
   const c = out8.contracts[file][name];
   return { abi: c.abi, bytecode: '0x' + c.evm.bytecode.object, linkReferences: c.evm.bytecode.linkReferences };
 };
-for (const f of ['withdraw_v6/withdraw_v6.wasm', 'withdraw_v6/withdraw_v6_final.zkey', 'disclose_v2/disclose_v2.wasm', 'disclose_v2/disclose_v2_final.zkey', 'disclose_link/disclose_link.wasm', 'disclose_link/disclose_link_final.zkey'])
+for (const f of ['withdraw_v6/withdraw_v6.wasm', 'withdraw_v6/withdraw_v6_final.zkey', 'disclose_v2/disclose_v2.wasm', 'disclose_v2/disclose_v2_final.zkey', 'disclose_link/disclose_link.wasm', 'disclose_link/disclose_link_final.zkey',
+  'withdraw_v7/withdraw_v7.wasm', 'withdraw_v7/withdraw_v7_final.zkey', 'disclose_link_v2/disclose_link_v2.wasm', 'disclose_link_v2/disclose_link_v2_final.zkey'])
   circuits[f] = crypto.createHash('sha256').update(fs.readFileSync(path.join(REPO, 'circuits', 'build', f))).digest('hex');
 
 const art = {
@@ -123,6 +129,10 @@ const art = {
     DiscloseVerifierV2: pick8('contracts/DiscloseVerifierV2.sol', 'DiscloseVerifierV2'),
     DiscloseLinkVerifier: pick8('contracts/DiscloseLinkVerifier.sol', 'DiscloseLinkVerifier'),
     TimelockV8: pick8('@openzeppelin/contracts/governance/TimelockController.sol', 'TimelockController'),
+    // V8.1, compiled with compilerV8
+    PoolV81Native: pick8('contracts/LatheonShieldedPoolV81Native.sol', 'LatheonShieldedPoolV81Native'),
+    WithdrawVerifierV7: pick8('contracts/WithdrawVerifierV7.sol', 'WithdrawVerifierV7'),
+    DiscloseLinkVerifierV2: pick8('contracts/DiscloseLinkVerifierV2.sol', 'DiscloseLinkVerifierV2'),
   },
 };
 fs.mkdirSync(path.join(HERE, 'artifacts'), { recursive: true });
