@@ -24,6 +24,9 @@ const lat = fs.existsSync(LATHEON_JSON) ? JSON.parse(fs.readFileSync(LATHEON_JSO
 // V8 (deploy-v8 writes its own file next to the V7 one); its pools and router are listed first, as the current generation
 const LATHEON_JSON_V8 = process.env.LATHEON_JSON_V8 || LATHEON_JSON.replace(/latheon-deployments\.json$/, 'latheon-deployments-v8.json');
 const lat8 = fs.existsSync(LATHEON_JSON_V8) ? JSON.parse(fs.readFileSync(LATHEON_JSON_V8, 'utf8')) : null;
+// V8.1 (deploy-v81, its own file): listed before V8
+const LATHEON_JSON_V81 = process.env.LATHEON_JSON_V81 || LATHEON_JSON.replace(/latheon-deployments\.json$/, 'latheon-deployments-v81.json');
+const lat81 = fs.existsSync(LATHEON_JSON_V81) ? JSON.parse(fs.readFileSync(LATHEON_JSON_V81, 'utf8')) : null;
 const gen = (x, dflt) => String(x.version || dflt).replace(/-native$/, '');
 let faucet = null;
 try { faucet = privateKeyToAccount(fs.readFileSync(FAUCET_KEY_FILE, 'utf8').trim()).address; } catch { /* not initialised */ }
@@ -109,8 +112,8 @@ if (inBridge !== undefined) console.log(`    locked in the chain's bridge ${fmt(
 
 const rows = [['deployer', pub.deployer]];
 if (faucet) rows.push(['faucet', faucet]); else console.log('  faucet: no key yet (./faucet-cmd.sh init)');
-const allPools = [...((lat8 && lat8.pools) || []).map((p) => ({ ...p, g: gen(p, 'v8') })), ...((lat && lat.pools) || []).map((p) => ({ ...p, g: gen(p, '?') }))];
-const allRouters = [...((lat8 && lat8.routers) || []).map((r) => ({ ...r, g: gen(r, 'v8') })), ...((lat && lat.routers) || []).map((r) => ({ ...r, g: gen(r, '?') }))];
+const allPools = [...((lat81 && lat81.pools) || []).map((p) => ({ ...p, g: gen(p, 'v8.1') })), ...((lat8 && lat8.pools) || []).map((p) => ({ ...p, g: gen(p, 'v8') })), ...((lat && lat.pools) || []).map((p) => ({ ...p, g: gen(p, '?') }))];
+const allRouters = [...((lat81 && lat81.routers) || []).map((r) => ({ ...r, g: gen(r, 'v8.1') })), ...((lat8 && lat8.routers) || []).map((r) => ({ ...r, g: gen(r, 'v8') })), ...((lat && lat.routers) || []).map((r) => ({ ...r, g: gen(r, '?') }))];
 for (const p of allPools) rows.push([`${p.g} pool ${p.amount}`, p.address]);
 for (const r of allRouters) rows.push([`${r.g} router`, r.address]);
 console.log('  on the chain (native coin):');

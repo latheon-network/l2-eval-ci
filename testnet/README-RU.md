@@ -285,4 +285,4 @@ V5 остаётся: ноты, внесённые туда, выводятся �
 - Zealy: API-задание `POST https://EXPLORER_HOST/quests/api/zealy/ЗАДАНИЕ`, ключ в заголовке `X-Api-Key` = `ZEALY_API_KEY` из `.env` (пустой — проверки Zealy выключены), адрес из `accounts.wallet`; ответ 200 или 400 с `message`.
 - Секреты: `quests/secret/quests.key` (ключ HMAC для кодов, создаётся при первом запуске) и `quests/secret/reports.json` (адреса с принятым отчётом и время). Папку не публиковать; при первой установке: `mkdir -p quests/secret && chown -R 1000:1000 quests && chmod 700 quests/secret`.
 - Запуск и обновление: `docker compose up -d quests`; после изменения `Caddyfile` — `docker compose up -d --force-recreate caddy` (файл подключён отдельно, обычный restart видит старую версию).
-- Тесты без сети: `cd quests && npm ci && node test.js` (19 проверок, также в CI).
+- Тесты без сети: `cd quests && npm ci && node test.js` (также в CI).
