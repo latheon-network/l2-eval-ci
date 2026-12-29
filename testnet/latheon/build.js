@@ -83,6 +83,9 @@ const filesV8 = {
   'contracts/LatheonShieldedPoolV81Native.sol': path.join(REPO, 'contracts', 'LatheonShieldedPoolV81Native.sol'),
   'contracts/WithdrawVerifierV7.sol': path.join(REPO, 'contracts', 'WithdrawVerifierV7.sol'),
   'contracts/DiscloseLinkVerifierV2.sol': path.join(REPO, 'contracts', 'DiscloseLinkVerifierV2.sol'),
+  // V8.1 with any number of pools: the router and the QR pay router over it (deploy-v81-pools)
+  'contracts/LatheonDistributionPoolV81Native.sol': path.join(REPO, 'contracts', 'LatheonDistributionPoolV81Native.sol'),
+  'contracts/LatheonPayRouterV3.sol': path.join(REPO, 'contracts', 'LatheonPayRouterV3.sol'),
   'contracts/Timelock.sol': null,
 };
 const sourcesV8 = {};
@@ -132,6 +135,8 @@ const art = {
     // V8.1, compiled with compilerV8
     PoolV81Native: pick8('contracts/LatheonShieldedPoolV81Native.sol', 'LatheonShieldedPoolV81Native'),
     WithdrawVerifierV7: pick8('contracts/WithdrawVerifierV7.sol', 'WithdrawVerifierV7'),
+    RouterV81Native: pick8('contracts/LatheonDistributionPoolV81Native.sol', 'LatheonDistributionPoolV81Native'),
+    PayRouterV3: pick8('contracts/LatheonPayRouterV3.sol', 'LatheonPayRouterV3'),
     DiscloseLinkVerifierV2: pick8('contracts/DiscloseLinkVerifierV2.sol', 'DiscloseLinkVerifierV2'),
   },
 };
