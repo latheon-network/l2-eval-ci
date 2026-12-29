@@ -95,6 +95,17 @@ const KEY = '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'
   const s81 = await run('smoke-v81.js');
   check('smoke-v81: smoke-v8\'s steps on V8.1 with withdraw_v7 proofs, a refused duplicate commitment, disclose_link_v2 on chain', s81.status === 0 && /All checks passed/.test(s81.stdout));
 
+  const dp1 = await run('deploy-v81-pools.js');
+  check('deploy-v81-pools: five new pools, the router over nine, the pay router; every check passed', dp1.status === 0 && (dp1.stdout.match(/\(block \d+, gas \d/g) || []).length === 7);
+  const dp2 = await run('deploy-v81-pools.js');
+  check('deploy-v81-pools again: everything reused, one previous router', dp2.status === 0 && (dp2.stdout.match(/already deployed/g) || []).length === 7 && !/\(block \d+, gas \d/.test(dp2.stdout));
+  const e9 = JSON.parse(fs.readFileSync(path.join(envs.OUT_DIR, 'latheon-deployments-v81.json'), 'utf8'));
+  check('V8.1 entry: nine pools, the four old ones unchanged, one router (the old one under previousRouters), one pay router',
+    e9.pools.map((p) => p.amount).join() === '10000,5000,1000,500,100,50,10,5,1' && e81.pools.every((p) => e9.pools.some((q) => JSON.stringify(q) === JSON.stringify(p)))
+    && e9.routers.length === 1 && e9.previousRouters.length === 1 && e9.previousRouters[0].address === e81.routers[0].address && e9.payRouters.length === 1 && e9.verifiers.withdraw === e81.verifiers.withdraw);
+  const s9 = await run('smoke-v81-pools.js');
+  check('smoke-v81-pools: a QR payment with change, and one note through each of the nine pools', s9.status === 0 && /All checks passed/.test(s9.stdout) && /all 16666 LTH came back/.test(s9.stdout));
+
   const recKey = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-notes.json'), 'utf8')).recipientKey.slice(2).toLowerCase();
   const sm8 = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-v8-notes.json'), 'utf8'));
   const sm81 = JSON.parse(fs.readFileSync(path.join(envs.STATE_DIR, 'latheon-smoke-v81-notes.json'), 'utf8'));
