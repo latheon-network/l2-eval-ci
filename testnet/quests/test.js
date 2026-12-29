@@ -1,7 +1,7 @@
 'use strict';
 // Unit tests of the quest checks with stubbed chain and explorer (no network). node test.js
 const assert = require('assert');
-const { createQuests } = require('./server');
+const { createQuests, v8Family } = require('./server');
 
 const USER = '0x1111111111111111111111111111111111111111';
 const OTHER = '0x2222222222222222222222222222222222222222';
@@ -139,6 +139,16 @@ function report8(q, addr, o = {}) {
   await t('a later V7 report keeps an earlier V8 row', async () => {
     const { q } = make(); await q.submitReport(USER, report8(q, USER)); await q.submitReport(USER, report(q, USER));
     assert.strictEqual((await q.check('report-v8', USER)).ok, 1);
+  });
+  await t('V8.1: a receipt of its circuit (disclose_link_v2) is refused as a receipt too', async () => {
+    const { q } = make(); calls.length = 0;
+    await assert.rejects(() => q.submitReport(USER, report8(q, USER, { kind: 'disclose_link_v2' })), /receipt/); assert.strictEqual(calls.length, 0);
+  });
+  await t('V8.1 pools and routers join the V8 ones, V8.1 first; frozen ones and a missing file are left out', async () => {
+    const v8 = { pools: [{ address: '0xa', version: 'v8-native' }, { address: '0xf', version: 'v8-native', frozen: true }], routers: [{ address: '0xr', version: 'v8' }] };
+    const v81 = { pools: [{ address: '0xb', version: 'v8.1-native' }], routers: [{ address: '0xs', version: 'v8.1' }] };
+    const f = v8Family(v8, v81); assert.deepStrictEqual(f.pools.map((x) => x.address), ['0xb', '0xa']); assert.deepStrictEqual(f.routers.map((x) => x.address), ['0xs', '0xr']);
+    assert.strictEqual(v8Family(v8, null).pools.length, 1); assert.strictEqual(v8Family(null, null).pools.length, 0);
   });
   await t('report: before upload the check says no', async () => { const { q } = make(); assert.strictEqual((await q.check('report', USER)).ok, 0); });
   console.log(`\n${pass} passed, ${fail} failed`);

@@ -19,7 +19,9 @@
  *   report-v8  the same, with at least one accepted V8 row (reports accepted before 28 November 2026 did not record
  *              the generation: upload again)
  *
- * Receipts (disclose_link) are refused: a receipt also shows the auditor the note's withdrawal (recipient, relayer,
+ * V8.1 pools and router count as V8: same commitments and the same disclose_v2 proof.
+ *
+ * Receipts (disclose_link, disclose_link_v2) are refused: a receipt also shows the auditor the note's withdrawal (recipient, relayer,
  * fee), and the quests never look at withdrawals.
  *
  * What it never asks for or checks: withdrawals. Checking a withdrawal would require linking the deposit wallet with
@@ -37,6 +39,13 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
+/** Open pools and routers of the V8 and V8.1 entries (either may be null), V8.1 first. */
+function v8Family(v8, v81) {
+  const open = (x) => !x.frozen && !x.forgeable && String(x.version).startsWith('v8');
+  const of = (k) => [v81, v8].flatMap((d) => (d && d[k]) || []).filter(open);
+  return { pools: of('pools'), routers: of('routers') };
+}
+
 const TASKS = ['faucet', 'deposit', 'deposit-v8', 'report', 'report-v8'];
 const VERIFIER_ABI = ['function verifyProof(uint[2] _pA, uint[2][2] _pB, uint[2] _pC, uint[3] _pubSignals) view returns (bool)'];
 
@@ -86,7 +95,7 @@ function createQuests(o) {
     const txs = await o.addressTxs(a, 'from');
     return txs.some((t) => ok(t) && t.to && set.has(String(t.to.hash).toLowerCase()) && BigInt(t.value || '0') > 0n)
       ? { ok: 1, reason: v8only ? 'Deposit into a V8 Latheon pool found.' : 'Deposit into a current Latheon pool found.' }
-      : { ok: 0, reason: v8only ? 'No deposit into a V8 Latheon pool or router from this address yet. Use latheon.xyz/demo (V8 is the default).' : 'No deposit into a current (V8 or V7) Latheon pool from this address yet. Use latheon.xyz/demo.' };
+      : { ok: 0, reason: v8only ? 'No deposit into a V8 Latheon pool or router from this address yet. Use latheon.xyz/demo (V8.1 is the default).' : 'No deposit into a current (V8 or V7) Latheon pool from this address yet. Use latheon.xyz/demo.' };
   }
 
   async function report(addr, v8only) {
@@ -119,9 +128,9 @@ function createQuests(o) {
         if (x.keys !== undefined) { problems.push(row + 'contains keys; never send keys of a note to anyone. Make the report without them.'); continue; }
         // circuit of the row: V7 rows have none (disclose); V8 rows name disclose_v2 or disclose_link (a receipt)
         const kind = x.circuit === undefined ? 'disclose' : String(x.circuit);
-        const nSig = { disclose: 3, disclose_v2: 3, disclose_link: 5 }[kind];
+        const nSig = { disclose: 3, disclose_v2: 3, disclose_link: 5, disclose_link_v2: 5 }[kind];
         if (!nSig) { problems.push(row + 'unknown proof type.'); continue; }
-        if (kind === 'disclose_link') { problems.push(row + 'is a receipt: it would also show us your withdrawal, and the quests never look at withdrawals. Make the report again without the receipt option.'); continue; }
+        if (kind === 'disclose_link' || kind === 'disclose_link_v2') { problems.push(row + 'is a receipt: it would also show us your withdrawal, and the quests never look at withdrawals. Make the report again without the receipt option.'); continue; }
         if (!(Array.isArray(p.pA) && p.pA.length === 2 && Array.isArray(p.pB) && p.pB.length === 2 && Array.isArray(p.pC) && p.pC.length === 2 && Array.isArray(p.pubSignals) && p.pubSignals.length === nSig)) { problems.push(row + 'malformed proof.'); continue; }
         const pub = p.pubSignals.map((v) => BigInt(v));
         if (pub[kind === 'disclose_link' ? 3 : 2].toString() !== code) { problems.push(row + 'proof made for a different code.'); continue; }
@@ -182,15 +191,19 @@ function main() {
   const cur = (x) => (x.version === 'v7-native' || x.version === 'v7') && !x.frozen && !x.forgeable;
   const curPools = dep.pools.filter(cur);
   const curRouters = (dep.routers || []).filter(cur);
-  // V8 (deploy-v8 writes its own file next to the V7 one)
-  let v8 = null; try { v8 = JSON.parse(fs.readFileSync(env('LATHEON_JSON_V8', path.join(path.dirname(env('LATHEON_JSON', '/latheon-out/latheon-deployments.json')), 'latheon-deployments-v8.json')), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') log('V8 entry unreadable, V8 not checked: ' + e.message); }
-  const ok8 = (x) => !x.frozen && !x.forgeable && String(x.version).startsWith('v8');
-  const v8Pools = v8 ? v8.pools.filter(ok8) : [], v8Routers = v8 ? (v8.routers || []).filter(ok8) : [];
+  // V8 and V8.1 (deploy-v8 and deploy-v81 write their own files next to the V7 one)
+  const read8 = (path8, name) => { try { return JSON.parse(fs.readFileSync(path8, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') log(`${name} entry unreadable, ${name} not checked: ` + e.message); return null; } };
+  const outDir = path.dirname(env('LATHEON_JSON', '/latheon-out/latheon-deployments.json'));
+  const v8 = read8(env('LATHEON_JSON_V8', path.join(outDir, 'latheon-deployments-v8.json')), 'V8');
+  const v81 = read8(env('LATHEON_JSON_V81', path.join(outDir, 'latheon-deployments-v81.json')), 'V8.1');
+  const { pools: v8Pools, routers: v8Routers } = v8Family(v8, v81);
   const provider = new ethers.JsonRpcProvider(L3_RPC, undefined, { staticNetwork: true });
   const LINK_ABI = ['function verifyProof(uint[2] _pA, uint[2][2] _pB, uint[2] _pC, uint[5] _pubSignals) view returns (bool)'];
   const verifiers = { disclose: new ethers.Contract(dep.network.discloseVerifier, VERIFIER_ABI, provider) };
-  if (v8) { verifiers.disclose_v2 = new ethers.Contract(v8.verifiers.disclose, VERIFIER_ABI, provider); verifiers.disclose_link = new ethers.Contract(v8.verifiers.discloseLink, LINK_ABI, provider); }
-  const FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617n, chainId = BigInt((v8 && v8.network.chainId) || dep.network.chainId || 0);
+  // V8.1 pools use the same disclose_v2 verifier contract as V8
+  if (v8 || v81) verifiers.disclose_v2 = new ethers.Contract((v8 || v81).verifiers.disclose, VERIFIER_ABI, provider);
+  if (v8) { verifiers.disclose_link = new ethers.Contract(v8.verifiers.discloseLink, LINK_ABI, provider); }
+  const FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617n, chainId = BigInt((v8 && v8.network.chainId) || (v81 && v81.network && v81.network.chainId) || dep.network.chainId || 0);
   const ctxOf = (pool) => BigInt(ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(['string', 'uint256', 'address'], ['latheon.v8.ctx', chainId, ethers.getAddress(pool)]))) % FIELD;
   const depositTopic = ethers.id('Deposit(uint256,uint32,uint256)');
   const startOf = new Map(curPools.concat(v8Pools).map((p) => [p.address.toLowerCase(), Number(p.deployBlock || 0)]));
@@ -274,5 +287,5 @@ function main() {
   server.listen(port, () => log(`quests listening on ${port}; pools ${curPools.length}, routers ${curRouters.length}, V8 pools ${v8Pools.length}, V8 routers ${v8Routers.length}, zealy ${ZEALY_API_KEY ? 'on' : 'off'}, accepted reports ${Object.keys(state.reports).length}`));
 }
 
-module.exports = { createQuests, Refusal, TASKS };
+module.exports = { createQuests, v8Family, Refusal, TASKS };
 if (require.main === module) main();
