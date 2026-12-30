@@ -204,7 +204,10 @@ services:
       RELAY_MAX_SCHEDULED: ${RELAY_MAX_SCHEDULED:-200}
       RELAY_MIN_BALANCE: ${RELAY_MIN_BALANCE:-1}
       RELAY_VERSIONS: ${RELAY_VERSIONS:-v7-native,v7}
-      # Closing a shop's day (Latheon Pay): payment contracts whose paid orders get free gas for their deposit, and the first of their blocks.
+      # Latheon Pay: the payment contracts. Buyers' payments to them are sent for free, and their paid orders get gas for their
+      # deposit when a shop closes its day. PAY_FROM_BLOCK is the first of their blocks.
+      RELAY_PAY_PER_IP_HOUR: ${RELAY_PAY_PER_IP_HOUR:-120}
+      RELAY_PAY_DAILY_CAP: ${RELAY_PAY_DAILY_CAP:-2000}
       RELAY_PAY_ROUTERS: ${RELAY_PAY_ROUTERS:-0xAdc11F8363F222F900F88a833AD0FB6035687EB8,0x463285e70B7d42Fda58c890ce3D724e90353E057,0x9968364f15CbA73976AaB85c7169d698D3551e0C}
       RELAY_PAY_FROM_BLOCK: ${RELAY_PAY_FROM_BLOCK:-27527}
       RELAYER_KEY_FILE: /relayer/secret/relayer.key

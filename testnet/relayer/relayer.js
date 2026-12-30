@@ -63,12 +63,18 @@
  * paid orders only. It sees that the orders came together, and from which IP address; it writes neither down. What is kept
  * on disk until the send: the signed transaction. The answer is per transaction, so one bad one does not stop the others.
  *
+ * Paying in a shop (Latheon Pay, POST /relay/api/pay {to, data}): sends a buyer's payment and answers when it is in a block, so
+ * the buyer needs no coins. It accepts only a call to pay() of the contracts in RELAY_PAY_ROUTERS, simulates it first, and
+ * cannot change the shop, the price or the change (they are bound into the proofs); a contract takes one payment per order.
+ * It has its own limits (RELAY_PAY_PER_IP_HOUR, RELAY_PAY_DAILY_CAP) and keeps nothing on disk; the log has the transaction hash.
+ *
  * Service: node relayer.js serve     Admin: node relayer.js init | address | fund AMOUNT (deployer key, asked without echo)
  * Env: L3_RPC, RELAYER_KEY_FILE, LATHEON_JSON, PORT, RELAY_PER_IP_HOUR (10), RELAY_DAILY_CAP (500), RELAY_MIN_BALANCE (1),
  * RELAY_FAIL_PER_IP_HOUR (20), RELAY_MAX_QUEUE (30), RELAY_MAX_DELAY_HOURS (24; 0 turns delayed sending off),
  * RELAY_MAX_SCHEDULED (200 waiting requests), RELAY_QUEUE_FILE (next to the key),
  * RELAY_PAY_ROUTERS (none: closing a day is off; comma-separated payment contracts), RELAY_PAY_FROM_BLOCK (0), RELAY_SHOP_PER_IP_HOUR (300 orders),
  * RELAY_SHOP_DAILY_CAP (1000 orders), RELAY_SHOP_MAX_TOPUP (0.1 LTH of gas money for one order),
+ * RELAY_PAY_PER_IP_HOUR (120 payments: the customers of one shop can share an address), RELAY_PAY_DAILY_CAP (2000 payments),
  * RELAY_MIN_FEE (0, in LTH: the smallest fee accepted when a request names this relayer), RELAY_EXEMPT_IPS (none; comma-separated
  * client IPs the hourly and daily limits do not apply to, for our own load tests).
  */
@@ -90,6 +96,8 @@ const ROUTER_ABI_V8 = [`function withdrawMany(tuple(uint256 pool, ${PROOF_T} pro
 
 const DEPOSIT_ABI = ['function deposit(uint256 amount, uint256[] commitments) payable'];
 const PAID_EVENTS = ['event Paid(bytes32 indexed orderRef, address indexed merchant, uint256 price, uint256 change)', 'event Paid(bytes32 indexed orderRef, address indexed merchant, uint256 price, uint256 change, address payerKey)'];
+const PAY_ARGS = '((uint256 pool, (uint256[2] pA, uint256[2][2] pB, uint256[2] pC) proof, uint256 root, uint256 nullifierHash)[] notes, (address merchant, uint256 price, bytes32 salt) order, uint256 total, uint256[] changeCommitments';
+const PAY_CALLS = [`function pay${PAY_ARGS})`, `function pay${PAY_ARGS}, address payerKey)`], PAY_MAX_GAS = 2_000_000_000n;   // most of the gas here is the charge for parent-chain data
 const SHOP_BATCH = 20;   // orders in one request (the request size limit is 64 KB)
 
 class Refusal extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -124,6 +132,14 @@ function createRelayer(o) {
   const shopOn = !!store && shopRouters.size > 0 && payRouters.length > 0;
   const shopPerIpHour = o.shopPerIpHour ?? 300, shopDailyCap = o.shopDailyCap ?? 1000, shopMaxTopUp = o.shopMaxTopUp ?? ethers.parseEther('0.1');
   const shopByIp = new Map(); let shopTaken = [];
+  const payOn = payRouters.length > 0, payPerIpHour = o.payPerIpHour ?? 120, payDailyCap = o.payDailyCap ?? 2000, payByIp = new Map(), paying = new Map(); let payTaken = [];
+  // Blocks appear only when someone sends a transaction, so waiting for "the next block" can miss ours: ask for the receipt itself.
+  const mined = async (hash, ms = waitTimeoutMs) => {
+    for (const end = Date.now() + ms; ;) {
+      const rc = await T(wallet.provider.getTransactionReceipt(hash), 'receipt').catch(() => null); if (rc) return rc;
+      if (Date.now() >= end) throw new NodeTrouble('Not in a block yet.'); await new Promise((r) => setTimeout(r, 100));
+    }
+  };
   const saveJobs = () => { if (store) store.save([...jobs.values()]); };
   let running = false;
   // Pools and routers of retired generations (before V7): named so the refusal can say why.
@@ -374,18 +390,68 @@ function createRelayer(o) {
           try {
             const nonce = Math.max(await T(P.getTransactionCount(wallet.address, 'pending'), 'nonce'), nextNonce ?? 0);
             const t = await T(wallet.sendTransaction({ to: x.from, value: need - bal, nonce }), 'gas money'); nextNonce = nonce + 1;
-            const rc = await P.waitForTransaction(t.hash, 1, waitTimeoutMs); if (!rc || rc.status !== 1) throw new Error('gas money not delivered');
+            const rc = await mined(t.hash); if (!rc || rc.status !== 1) throw new Error('gas money not delivered');
           } catch (e) { nextNonce = null; throw nodeErr(e, 'gas money'); }
         }
         try { await T(P.broadcastTransaction(x.raw), 'sending'); }
         catch (e) { if (!(await T(P.getTransaction(x.hash), 'lookup').catch(() => null))) throw nodeErr(e, 'sending'); }
       }
-      const rc = seen || await P.waitForTransaction(x.hash, 1, waitTimeoutMs).catch(() => null);
+      const rc = seen || await mined(x.hash).catch(() => null);
       if (!rc) throw new NodeTrouble('Not in a block yet.');
       if (rc.status !== 1) throw new Refusal(400, 'The deposit failed on chain.');
       log(`shop deposit ${x.hash} gas ${rc.gasUsed}`);
       return { tx: x.hash };
     });
+  }
+  // ---- paying in a shop
+  const payCalls = PAY_CALLS.map((f) => new ethers.Interface([f]));
+  function payCall(body) {
+    const { to, data } = body, router = payRouters.find((a) => a.toLowerCase() === String(to || '').toLowerCase()); if (!router) throw new Refusal(400, 'Not a payment contract of Latheon.');
+    if (typeof data !== 'string' || !/^0x[0-9a-fA-F]{8,48000}$/.test(data)) throw new Refusal(400, 'Not a payment.');
+    const call = payCalls.find((i) => data.toLowerCase().startsWith(i.getFunction('pay').selector)); if (!call) throw new Refusal(400, 'Not a payment.');
+    let args; try { args = call.decodeFunctionData('pay', data); } catch (e) { throw new Refusal(400, 'Not a payment.'); }
+    const { merchant, price, salt } = args[1];   // encoded again from the decoded values, so nothing extra is carried along
+    return { tx: { to: router, data: call.encodeFunctionData('pay', args) }, id: [router, merchant, price, salt].join() };
+  }
+  async function pay(body, ip) {
+    if (!payOn) throw new Refusal(404, 'Payments are not available on this relayer.');
+    const p = payCall(body), now = Date.now(), same = paying.get(p.id);
+    if (same) { if (same.data === p.tx.data) return same.done; throw new Refusal(409, 'This order is already being paid.'); }   // the same request again gets the same answer
+    if (!exempt.has(ip) && recent(failsByIp, ip, now, 3600e3).length >= failPerIpHour) throw new Refusal(429, 'Too many refused requests from one address. Try later.');
+    const mine = recent(payByIp, ip, now, 3600e3), slot = { t: now }; payTaken = payTaken.filter((x) => now - x.t < 86400e3);
+    if (!exempt.has(ip) && mine.length >= payPerIpHour) throw new Refusal(429, `Limit: ${payPerIpHour} payments per hour from one address. Try later.`);
+    if (payTaken.length >= payDailyCap) throw new Refusal(429, 'The relayer reached its daily limit of payments. Try tomorrow.');
+    if (waiting >= maxQueue) throw new Refusal(503, 'The relayer is busy. Try again in a minute.');
+    mine.push(slot); payTaken.push(slot);
+    const done = sendPay(p.tx).catch((e) => {
+      if (!e.sent) for (const l of [mine, payTaken]) { const i = l.indexOf(slot); if (i >= 0) l.splice(i, 1); }
+      if (e instanceof Refusal && !(e instanceof NodeTrouble) && e.status < 500) failed(ip);
+      throw e;
+    }).finally(() => paying.delete(p.id));
+    paying.set(p.id, { data: p.tx.data, done }); return done;
+  }
+  async function sendPay(tx) {
+    const P = wallet.provider; let gas, bal;
+    try { [gas, bal] = await Promise.all([T(P.estimateGas({ ...tx, from: wallet.address }), 'simulation'), T(P.getBalance(wallet.address), 'balance')]); }
+    catch (e) { if (e && e.code === 'CALL_EXCEPTION') throw new Refusal(422, reason(e)); throw nodeErr(e, 'simulation'); }
+    if (gas > PAY_MAX_GAS) throw new Refusal(422, 'This payment needs too much gas.');
+    if (bal < minBalance) throw new Refusal(503, 'The relayer is out of gas money.');
+    waiting++;
+    // Only the sending is one at a time; the wait for the block is not, so buyers do not wait for each other.
+    const hash = await serial(async () => {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          const nonce = Math.max(await T(P.getTransactionCount(wallet.address, 'pending'), 'nonce'), nextNonce ?? 0);
+          const signed = await wallet.signTransaction(await T(wallet.populateTransaction({ ...tx, gasLimit: gas + gas / 5n, nonce }), 'fees')), h = ethers.keccak256(signed);
+          try { await T(P.broadcastTransaction(signed), 'sending'); }
+          catch (e) { if (isNonceErr(e) || !(await T(P.getTransaction(h), 'lookup').catch(() => null))) throw e; }   // a lost answer: the node has it
+          nextNonce = nonce + 1; return h;
+        } catch (e) { nextNonce = null; if (attempt < 4 && isNonceErr(e)) { await new Promise((r) => setTimeout(r, 200 * attempt)); continue; } throw nodeErr(e, 'sending'); }
+      }
+    }).finally(() => { waiting--; });
+    let rc; try { rc = await mined(hash, Math.min(waitTimeoutMs, 15000)); } catch (e) { nextNonce = null; log('payment not mined yet: ' + hash); return { txHash: hash, pending: true }; }
+    if (rc.status !== 1) { log('payment failed on chain: ' + hash); throw Object.assign(new Refusal(422, 'The payment failed on chain. Nothing was paid.'), { sent: true }); }
+    log(`payment ${hash} gas ${rc.gasUsed}`); return { txHash: hash, block: rc.blockNumber };
   }
   const finish = (j, state, extra) => { Object.assign(j, { state, doneAt: clock() }, extra); delete j.body; saveJobs(); };
   /** Sends every delayed request that is due. Called by a timer in the service and directly in tests. */
@@ -465,7 +531,7 @@ function createRelayer(o) {
       }
       for (const n of nullifiers) inFlight.set(n, { tx: hash, until: Date.now() + 15 * 60e3 });
       let rc;
-      try { rc = await wallet.provider.waitForTransaction(hash, 1, waitTimeoutMs); }
+      try { rc = await mined(hash); }
       catch (e) {
         // not mined in time: answer with the hash and free the queue; the next send takes its nonce from the node again
         nextNonce = null;
@@ -490,6 +556,7 @@ function createRelayer(o) {
       fee: '0', minFeeV6: ethers.formatEther(minFee), v6: v6Pools.size > 0, v8: v8Pools.size > 0, contractRecipients: v8Pools.size === 0 ? 'no' : chainFails.filter((t) => Date.now() - t < 86400e3).length >= chainFailsPerDay ? 'paused' : 'V8 only',
       delay: { enabled: maxDelaySeconds > 0, minSeconds: minWindowSeconds, maxSeconds: maxDelaySeconds, waiting: [...jobs.values()].filter((j) => j.state === 'waiting' && j.kind !== 'shopDeposit').length, maxWaiting: maxScheduled },
       shopDeposits: { enabled: shopOn, perRequest: SHOP_BATCH, perIpHour: shopPerIpHour, dailyCap: shopDailyCap, waiting: [...jobs.values()].filter((j) => j.kind === 'shopDeposit' && j.state === 'waiting').length },
+      pay: { enabled: payOn, perIpHour: payPerIpHour, dailyCap: payDailyCap, last24h: payTaken.filter((x) => Date.now() - x.t < 86400e3).length },
       yourIp: ip, exempt: exempt.has(ip) };   // the caller's own address as the relayer sees it (to set RELAY_EXEMPT_IPS / FAUCET_EXEMPT_IPS)
   }
 
@@ -501,6 +568,7 @@ function createRelayer(o) {
         const r = await relay(url.endsWith('Many') ? 'withdrawMany' : 'withdraw', body || {}, ip);
         return { status: r.scheduled ? 202 : 200, body: r };
       }
+      if (method === 'POST' && url === '/relay/api/pay') return { status: 200, body: await pay(body || {}, ip) };
       if (method === 'POST' && url === '/relay/api/shopDeposits') return { status: 202, body: await shopDeposits(body || {}, ip) };
       const m = /^\/relay\/api\/scheduled\/([0-9a-f]{32})$/.exec(url);
       if (m && method === 'GET') return { status: 200, body: scheduledState(m[1]) };
@@ -588,6 +656,7 @@ if (require.main === module) {
       v8Pools, v8Routers,
       shopRouters: v81 ? (v81.routers || []).filter(v8Ok).map((r) => r.address) : [], payRouters: env('RELAY_PAY_ROUTERS', '').split(',').map((x) => x.trim()).filter(Boolean).map((a) => ethers.getAddress(a)), payFromBlock: Number(env('RELAY_PAY_FROM_BLOCK', '0')),
       shopPerIpHour: Number(env('RELAY_SHOP_PER_IP_HOUR', '300')), shopDailyCap: Number(env('RELAY_SHOP_DAILY_CAP', '1000')), shopMaxTopUp: ethers.parseEther(env('RELAY_SHOP_MAX_TOPUP', '0.1')),
+      payPerIpHour: Number(env('RELAY_PAY_PER_IP_HOUR', '120')), payDailyCap: Number(env('RELAY_PAY_DAILY_CAP', '2000')),
       retiredPools: dep.pools.filter((p) => !cur(p) && !v8Ok(p)).map((p) => p.address), retiredRouters: (dep.routers || []).filter((r) => !cur(r) && !v8Ok(r)).map((r) => r.address),
       perIpHour: Number(env('RELAY_PER_IP_HOUR', '10')), failPerIpHour: Number(env('RELAY_FAIL_PER_IP_HOUR', '20')), chainFailsPerDay: Number(env('RELAY_CHAIN_FAILS_PER_DAY', '20')), maxQueue: Number(env('RELAY_MAX_QUEUE', '30')), dailyCap: Number(env('RELAY_DAILY_CAP', '500')), minBalance: ethers.parseEther(env('RELAY_MIN_BALANCE', '1')),
       minFee: ethers.parseEther(env('RELAY_MIN_FEE', '0')), exemptIps: env('RELAY_EXEMPT_IPS', '').split(',').map((x) => x.trim()).filter(Boolean) });
