@@ -55,10 +55,20 @@
  * Nothing is stored about users: IPs live in memory for the hourly limits only; the log has transaction hashes; the only
  * file is the queue of delayed requests described above.
  *
+ * Closing a shop's day (Latheon Pay, POST /relay/api/shopDeposits {txs: [signed transaction, ...], withinSeconds}): every paid
+ * order sits at its own one-time address, and each address deposits its own money into the V8.1 pools with a transaction the
+ * shop page has already signed. The relayer sends each of them at its own random moment within the window and first gives the
+ * address the coins for its gas. It cannot change a signed transaction. It accepts only router.deposit() of our V8.1 router,
+ * the first transaction of an address, for no more than Latheon's payment contracts paid to that address, so free gas goes to
+ * paid orders only. It sees that the orders came together, and from which IP address; it writes neither down. What is kept
+ * on disk until the send: the signed transaction. The answer is per transaction, so one bad one does not stop the others.
+ *
  * Service: node relayer.js serve     Admin: node relayer.js init | address | fund AMOUNT (deployer key, asked without echo)
  * Env: L3_RPC, RELAYER_KEY_FILE, LATHEON_JSON, PORT, RELAY_PER_IP_HOUR (10), RELAY_DAILY_CAP (500), RELAY_MIN_BALANCE (1),
  * RELAY_FAIL_PER_IP_HOUR (20), RELAY_MAX_QUEUE (30), RELAY_MAX_DELAY_HOURS (24; 0 turns delayed sending off),
  * RELAY_MAX_SCHEDULED (200 waiting requests), RELAY_QUEUE_FILE (next to the key),
+ * RELAY_PAY_ROUTERS (none: closing a day is off; comma-separated payment contracts), RELAY_PAY_FROM_BLOCK (0), RELAY_SHOP_PER_IP_HOUR (300 orders),
+ * RELAY_SHOP_DAILY_CAP (1000 orders), RELAY_SHOP_MAX_TOPUP (0.1 LTH of gas money for one order),
  * RELAY_MIN_FEE (0, in LTH: the smallest fee accepted when a request names this relayer), RELAY_EXEMPT_IPS (none; comma-separated
  * client IPs the hourly and daily limits do not apply to, for our own load tests).
  */
@@ -77,6 +87,10 @@ const PROOF_T = 'tuple(uint256[2] pA, uint256[2][2] pB, uint256[2] pC)';
 const POOL_ABI_V8 = [`function withdraw(${PROOF_T} proof, uint256 root, uint256 nullifierHash, tuple(address recipient, address relayer, uint256 fee, bytes32 paymentRef, uint256 destChainId) ext)`];
 const ROUTER_ABI_V8 = [`function withdrawMany(tuple(uint256 pool, ${PROOF_T} proof, uint256 root, uint256 nullifierHash, uint256 fee, bytes32 paymentRef)[] items, address recipient, address relayer) returns (uint256 paid)`,
   'function MAX_WITHDRAWALS() view returns (uint256)'];
+
+const DEPOSIT_ABI = ['function deposit(uint256 amount, uint256[] commitments) payable'];
+const PAID_EVENTS = ['event Paid(bytes32 indexed orderRef, address indexed merchant, uint256 price, uint256 change)', 'event Paid(bytes32 indexed orderRef, address indexed merchant, uint256 price, uint256 change, address payerKey)'];
+const SHOP_BATCH = 20;   // orders in one request (the request size limit is 64 KB)
 
 class Refusal extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 // A problem on our side (node slow, unreachable, rate-limited): never counted against the client.
@@ -106,6 +120,10 @@ function createRelayer(o) {
   const maxDelaySeconds = store ? (o.maxDelaySeconds ?? 86400) : 0, minWindowSeconds = o.minWindowSeconds ?? 60, maxScheduled = o.maxScheduled ?? 200;
   const jobs = new Map();   // id -> { id, kind, body, nullifiers, dueAt, notAfter, state, tx?, error?, doneAt?, tries? }
   if (store) for (const j of store.load() || []) if (j && j.id) jobs.set(j.id, j);
+  const shopRouters = new Set((o.shopRouters || []).map((a) => a.toLowerCase())), payRouters = o.payRouters || [], payFromBlock = o.payFromBlock ?? 0;
+  const shopOn = !!store && shopRouters.size > 0 && payRouters.length > 0;
+  const shopPerIpHour = o.shopPerIpHour ?? 300, shopDailyCap = o.shopDailyCap ?? 1000, shopMaxTopUp = o.shopMaxTopUp ?? ethers.parseEther('0.1');
+  const shopByIp = new Map(); let shopTaken = [];
   const saveJobs = () => { if (store) store.save([...jobs.values()]); };
   let running = false;
   // Pools and routers of retired generations (before V7): named so the refusal can say why.
@@ -160,7 +178,7 @@ function createRelayer(o) {
     const now = Date.now();
     if (waiting >= maxQueue) throw new Refusal(503, 'The relayer is busy. Try again in a minute, or send the withdrawal from your own wallet.');
     const delay = body && body.delay !== undefined && body.delay !== null ? delayOf(body.delay) : null;
-    if (delay !== null && [...jobs.values()].filter((j) => j.state === 'waiting').length >= maxScheduled) throw new Refusal(503, 'The relayer holds as many delayed withdrawals as it accepts. Try later, or send without a delay.');
+    if (delay !== null && [...jobs.values()].filter((j) => j.state === 'waiting' && j.kind !== 'shopDeposit').length >= maxScheduled) throw new Refusal(503, 'The relayer holds as many delayed withdrawals as it accepts. Try later, or send without a delay.');
     const slot = reserve(ip, now);
     let wasSent = false;
     try {
@@ -287,6 +305,88 @@ function createRelayer(o) {
     return { scheduled: true, id: job.id, notAfter: new Date(job.notAfter).toISOString(),
       message: 'Accepted. It will be sent at a random moment before notAfter. Keep the id private: it shows the state and can cancel the request.' };
   }
+  // ---- closing a shop's day
+  const depositCall = new ethers.Interface(DEPOSIT_ABI), paidEvents = PAID_EVENTS.map((e) => new ethers.Interface([e]));
+  /** Reads a signed deposit of one order address. Throws Refusal on anything that is not exactly that. */
+  function shopTx(raw) {
+    if (typeof raw !== 'string' || !/^0x[0-9a-fA-F]{100,6000}$/.test(raw)) throw new Refusal(400, 'Bad transaction.');
+    let tx, args; try { tx = ethers.Transaction.from(raw); args = depositCall.decodeFunctionData('deposit', tx.data); } catch (e) { throw new Refusal(400, 'Not a deposit into the pools.'); }
+    if (!tx.from || !tx.to || !shopRouters.has(tx.to.toLowerCase())) throw new Refusal(400, 'Not a deposit into the pools.');
+    if (tx.type !== 2 || tx.nonce !== 0) throw new Refusal(400, 'Only the first transaction of an order address is sent here.');
+    if (tx.value !== args.amount || tx.value === 0n) throw new Refusal(400, 'The amount and the coins sent differ.');
+    const gasMoney = tx.gasLimit * tx.maxFeePerGas;
+    if (gasMoney > shopMaxTopUp) throw new Refusal(400, 'This transaction asks for too much gas money.');
+    return { tx, raw: tx.serialized, hash: tx.hash, from: tx.from, value: tx.value, gasMoney };
+  }
+  async function shopCheck(x, chainId) {
+    if (x.tx.chainId !== chainId) throw new Refusal(400, 'This transaction is for another network.');
+    let nonce, bal, logs;
+    try {
+      nonce = await T(wallet.provider.getTransactionCount(x.from, 'latest'), 'order address'); bal = await T(wallet.provider.getBalance(x.from), 'order balance');
+      logs = await T(wallet.provider.getLogs({ address: payRouters, fromBlock: payFromBlock, toBlock: 'latest', topics: [paidEvents.map((i) => i.getEvent('Paid').topicHash), null, ethers.zeroPadValue(x.from, 32)] }), 'payments');
+    } catch (e) { throw nodeErr(e, 'reading the order'); }
+    if (nonce !== 0) throw new Refusal(409, 'The money of this order was already moved.');
+    const paid = logs.reduce((sum, l) => sum + paidEvents.map((i) => i.parseLog(l)).find(Boolean).args.price, 0n);
+    if (paid < x.value) throw new Refusal(400, 'This address was not paid that much through Latheon Pay.');
+    if (bal < x.value) throw new Refusal(400, 'The money is not at this address.');
+    return bal;
+  }
+  async function shopDeposits(body, ip) {
+    if (!shopOn) throw new Refusal(400, 'Closing a day is not available on this relayer.');
+    const list = body.txs, within = Number(body.withinSeconds);
+    if (!Array.isArray(list) || !list.length || list.length > SHOP_BATCH) throw new Refusal(400, `Between 1 and ${SHOP_BATCH} orders per request.`);
+    if (!Number.isInteger(within) || within < 0 || within > maxDelaySeconds) throw new Refusal(400, `Bad withinSeconds: a whole number from 0 to ${maxDelaySeconds}.`);
+    const now = Date.now();
+    if (!exempt.has(ip) && recent(failsByIp, ip, now, 3600e3).length >= failPerIpHour) throw new Refusal(429, 'Too many refused requests from one address. Try later.');
+    const mine = recent(shopByIp, ip, now, 3600e3); shopTaken = shopTaken.filter((t) => now - t < 86400e3);
+    if (!exempt.has(ip) && mine.length + list.length > shopPerIpHour) throw new Refusal(429, `Limit: ${shopPerIpHour} orders per hour from one address. Try later.`);
+    if (shopTaken.length + list.length > shopDailyCap) throw new Refusal(429, 'The relayer reached its daily limit of orders. Try tomorrow.');
+    let chainId, gasLeft; try { chainId = (await T(wallet.provider.getNetwork(), 'network')).chainId; gasLeft = await T(wallet.provider.getBalance(wallet.address), 'balance'); } catch (e) { throw nodeErr(e, 'reading the chain'); }
+    if (gasLeft < minBalance) throw new Refusal(503, 'The relayer is out of gas money. Try later.');
+    const results = [];
+    for (const raw of list) {
+      try {
+        const x = shopTx(raw), held = [...jobs.values()].find((j) => j.kind === 'shopDeposit' && j.nullifiers[0] === x.from && j.state === 'waiting');
+        if (held && held.tx === x.hash) { results.push({ tx: x.hash, state: 'waiting' }); continue; }   // the same request again (a lost answer)
+        if (held) throw new Refusal(409, 'Another deposit of this order is already waiting.');
+        await shopCheck(x, chainId);
+        if ([...jobs.values()].some((j) => j.kind === 'shopDeposit' && j.nullifiers[0] === x.from && j.state === 'waiting')) throw new Refusal(409, 'Another deposit of this order is already waiting.');
+        const t = clock(), id = crypto.randomBytes(16).toString('hex');
+        jobs.set(id, { id, kind: 'shopDeposit', body: { raw: x.raw }, tx: x.hash, nullifiers: [x.from], dueAt: t + crypto.randomInt(0, within * 1000 + 1), notAfter: t + within * 1000, state: 'waiting' });
+        mine.push({ t: now }); shopTaken.push(now); results.push({ tx: x.hash, state: 'waiting' });
+      } catch (e) {
+        if (!(e instanceof Refusal)) throw e;
+        if (!(e instanceof NodeTrouble) && e.status !== 409) failed(ip);
+        results.push({ error: e.message });
+      }
+    }
+    saveJobs();
+    return { scheduled: true, notAfter: new Date(clock() + within * 1000).toISOString(), results };
+  }
+  /** Gas money to the order address, then its own signed deposit. Safe to repeat: a sent deposit is recognised by its hash. */
+  async function sendShopDeposit(body) {
+    const x = shopTx(body.raw);
+    return serial(async () => {
+      const P = wallet.provider, seen = await T(P.getTransactionReceipt(x.hash), 'receipt').catch((e) => { throw nodeErr(e, 'receipt'); });
+      if (!seen) {
+        const bal = await shopCheck(x, x.tx.chainId), need = x.value + x.gasMoney;
+        if (bal < need) {
+          try {
+            const nonce = Math.max(await T(P.getTransactionCount(wallet.address, 'pending'), 'nonce'), nextNonce ?? 0);
+            const t = await T(wallet.sendTransaction({ to: x.from, value: need - bal, nonce }), 'gas money'); nextNonce = nonce + 1;
+            const rc = await P.waitForTransaction(t.hash, 1, waitTimeoutMs); if (!rc || rc.status !== 1) throw new Error('gas money not delivered');
+          } catch (e) { nextNonce = null; throw nodeErr(e, 'gas money'); }
+        }
+        try { await T(P.broadcastTransaction(x.raw), 'sending'); }
+        catch (e) { if (!(await T(P.getTransaction(x.hash), 'lookup').catch(() => null))) throw nodeErr(e, 'sending'); }
+      }
+      const rc = seen || await P.waitForTransaction(x.hash, 1, waitTimeoutMs).catch(() => null);
+      if (!rc) throw new NodeTrouble('Not in a block yet.');
+      if (rc.status !== 1) throw new Refusal(400, 'The deposit failed on chain.');
+      log(`shop deposit ${x.hash} gas ${rc.gasUsed}`);
+      return { tx: x.hash };
+    });
+  }
   const finish = (j, state, extra) => { Object.assign(j, { state, doneAt: clock() }, extra); delete j.body; saveJobs(); };
   /** Sends every delayed request that is due. Called by a timer in the service and directly in tests. */
   async function runDue() {
@@ -296,12 +396,12 @@ function createRelayer(o) {
       for (const j of [...jobs.values()]) if (j.state !== 'waiting' && now - (j.doneAt || 0) > 86400e3) jobs.delete(j.id);
       for (const j of [...jobs.values()].filter((x) => x.state === 'waiting' && x.dueAt <= now).sort((a, c) => a.dueAt - c.dueAt)) {
         if (j.state !== 'waiting') continue;   // cancelled while an earlier one was being sent
-        try { const r = await prepareAndSend(j.kind, j.body, () => {}); finish(j, 'sent', { tx: r.tx }); n++; }
+        try { const r = j.kind === 'shopDeposit' ? await sendShopDeposit(j.body) : await prepareAndSend(j.kind, j.body, () => {}); finish(j, 'sent', { tx: r.tx }); n++; }
         catch (e) {
           // Trouble on our side: try again in a minute, for up to an hour past the promised time. Anything else is final.
           const ours = e instanceof NodeTrouble || !(e instanceof Refusal) || e.status >= 500;
           const txInError = (String(e && e.message).match(/0x[0-9a-f]{64}/) || [])[0];
-          if (txInError) finish(j, 'failed', { tx: txInError, error: reason(e) });
+          if (txInError && j.kind !== 'shopDeposit') finish(j, 'failed', { tx: txInError, error: reason(e) });
           else if (ours && clock() < j.notAfter + 3600e3) { j.dueAt = clock() + 60e3; j.tries = (j.tries || 0) + 1; saveJobs(); }
           else finish(j, 'failed', { error: reason(e) });
         }
@@ -388,7 +488,8 @@ function createRelayer(o) {
     sent = sent.filter((x) => Date.now() - x.t < 86400e3);
     return { address: wallet.address, balance: ethers.formatEther(bal), enabled: bal >= minBalance, perIpHour, dailyCap, relayedLast24h: sent.length, maxNotesPerRequest: 16, failPerIpHour, maxQueue, chainFailsLast24h: chainFails.filter((t) => Date.now() - t < 86400e3).length,
       fee: '0', minFeeV6: ethers.formatEther(minFee), v6: v6Pools.size > 0, v8: v8Pools.size > 0, contractRecipients: v8Pools.size === 0 ? 'no' : chainFails.filter((t) => Date.now() - t < 86400e3).length >= chainFailsPerDay ? 'paused' : 'V8 only',
-      delay: { enabled: maxDelaySeconds > 0, minSeconds: minWindowSeconds, maxSeconds: maxDelaySeconds, waiting: [...jobs.values()].filter((j) => j.state === 'waiting').length, maxWaiting: maxScheduled },
+      delay: { enabled: maxDelaySeconds > 0, minSeconds: minWindowSeconds, maxSeconds: maxDelaySeconds, waiting: [...jobs.values()].filter((j) => j.state === 'waiting' && j.kind !== 'shopDeposit').length, maxWaiting: maxScheduled },
+      shopDeposits: { enabled: shopOn, perRequest: SHOP_BATCH, perIpHour: shopPerIpHour, dailyCap: shopDailyCap, waiting: [...jobs.values()].filter((j) => j.kind === 'shopDeposit' && j.state === 'waiting').length },
       yourIp: ip, exempt: exempt.has(ip) };   // the caller's own address as the relayer sees it (to set RELAY_EXEMPT_IPS / FAUCET_EXEMPT_IPS)
   }
 
@@ -400,6 +501,7 @@ function createRelayer(o) {
         const r = await relay(url.endsWith('Many') ? 'withdrawMany' : 'withdraw', body || {}, ip);
         return { status: r.scheduled ? 202 : 200, body: r };
       }
+      if (method === 'POST' && url === '/relay/api/shopDeposits') return { status: 202, body: await shopDeposits(body || {}, ip) };
       const m = /^\/relay\/api\/scheduled\/([0-9a-f]{32})$/.exec(url);
       if (m && method === 'GET') return { status: 200, body: scheduledState(m[1]) };
       if (m && method === 'DELETE') return { status: 200, body: cancel(m[1]) };
@@ -484,6 +586,8 @@ if (require.main === module) {
       pools: [], routers: [],
       v6Pools: dep.pools.filter((p) => cur(p) && !isV8(p)).map((p) => p.address), v6Routers: (dep.routers || []).filter((r) => cur(r) && !isV8(r)).map((r) => r.address),
       v8Pools, v8Routers,
+      shopRouters: v81 ? (v81.routers || []).filter(v8Ok).map((r) => r.address) : [], payRouters: env('RELAY_PAY_ROUTERS', '').split(',').map((x) => x.trim()).filter(Boolean).map((a) => ethers.getAddress(a)), payFromBlock: Number(env('RELAY_PAY_FROM_BLOCK', '0')),
+      shopPerIpHour: Number(env('RELAY_SHOP_PER_IP_HOUR', '300')), shopDailyCap: Number(env('RELAY_SHOP_DAILY_CAP', '1000')), shopMaxTopUp: ethers.parseEther(env('RELAY_SHOP_MAX_TOPUP', '0.1')),
       retiredPools: dep.pools.filter((p) => !cur(p) && !v8Ok(p)).map((p) => p.address), retiredRouters: (dep.routers || []).filter((r) => !cur(r) && !v8Ok(r)).map((r) => r.address),
       perIpHour: Number(env('RELAY_PER_IP_HOUR', '10')), failPerIpHour: Number(env('RELAY_FAIL_PER_IP_HOUR', '20')), chainFailsPerDay: Number(env('RELAY_CHAIN_FAILS_PER_DAY', '20')), maxQueue: Number(env('RELAY_MAX_QUEUE', '30')), dailyCap: Number(env('RELAY_DAILY_CAP', '500')), minBalance: ethers.parseEther(env('RELAY_MIN_BALANCE', '1')),
       minFee: ethers.parseEther(env('RELAY_MIN_FEE', '0')), exemptIps: env('RELAY_EXEMPT_IPS', '').split(',').map((x) => x.trim()).filter(Boolean) });
