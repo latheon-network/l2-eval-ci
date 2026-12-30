@@ -65,7 +65,8 @@
  *
  * Paying in a shop (Latheon Pay, POST /relay/api/pay {to, data}): sends a buyer's payment and answers when it is in a block, so
  * the buyer needs no coins. It accepts only a call to pay() of the contracts in RELAY_PAY_ROUTERS, simulates it first, and
- * cannot change the shop, the price or the change (they are bound into the proofs); a contract takes one payment per order.
+ * cannot change the shop, the price or the change (they are bound into the proofs). A contract takes one payment per order, but
+ * there are several contracts, so the relayer asks all of them and refuses an order that any of them has already taken.
  * It has its own limits (RELAY_PAY_PER_IP_HOUR, RELAY_PAY_DAILY_CAP) and keeps nothing on disk; the log has the transaction hash.
  *
  * Service: node relayer.js serve     Admin: node relayer.js init | address | fund AMOUNT (deployer key, asked without echo)
@@ -411,7 +412,7 @@ function createRelayer(o) {
     const call = payCalls.find((i) => data.toLowerCase().startsWith(i.getFunction('pay').selector)); if (!call) throw new Refusal(400, 'Not a payment.');
     let args; try { args = call.decodeFunctionData('pay', data); } catch (e) { throw new Refusal(400, 'Not a payment.'); }
     const { merchant, price, salt } = args[1];   // encoded again from the decoded values, so nothing extra is carried along
-    return { tx: { to: router, data: call.encodeFunctionData('pay', args) }, id: [router, merchant, price, salt].join() };
+    return { tx: { to: router, data: call.encodeFunctionData('pay', args) }, id: ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(['address', 'uint256', 'bytes32'], [merchant, price, salt])) };
   }
   async function pay(body, ip) {
     if (!payOn) throw new Refusal(404, 'Payments are not available on this relayer.');
@@ -423,15 +424,17 @@ function createRelayer(o) {
     if (payTaken.length >= payDailyCap) throw new Refusal(429, 'The relayer reached its daily limit of payments. Try tomorrow.');
     if (waiting >= maxQueue) throw new Refusal(503, 'The relayer is busy. Try again in a minute.');
     mine.push(slot); payTaken.push(slot);
-    const done = sendPay(p.tx).catch((e) => {
+    const done = sendPay(p.tx, p.id).catch((e) => {
       if (!e.sent) for (const l of [mine, payTaken]) { const i = l.indexOf(slot); if (i >= 0) l.splice(i, 1); }
       if (e instanceof Refusal && !(e instanceof NodeTrouble) && e.status < 500) failed(ip);
       throw e;
-    }).finally(() => paying.delete(p.id));
+    }).then((r) => { const t = setTimeout(() => paying.delete(p.id), r.pending ? 600e3 : 0); if (t.unref) t.unref(); return r; }, (e) => { paying.delete(p.id); throw e; });
     paying.set(p.id, { data: p.tx.data, done }); return done;
   }
-  async function sendPay(tx) {
-    const P = wallet.provider; let gas, bal;
+  async function sendPay(tx, orderRef) {
+    const P = wallet.provider; let gas, bal, taken;
+    try { taken = await T(Promise.all(payRouters.map((a) => new ethers.Contract(a, ['function paidOrders(bytes32) view returns (bool)'], P).paidOrders(orderRef))), 'order'); } catch (e) { throw nodeErr(e, 'reading the order'); }
+    if (taken.some(Boolean)) throw new Refusal(422, 'This order is already paid.');
     try { [gas, bal] = await Promise.all([T(P.estimateGas({ ...tx, from: wallet.address }), 'simulation'), T(P.getBalance(wallet.address), 'balance')]); }
     catch (e) { if (e && e.code === 'CALL_EXCEPTION') throw new Refusal(422, reason(e)); throw nodeErr(e, 'simulation'); }
     if (gas > PAY_MAX_GAS) throw new Refusal(422, 'This payment needs too much gas.');
