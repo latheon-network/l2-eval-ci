@@ -1,0 +1,16 @@
+10:29:43 1. Deposit 11 LTH through the router (one transaction, no wrapping, no approve)
+10:29:44    ✔ router deposit 11 LTH (2 notes): gas 815774 (execution 815774, parent-chain data 0), fee 0.00000815774 LTH  https://explorer.testnet.latheon.xyz/tx/0x398c3275297d06010a15941861d8b5a124be7d6f5b3c01d32c789ada6f1097f4
+10:29:44    ✔ notes landed in the 10 and 1 pools
+10:29:44    ✔ router holds no LTH after the deposit
+10:29:44 2. withdrawMany with real proofs to a new, empty address
+10:29:44    ✔ recipient 0xc7350641991cb8Bbc034CE4e9867a5dBaD832bb6 starts with 0 LTH
+10:29:45    ✔ withdrawMany 2 notes: gas 554474 (execution 554474, parent-chain data 0), fee 0.00000554474 LTH  https://explorer.testnet.latheon.xyz/tx/0xb45cb891c19c510906eb5f0b8e8cc03dfd49d5487505a99e3ae4c2fb0bb877fe
+10:29:45    ✔ the empty address received exactly 11 LTH, usable as gas
+10:29:45 3. Invariants and disclosure
+10:29:45    ✔ router holds no LTH
+10:29:45    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:29:45    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:29:45    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:29:45    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:29:46    ✔ disclosure proof for a deposited note verifies on chain
+10:29:46 All checks passed. Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-smoke.json

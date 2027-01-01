@@ -1,0 +1,36 @@
+10:29:56 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999988.9997584 LTH
+10:29:56 Guardian: the V8 TimelockController 0xD92773693917F0fF664f85c3cB698c33420947ff
+10:29:56 1. Deploy V8.1
+10:29:56    WithdrawVerifierV7: 0x72219e4C1b76276253A852aB058374D1dD5529be  (block 34, gas 411210)
+10:29:56    DiscloseLinkVerifierV2: 0x3d76278b12eD405618aB335b64979A3C91445EfA  (block 35, gas 430386)
+10:29:56    PoolV81_100: 0xd1Aa1B583f2C086D0964600E0c79A95aCbc30A65  (block 36, gas 2759096)
+10:29:57    PoolV81_50: 0xd01207dD6Eb9359F7572f658de0CB4eC98858Da5  (block 37, gas 2759096)
+10:29:57    PoolV81_10: 0xb8F30164C4D1f62155F7a1115E68e605069689E4  (block 38, gas 2759084)
+10:29:57    PoolV81_1: 0xFb8c3906979fA82ed9E9E18c3Ee21995761a13E7  (block 39, gas 2759084)
+10:29:57    RouterV81: 0x49117fC32930E324F2E9A7BeA588FFb26008b8eC  (block 40, gas 980003)
+10:29:57 2. Checks
+10:29:57    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:29:57    ✔ pool 100: the empty tree's root is known
+10:29:57    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:29:57    ✔ pool 50: the empty tree's root is known
+10:29:57    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:29:57    ✔ pool 10: the empty tree's root is known
+10:29:58    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:29:58    ✔ pool 1: the empty tree's root is known
+10:29:58    ✔ router: native coin
+10:29:58    ✔ router: pool 0 and denomination 100
+10:29:58    ✔ router: pool 1 and denomination 50
+10:29:58    ✔ router: pool 2 and denomination 10
+10:29:58    ✔ router: pool 3 and denomination 1
+10:29:58    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:29:58    ✔ pool computes extDataHash as the SDK does
+10:29:59    ✔ the V8.1 nullifier differs from the V8 formula (it depends on viewKey)
+10:29:59    ✔ withdraw verifier V7 accepts a real withdraw_v7 proof
+10:29:59    ✔ … and the V8 verifier (V6) rejects it
+10:29:59    ✔ … and rejects it for another pool (ctx of the 50 pool)
+10:29:59    ✔ … and rejects it for another recipient
+10:29:59    ✔ … and rejects it for another fee
+10:29:59    ✔ disclose_link_v2 verifier accepts a real proof; its nullifier equals the withdrawal's
+10:29:59    ✔ … and rejects it for another pool
+10:29:59 3. Public V8.1 entry (separate file; the demo entry is unchanged)
+10:29:59 Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-deployments-v81.json

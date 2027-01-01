@@ -1,0 +1,400 @@
+INFO [01-01|10:32:29.579] Using pebble as the backing database
+WARN [01-01|10:32:29.579] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:29.579] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+INFO [01-01|10:32:29.590] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|10:32:29.590] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|10:32:29.590] Using pebble as the backing database
+WARN [01-01|10:32:29.590] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:29.590] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v1
+INFO [01-01|10:32:29.595] State scheme set to already existing     scheme=hash
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|10:32:29.595] Chain ID:  60531373273 (unknown)
+INFO [01-01|10:32:29.595] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] Pre-Merge hard forks (block based):
+INFO [01-01|10:32:29.595]  - Homestead:                   #0       
+INFO [01-01|10:32:29.595]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|10:32:29.595]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|10:32:29.595]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|10:32:29.595]  - Byzantium:                   #0       
+INFO [01-01|10:32:29.595]  - Constantinople:              #0       
+INFO [01-01|10:32:29.595]  - Petersburg:                  #0       
+INFO [01-01|10:32:29.595]  - Istanbul:                    #0       
+INFO [01-01|10:32:29.595]  - Muir Glacier:                #0       
+INFO [01-01|10:32:29.595]  - Berlin:                      #0       
+INFO [01-01|10:32:29.595]  - London:                      #0       
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] Merge configured:
+INFO [01-01|10:32:29.595]  - Total terminal difficulty:  <nil>
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] Post-Merge hard forks (timestamp based):
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.595] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|10:32:29.595] 
+INFO [01-01|10:32:29.596] Loaded most recent local block           number=128 hash=9524c0..cbc428 age=0
+INFO [01-01|10:32:29.606] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|10:32:29.607] Using pebble as the backing database
+WARN [01-01|10:32:29.607] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:29.607] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|10:32:29.610] sequencer enabled without l1 client
+INFO [01-01|10:32:29.610] State scheme set by user                 scheme=hash
+INFO [01-01|10:32:29.610] Initialized log indexer                  firstblock=0 lastblock=128 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|10:32:29.610] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|10:32:29.610] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|10:32:29.610] P2P server will be useless, neither dialing nor listening
+INFO [01-01|10:32:29.615] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|10:32:29.616] New local node record                    seq=1,798,799,379,220 id=6b876c8e66ed234e ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|10:32:29.616] Started P2P networking                   self=enode://9fa5eff6e548f479caf7e9205924dd27f37b3159eb1741f7cfc508c7541166c34e15e8d8136c7433904cc1deba1e30e81567677c906ed31bf0f860730c277886@127.0.0.1:0
+INFO [01-01|10:32:29.809] Started log indexer
+INFO [01-01|10:32:30.897] shutting down because of sigint
+INFO [01-01|10:32:30.898] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|10:32:30.900] Writing cached state to disk             block=128 hash=9524c0..cbc428 root=c75d74..ff0b55
+INFO [01-01|10:32:30.900] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="2.994µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|10:32:30.900] Writing cached state to disk             block=127 hash=e580e3..5dd3e3 root=542057..b7a2f7
+INFO [01-01|10:32:30.900] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="2.364µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|10:32:30.900] Writing cached state to disk             block=1   hash=b4ef8b..58e8f9 root=bb195a..0ad316
+INFO [01-01|10:32:30.900] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="1.262µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|10:32:30.900] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|10:32:30.900] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time=651ns     flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|10:32:30.900] Blockchain stopped
+WARN [01-01|10:32:31.839] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-01|10:32:31.839] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-01|10:32:31.840] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-01|10:32:31.840] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-01|10:32:31.840] Resources detected                       GOMAXPROCS=4
+WARN [01-01|10:32:31.840] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-01|10:32:31.840] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-01|10:32:31.840] Using pebble as the backing database
+WARN [01-01|10:32:31.840] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:31.840] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|10:32:31.842] Using pebble as the backing database
+WARN [01-01|10:32:31.842] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:31.842] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|10:32:31.844] Using pebble as the backing database
+WARN [01-01|10:32:31.844] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:31.844] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+INFO [01-01|10:32:31.852] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|10:32:31.852] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|10:32:31.852] Using pebble as the backing database
+WARN [01-01|10:32:31.852] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:31.852] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v1
+INFO [01-01|10:32:31.855] State scheme set to already existing     scheme=hash
+INFO [01-01|10:32:31.855] 
+INFO [01-01|10:32:31.855] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|10:32:31.855] Chain ID:  60531373273 (unknown)
+INFO [01-01|10:32:31.856] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] Pre-Merge hard forks (block based):
+INFO [01-01|10:32:31.856]  - Homestead:                   #0       
+INFO [01-01|10:32:31.856]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|10:32:31.856]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|10:32:31.856]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|10:32:31.856]  - Byzantium:                   #0       
+INFO [01-01|10:32:31.856]  - Constantinople:              #0       
+INFO [01-01|10:32:31.856]  - Petersburg:                  #0       
+INFO [01-01|10:32:31.856]  - Istanbul:                    #0       
+INFO [01-01|10:32:31.856]  - Muir Glacier:                #0       
+INFO [01-01|10:32:31.856]  - Berlin:                      #0       
+INFO [01-01|10:32:31.856]  - London:                      #0       
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] Merge configured:
+INFO [01-01|10:32:31.856]  - Total terminal difficulty:  <nil>
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] Post-Merge hard forks (timestamp based):
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|10:32:31.856] 
+INFO [01-01|10:32:31.856] Loaded most recent local block           number=128 hash=9524c0..cbc428 age=2s
+INFO [01-01|10:32:31.866] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|10:32:31.869] Using pebble as the backing database
+WARN [01-01|10:32:31.869] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|10:32:31.869] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|10:32:31.873] sequencer enabled without l1 client
+INFO [01-01|10:32:31.874] State scheme set by user                 scheme=hash
+INFO [01-01|10:32:31.874] Initialized log indexer                  firstblock=0 lastblock=128 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|10:32:31.874] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|10:32:31.874] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|10:32:31.874] P2P server will be useless, neither dialing nor listening
+INFO [01-01|10:32:31.878] New local node record                    seq=1,798,799,379,221 id=6b876c8e66ed234e ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|10:32:31.878] Started P2P networking                   self=enode://9fa5eff6e548f479caf7e9205924dd27f37b3159eb1741f7cfc508c7541166c34e15e8d8136c7433904cc1deba1e30e81567677c906ed31bf0f860730c277886@127.0.0.1:0
+INFO [01-01|10:32:31.878] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|10:32:32.074] Started log indexer
+INFO [01-01|10:32:34.101] Sequencer transaction ordering strategy  strategy=FIFO blockNumber=129
+INFO [01-01|10:32:34.103] Submitted contract creation              hash=0x3b22f05787e40d4ace4c19075c18a299f0eb728c243a7de115a06bf9f6f116b2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=127 contract=0x202A7620bdCDfc2818D21CA3779C22821972B3b4 value=0
+INFO [01-01|10:32:34.411] Submitted transaction                    hash=0xdd860d879b2f215f24dc9277fe25ebd2daf741ead587e2da14c56d4c8f288853 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=128 recipient=0x0000000000000000000000000000000000000071 value=1,000,000,000,000,000,000
+INFO [01-01|10:32:34.604] Submitted contract creation              hash=0xb05191fd9372f1c3b6a925e6a6ee9417ccdc1f5d9508fbc6dde352c784ccd71a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=129 contract=0x5b85e8840238ECb1cD6dC94EE4018A237001EFCA value=0
+INFO [01-01|10:32:34.855] Submitted contract creation              hash=0xd00ffe150763e207aebd6cebf3cf11688ac35b6c14df9a9372d00783d90db3d2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=130 contract=0x701FeBeFDA38e8cB6e4421cdB931eFD7eFDdc276 value=0
+INFO [01-01|10:32:35.105] Submitted contract creation              hash=0xa66be95fd7f97d126fd21820f593f8fc6c5a5c037fe55098c205dce4250e80f1 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=131 contract=0xB3c96655c7bBd2aBc06ca76D26529A0eE9433000 value=0
+WARN [01-01|10:32:35.113] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=40 duration="443.463µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:35.356] Submitted contract creation              hash=0x1286e21db8b94689d5e60d3b534139818551a8c3d93b2581a270351633206af4 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=132 contract=0xB3ab6c44B67A63836E2f315A958d3980F5950378 value=0
+INFO [01-01|10:32:35.688] Submitted transaction                    hash=0x434c83f5a0d81f7817640cd80c78ea5b2bfef648308143d7e16b1ed494bbf63d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=133 recipient=0x0000000000000000000000000000000000000071 value=1,000,000,000,000,000,000
+INFO [01-01|10:32:35.856] Submitted contract creation              hash=0x62cea7fd6360157bad1d4786b1052520045f59d15efa0ac00fb06b1a85387939 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=134 contract=0x1840aeEAf2D22038673f0b651a26895ed01FAf1C value=0
+WARN [01-01|10:32:35.866] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=65 duration="410.074µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:36.106] Submitted contract creation              hash=0x849d787f0ec863e30d4fbf505c0e03dc9b63db8deeaf02e0719ff8021bcaf5d8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=135 contract=0xD91b1dFC40Ac519171648C5bE318316fBdcea4f3 value=0
+WARN [01-01|10:32:36.115] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=76 duration="378.537µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:36.357] Submitted contract creation              hash=0xf91ff9d759d13a71bc93658728ccff108511d8d0ab629c9ddeaddcb132ffffd7 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=136 contract=0x396a825F925faF0f033dE5a813927d58b8c3b015 value=0
+WARN [01-01|10:32:36.366] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=87 duration="426.168µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:36.607] Submitted contract creation              hash=0x36df09d9374102fd6ad4c9497cab7d73fa285ec54f4bf0dd82228b3f73412982 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=137 contract=0x48b75B8bb49c0d566Bf0a451C649105397969f76 value=0
+WARN [01-01|10:32:36.615] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=98 duration="466.086µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:36.857] Submitted contract creation              hash=0x60570436e1a5f341624a0bfa91c4c657effcb43a1f1049a3d787f14528fc5530 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=138 contract=0x90b24dc8C6904bcB9B9F9c14f563f542d99A922B value=0
+WARN [01-01|10:32:36.866] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=109 duration="375.092µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:37.107] Submitted contract creation              hash=0xf0b4cae49926bd607784be1feec7938fc0f0beac37e6b4c192efd333eeb46fcb from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=139 contract=0x02A96a9d39b85029D34dB06f531160a8C57F74fC value=0
+WARN [01-01|10:32:37.117] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=120 duration="531.462µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:37.358] Submitted contract creation              hash=0x0b849fd11b763d2c6b79149063022805d224192bcecedad4e26ae0ad766c8ba2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=140 contract=0x2097B9E6872830DBE6769DDa79dF3f1927b43fdE value=0
+WARN [01-01|10:32:37.367] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=131 duration="446.958µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:37.610] Submitted contract creation              hash=0x3c31c70c943c45dd33735078358b4da0b0361f7184ae82f415e33e27037c97f4 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=141 contract=0xE202FDAC7EfD0aF08368d587A08966547850bFcd value=0
+WARN [01-01|10:32:37.618] Served eth_estimateGas                   conn=127.0.0.1:53798 reqid=142 duration="481.189µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:32:37.859] Submitted contract creation              hash=0xc28297a5cadd584e620a1623eff07160f5b0d654ea5dd4afb6cfdea3d8195660 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=142 contract=0x59fA6e75E00eE05cadfaFF1150a893655700d1A5 value=0
+INFO [01-01|10:32:38.156] Submitted transaction                    hash=0xf37faadc2d8932e08fc7b42d3db1e9a1befcefb1bb0d1c2181145869b6071225 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=143 recipient=0x0000000000000000000000000000000000000071 value=1,000,000,000,000,000,000
+INFO [01-01|10:32:40.440] Submitted contract creation              hash=0x0aaee0a8ab4fcc829922717d598c084d6771287b28ca8ad6bb752053f1bb6525 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=144 contract=0x8E467dd03790374818855002e1c6ACE4Ad071eb3 value=0
+INFO [01-01|10:32:40.691] Submitted contract creation              hash=0x6d50642612229a6fd4aa3209d84ca1b1232b7ef123a815bb0d1f2f982b8aa189 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=145 contract=0xc5754E891E8A6b192Bd65C274aF66263bCF9d74a value=0
+INFO [01-01|10:32:40.942] Submitted contract creation              hash=0xd6db3e4d51bbd590ab003f693db648b1c840f71e102771ecb173ec356cbe3a4c from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=146 contract=0xf8e63C2598DfF064ba05f1bC7FB94AEaEeDf7dF2 value=0
+INFO [01-01|10:32:41.196] Submitted contract creation              hash=0xdeb5a1b0cdfe2c3e1265dbfeb87c6300dbcae65193bca84278d0f1feaa141b99 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=147 contract=0x141F68377A1bEFDaE5240660B49195BF07A8DbB5 value=0
+INFO [01-01|10:32:41.447] Submitted contract creation              hash=0x855697d231643bc640f2c2377de3de133502f3bd6e0299b80a4e4c72b31224bf from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=148 contract=0x075C94dF4e30274A3fd38b0d13ef501Cc83542D6 value=0
+INFO [01-01|10:32:41.697] Submitted contract creation              hash=0x47f7f9a357ccf6e2759eb246bc2e3c7f4ae624254adca6e290b3c0dbb6134328 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=149 contract=0x4B9bc2f775aE5ff13DDc3d511AF451285C419f82 value=0
+INFO [01-01|10:32:41.948] Submitted contract creation              hash=0x62300f82fec52ad3df92acaa575f33631e604668a2bf7251a52db1e5dade339e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=150 contract=0x78bC8ab33657761db0f20a4951291402206975F4 value=0
+INFO [01-01|10:32:42.199] Submitted contract creation              hash=0xd5e74260e693a085ffa0cf06f3bd9070e458b52b5413a9de05207b4eb47cde4d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=151 contract=0x25050d2eDFb2D77a6Fd44ddc4Ca252b95866f54d value=0
+INFO [01-01|10:32:42.449] Submitted contract creation              hash=0xf87bd601452612f3602fb12642599a02db5399c4c8b6ad2b28a26494be580943 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=152 contract=0xB68744dCc8B2Bc0436F0BdDD22f733cE52e17447 value=0
+INFO [01-01|10:32:42.699] Submitted contract creation              hash=0xc135d1e9fe37476b3a62e007c08867e189020fe56a95dff01f9b5b7c103d3496 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=153 contract=0x4612dbA8fD5da6dc1561F10d6cB090eaB8ed1481 value=0
+INFO [01-01|10:32:42.950] Submitted contract creation              hash=0x3f513b8ac09fd8042516b13526c14ab49ebfea29de36ebe549dcbbe04c49c023 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=154 contract=0x65bfc2977e3F658e5f3f13d3E8786B620FC70797 value=0
+INFO [01-01|10:32:43.200] Submitted contract creation              hash=0x1cf3c9bcfd436be311d2737647d541423ce3c469e75610361869edf39dc75b11 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=155 contract=0x88D74214406B671DbD5D33Fcc12C2B9cD32719E0 value=0
+INFO [01-01|10:32:43.448] Submitted contract creation              hash=0x664eea30c7f8966fb113851c17d3b9f58258027e575d553fac3228be5c961139 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=156 contract=0x1f01E2C562FD7F041390F182115f2BF649eab274 value=0
+INFO [01-01|10:32:43.701] Submitted contract creation              hash=0xb04b4da841c838b20aa841c6cfdd218baa56bb33d659cd60aee71f466831551a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=157 contract=0x565430454620Ee1552CeFaF3DF3c923BEE44AFdc value=0
+INFO [01-01|10:32:43.952] Submitted contract creation              hash=0xe8c74381f43a0952def9c4ade97f658c9bc2ba2bc48b84e39fc00bd378b3bab9 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=158 contract=0x951297f7bc62c256C91b4Fc040ae2d0365f860Ec value=0
+INFO [01-01|10:32:44.203] Submitted contract creation              hash=0x4a65a0edbbba8a076242bdf3b84215deb294efff9e87fb2e41c23233b7f5c2b9 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=159 contract=0x4E469eb1EE966678CE3b525f7DfB724F6e9D3aa6 value=0
+INFO [01-01|10:32:44.453] Submitted contract creation              hash=0x882c3d437bfeab7d41ae7cdc8d12c222e7dbb8593ff7e8bbb59da491784ee35f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=160 contract=0x36aA8AE2b977BF144a6C3B326cBaaCdAF31575A0 value=0
+INFO [01-01|10:32:44.700] Submitted contract creation              hash=0x7f5487ca4650109d61bde03ef939ae50cbf364507f94428530cab82e2afa30c4 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=161 contract=0x4ff18324A48b3be45eC10Fd7D93Eda426e700aeC value=0
+INFO [01-01|10:32:44.951] Submitted contract creation              hash=0x8829555db7bb4b8591ebcf0e566fd5b96cce89d6f732c357ba858d2a63f77d6a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=162 contract=0xaDCaCF6C23313cC363522a74be20B252041E509F value=0
+INFO [01-01|10:32:45.442] Submitted transaction                    hash=0x48bc0cad3acb19bed68b4559fa2438b56273ec5fa6925fc28319c57b3f4c8729 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=163 recipient=0x1f01E2C562FD7F041390F182115f2BF649eab274 value=16,666,000,000,000,000
+INFO [01-01|10:32:53.913] Submitted transaction                    hash=0x3c84d31ae6579ba5d2132e6187853df0b427b2683beacb12cda53c2c5bb152e8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=164 recipient=0xaDCaCF6C23313cC363522a74be20B252041E509F value=0
+INFO [01-01|10:32:54.579] Submitted transaction                    hash=0xc6dbe302719e101fd032e6cd44d449ab21357c2feb34d408837a24cee865dacb from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=165 recipient=0x1f01E2C562FD7F041390F182115f2BF649eab274 value=49,999,000,000,000,000
+INFO [01-01|10:33:08.596] Submitted transaction                    hash=0x7edf78a71e7111f13caad90b3ddb1afdb4a85e4f588bf8dc2e8c78318a706dbc from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=166 recipient=0xaDCaCF6C23313cC363522a74be20B252041E509F value=0
+INFO [01-01|10:33:09.523] Submitted transaction                    hash=0x5b3807847af55d633643a734882153899e2af5c471871e003592667413faa821 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=167 recipient=0xaDCaCF6C23313cC363522a74be20B252041E509F value=0
+INFO [01-01|10:33:09.900] Submitted transaction                    hash=0xe44dc5fecc8583e2c8b0a3351827c0fa9390dc0941f9ee5a8df9e723a6f402ef from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=168 recipient=0x4ff18324A48b3be45eC10Fd7D93Eda426e700aeC value=1,111,000,000,000,000
+INFO [01-01|10:33:13.684] Submitted transaction                    hash=0x9de735b2a8568dcb829e476c8012f8cefdfc6a8e2a68c92ec3bfa4f5612c2a96 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=169 recipient=0xaDCaCF6C23313cC363522a74be20B252041E509F value=0
+INFO [01-01|10:33:13.909] Submitted contract creation              hash=0xcd186f55fcaae4c7a6b572a743cdf162de3fc3abc65758f88f28e0287a20c100 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=170 contract=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=0
+WARN [01-01|10:33:13.920] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=211 duration="403.314µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:14.160] Submitted contract creation              hash=0x83b12880079c42cbd0634d337b67038c13b408054fe5b9421692f31eeb78ce1b from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=171 contract=0x00A2439f1db7b69FeF92f88D5243094A2c2035b5 value=0
+WARN [01-01|10:33:14.168] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=222 duration="393.349µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:14.411] Submitted contract creation              hash=0x712ada997006c26d60dee0a59e4b2151ca4a5d6115984ba040c507c09b854002 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=172 contract=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=0
+WARN [01-01|10:33:14.423] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=233 duration="395.032µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:14.661] Submitted contract creation              hash=0x86d0771a6fdef94f3c3ee91671fa06a15e0b5d4663a8150f7eb1b45f40cb202e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=173 contract=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=0
+WARN [01-01|10:33:14.669] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=244 duration="391.266µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:14.912] Submitted contract creation              hash=0x28c6ede79e7546063c6f3cceee21c5951063702387f36d798d46cac4eff434ba from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=174 contract=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=0
+WARN [01-01|10:33:14.921] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=255 duration="385.808µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:15.162] Submitted contract creation              hash=0x58b937174025e652838e3e67a9b7a46606be2d59e4c54e611d9e96c5988d9ce1 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=175 contract=0xC968371750b5D99aefa488D7Fe415ec523c5C5F7 value=0
+INFO [01-01|10:33:15.455] Submitted transaction                    hash=0x25db37579a3cc71440bb9f0892233956e55da2250dfaf33c57f80b3785f7aac9 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=176 recipient=0x0000000000000000000000000000000000000071 value=1,000,000,000,000,000,000
+INFO [01-01|10:33:15.663] Submitted contract creation              hash=0xbefa1cfb15d4fc3fdb96548dfdb4315b27f13c82b349739c758c148e40c06cea from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=177 contract=0xC29d71aC389ffb450Dbb3Eb9f0F0dF2EC6Ab774b value=0
+WARN [01-01|10:33:15.670] Served eth_estimateGas                   conn=127.0.0.1:51498 reqid=280 duration="487.167µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:17.821] Submitted contract creation              hash=0xdc94b4875433ef700122402a2ef5efcbd3b0893ce9fe9ba09bda196e4b31e760 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=178 contract=0x21d2E82482F8db43cDcdA33B5A3964078F4B33Ee value=0
+INFO [01-01|10:33:18.071] Submitted contract creation              hash=0x649000d25afa1f135b5a2cd6dcdd86237a0616083faf536e1104257f70be753a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=179 contract=0xeBFaC00F89a380Ebcb1f38e8764397AB1fA9B381 value=0
+INFO [01-01|10:33:18.322] Submitted contract creation              hash=0xcf41023cb20733e0085b063b19397877e7674a429a3029f49cc6da0eb6a06931 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=180 contract=0xc09EF537E974A385bcC587E0e00F683DaB4bA4B0 value=0
+INFO [01-01|10:33:18.576] Submitted contract creation              hash=0xb368b38147085cd69c8efddcdfce3bc10d35b23176c408526fa7e6eeed0da089 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=181 contract=0x6D36256C9BD58108f766cdC60Ff250669ad78aad value=0
+INFO [01-01|10:33:18.826] Submitted contract creation              hash=0xe3bafb841147e7a0df8e5ca7ce755518de8c7ca7ad647b94ea91ed8ed4ecccc4 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=182 contract=0xBBddf043394068d570F0affb64D5435C35e27F2F value=0
+INFO [01-01|10:33:19.077] Submitted contract creation              hash=0xca10ea5ec7994c4c5899ffcd6bd59dee66f20d3cbf406682b68c5686a44e3a39 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=183 contract=0xb1E93B9216703f7c7e8B8C408f5849ceA7a18c82 value=0
+INFO [01-01|10:33:19.328] Submitted contract creation              hash=0x55b1ea05c3f40ea259e29a16cc86f52e80c6ac21038328ef8b64854781e08537 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=184 contract=0x9cBafD531079e713C9BaB1e6EB7C2daB9eB1865c value=0
+INFO [01-01|10:33:19.578] Submitted contract creation              hash=0x0827122880dcf1303853d7e2e83cc7c3c4895464ab9e6149e0a355d2be6531b6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=185 contract=0x683Fd03588EA41a2c72bd420b3f7BB9EA0706116 value=0
+INFO [01-01|10:33:19.829] Submitted contract creation              hash=0x189fbc0a0702f48d1f1ac1c94a1b1a5e81ef5f84c06cc7b49ff44c426c195992 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=186 contract=0x7dc02302b90b95A072893F8D60ebbe11c42F4A63 value=0
+INFO [01-01|10:33:20.079] Submitted contract creation              hash=0x2bd13aa01bc65d6dbba8bccbdc846db0dafd0e423ca6d86d454211b8cc8a1986 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=187 contract=0x99e28e8648fC4410FA897e57E14e467627a1Babe value=0
+INFO [01-01|10:33:20.330] Submitted contract creation              hash=0xab6c3949a888293032b968055a89997e4af01b546cc13ae11228881b56b54aa3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=188 contract=0x16D79fE99c908878D8C857D86f649d95F1f84A7f value=0
+INFO [01-01|10:33:20.580] Submitted contract creation              hash=0x3a29e963a0af43c949ec6f36f7496479c82fda35fea52e23e9b9584fb2811d2d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=189 contract=0x6A24D2BF02DE046F06319d6F8f2608235d7977A0 value=0
+INFO [01-01|10:33:20.828] Submitted contract creation              hash=0x675dc13517c0bf16563d16c0892b85e28dd9fbd85eef4377ee89df0c782649f6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=190 contract=0x7a02C467e307cbaf279EA193990E9B98ccBd3446 value=0
+INFO [01-01|10:33:21.081] Submitted contract creation              hash=0xd9bcf7e3af2d41b0a031f681fa6b5ccd36e95f723dd5511c934b78a059f37e90 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=191 contract=0x366dd5ec3DE180369131ac443F1Bff3e9F1bb811 value=0
+INFO [01-01|10:33:21.331] Submitted contract creation              hash=0xfd2e5cce86dd67608f6a2beff0318518b72b1a6ca14989d3a0dd463695e7241c from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=192 contract=0xCbab7B0221eCFAD662ed1C5134D96A0Ac9db3fd9 value=0
+INFO [01-01|10:33:21.582] Submitted contract creation              hash=0x1a0aef4303ee64081a71b92f9efcf0ddb2f0323fec324eb72f080375a672da66 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=193 contract=0xFcF369d12A7119875a362534a843E04f25997c7E value=0
+INFO [01-01|10:33:21.832] Submitted contract creation              hash=0xa04c664638939ec6e77771424251a97937ec7ef474abdba05bb9e79da661d11e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=194 contract=0x677875c8146d6c68a48fD1135Bd7fb93a0436D09 value=0
+INFO [01-01|10:33:22.078] Submitted contract creation              hash=0x524d7a0a5e2e08f2d7e5b086a718dc776f2ab6ec9052c3cd64906d20c962173d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=195 contract=0x285F352077624e8e0bED974690D082614e75295c value=0
+INFO [01-01|10:33:22.329] Submitted contract creation              hash=0xf6f0b2b865f68abe6c04701d80e3c70c06f3c44c7de895b4187bd1ddd467771d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=196 contract=0x70c0440b61ccC53D86eDDaf9e58c37E6a71D6988 value=0
+INFO [01-01|10:33:22.579] Submitted transaction                    hash=0x8d4c32bcbf187e855b8540b1c35d0a74ee983ced779692b7411a5dc04997ff06 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=197 recipient=0x5EC08cb755b5c6984699a7148BE12A131a13b72f value=400,000,000,000,000,000,000
+INFO [01-01|10:33:22.830] Submitted transaction                    hash=0x8caf50dc9c9836bff8595e0102d52b8916b4bee81f170ad3584da40063710cd4 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=0   recipient=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=0
+INFO [01-01|10:33:23.080] Submitted transaction                    hash=0x62ec99d2a8622a18830929786e3eba833a1392703dc9fff27bfd73956397f437 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=1   recipient=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=30,000,000,000,000,000,000
+INFO [01-01|10:33:23.331] Submitted transaction                    hash=0xa3d66cc2f577eaece347e902f536d03404c3e7edd5d11d4242cf2540517b3b84 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=2   recipient=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=100,000,000,000,000,000,000
+INFO [01-01|10:33:23.581] Submitted transaction                    hash=0xd50028ee758a5c3cb1ba5fd0a9b6123915a7430835bb1de9f5d4516adafa1b90 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=3   recipient=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=0
+INFO [01-01|10:33:23.832] Submitted transaction                    hash=0x429b5ae020bfe18c697112081c625ad817064abc1a39cdf819ffcd355d5faa7d from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=4   recipient=0x00A2439f1db7b69FeF92f88D5243094A2c2035b5 value=0
+INFO [01-01|10:33:24.082] Submitted transaction                    hash=0x52b6ee565360c8f68872b93c026fa71f756a24cc79f252ecb9d6c283d7b459eb from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=5   recipient=0x00A2439f1db7b69FeF92f88D5243094A2c2035b5 value=30,000,000,000,000,000,000
+INFO [01-01|10:33:24.333] Submitted transaction                    hash=0xc21b499596a1c243533ed0bc2ea1ef7295b4e0cfdec17404874c72a38112a51a from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=6   recipient=0x00A2439f1db7b69FeF92f88D5243094A2c2035b5 value=50,000,000,000,000,000,000
+INFO [01-01|10:33:24.584] Submitted transaction                    hash=0xf885481b4f74a68d0d75ebd99de615b738b9daa2a0593042a9bb140fa110bfed from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=7   recipient=0x00A2439f1db7b69FeF92f88D5243094A2c2035b5 value=0
+INFO [01-01|10:33:24.834] Submitted transaction                    hash=0x368e5555ed2342a1134f5cdb07fa643f42c1f2d1be99b2f0196c340169d3f644 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=8   recipient=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=0
+INFO [01-01|10:33:25.085] Submitted transaction                    hash=0x33c8208a0cea59d1f250fedca156cf3be40c99a31bbf56498566198f0b6a9f04 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=9   recipient=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=30,000,000,000,000,000,000
+INFO [01-01|10:33:25.335] Submitted transaction                    hash=0x27694ded7cc0decfb7af5869aedbb515daf1933854e101d0a86a7a07b652219c from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=10  recipient=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=40,000,000,000,000,000,000
+INFO [01-01|10:33:25.586] Submitted transaction                    hash=0xb75cfc9d23686304e0f6ea90e5a138331a7ebcbfb0f9abc77c87f92e5166006d from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=11  recipient=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=0
+INFO [01-01|10:33:25.836] Submitted transaction                    hash=0x039765df568523da890b977b6a9cfe08e8276ad30a2857082aba69b6deae4bc8 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=12  recipient=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=0
+INFO [01-01|10:33:26.087] Submitted transaction                    hash=0xdb367318e6b5754bd06d76f938cb64654158869c55b7e9c7b86522451d498a33 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=13  recipient=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=30,000,000,000,000,000,000
+INFO [01-01|10:33:26.338] Submitted transaction                    hash=0x72401fe64c20be686dbe6098767024047add766d2f681c72f74119e2e72669b4 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=14  recipient=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=20,000,000,000,000,000,000
+INFO [01-01|10:33:26.589] Submitted transaction                    hash=0x9938c0e4816bdf5b1feccd26a99b8d13cab427bb7d524a266f04f6bf611b2fa1 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=15  recipient=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=0
+INFO [01-01|10:33:26.839] Submitted transaction                    hash=0x0bdb8d4c7cd24fa3ac533f3ec50d379bfc21146561a8be4d0c44cedd1fa60853 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=16  recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=0
+INFO [01-01|10:33:27.089] Submitted transaction                    hash=0x6e66b51281ad930bfeffe60f99174e7acf84e863ca16dba52556c48155e3e3e5 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=17  recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=30,000,000,000,000,000,000
+INFO [01-01|10:33:27.340] Submitted transaction                    hash=0xf10d603a1896613d9a2be46868ba8bb5b2d25c903202428c857d35a3313152e8 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=18  recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=15,000,000,000,000,000,000
+INFO [01-01|10:33:27.590] Submitted transaction                    hash=0x3ec522a6f4b2af4c12fe3bff630da7c9620969707ed8a5965d168e56b98889f4 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=19  recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=0
+INFO [01-01|10:33:28.085] Submitted transaction                    hash=0xda9a66fe2c83018930a28e695356696763ca8cfec4c9715f89625d200e03e8f2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=198 recipient=0x7a02C467e307cbaf279EA193990E9B98ccBd3446 value=166,000,000,000,000,000,000
+INFO [01-01|10:33:28.328] Submitted transaction                    hash=0x6fd542a7dbe946e650bf6441a1c6a7377b74345131cad5ecc664f386034ea2e3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=199 recipient=0x285F352077624e8e0bED974690D082614e75295c value=61,000,000,000,000,000,000
+INFO [01-01|10:33:33.634] Submitted transaction                    hash=0x7ef0cb76f51d585e04e91899bac9d2a6f8ede02bb1ad3a7e0240b9d0df194634 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=20  recipient=0x70c0440b61ccC53D86eDDaf9e58c37E6a71D6988 value=0
+INFO [01-01|10:33:36.903] Submitted transaction                    hash=0x810278bb1fa511a64d4c0301fd979dc57c3ae5bdbe4154cfc3bf2b30177405a6 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=21  recipient=0x70c0440b61ccC53D86eDDaf9e58c37E6a71D6988 value=0
+INFO [01-01|10:33:37.231] Submitted transaction                    hash=0xafb0b9d47f3b3ae09d5ea3319bb4f52b0b842377655f4b5f4ac7ca58b524d195 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=200 recipient=0x7a02C467e307cbaf279EA193990E9B98ccBd3446 value=1,000,000,000,000,000,000
+INFO [01-01|10:33:38.509] Submitted transaction                    hash=0xd8d7fbe0bc1203eeda3e888993f2b272f0b50c4e23b46ce44e9ebb67e0120ccd from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=22  recipient=0x70c0440b61ccC53D86eDDaf9e58c37E6a71D6988 value=0
+WARN [01-01|10:33:39.357] Served eth_call                          conn=127.0.0.1:50250 reqid=580 duration="789.722µs" err="execution reverted: Note already spent" errdata="\"0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000124e6f746520616c7265616479207370656e740000000000000000000000000000\""
+INFO [01-01|10:33:40.987] Submitted transaction                    hash=0x2cc963a2c3505af27abe9e621abcf05f58d93e4c9e44f79752379a2e04c0cafb from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=23  recipient=0x73467b98Cf333F09cDdAbcda3Ddb56f480995bDC value=0
+INFO [01-01|10:33:42.856] Submitted transaction                    hash=0xa6f0e74258d8d5a6de8a5fba09bb15eb5d984a88995ddbac7e9fc3296ce0845a from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=24  recipient=0xC968371750b5D99aefa488D7Fe415ec523c5C5F7 value=0
+INFO [01-01|10:33:50.910] Submitted transaction                    hash=0x0f5f0d67d7d956e95989138735df3b93d45407c834d4996ea5208f6dc5e8f322 from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=25  recipient=0x809f0884B0F392CF8dD4b8271E3ada465333F920 value=0
+INFO [01-01|10:33:51.161] Submitted transaction                    hash=0x6d39e49a20b6cf9ba761cbf701de8c15664336e57ffc6692193314e9637e799a from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=26  recipient=0xf15ce937dE53Ea7B8FaF5ae51EA93776d35113dA value=0
+INFO [01-01|10:33:51.412] Submitted transaction                    hash=0xa79370c5b35844182672f795bd41ac710f7c1b821099799c802ddbef317fb4da from=0x5EC08cb755b5c6984699a7148BE12A131a13b72f nonce=27  recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=0
+INFO [01-01|10:33:52.885] Submitted transaction                    hash=0x58a8213bf5592b6e9544134a75fa7765643270d73ef260940968c962b0e0e63f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=201 recipient=0x04A81Ba204CBAba42f1f00d8c643dC9781816725 value=0
+INFO [01-01|10:33:53.625] Submitted contract creation              hash=0xdbc7d95ae985ffaa1ee7f0ca5f195f16cfb9b3166acdd7decb98df5c1d44073e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=202 contract=0xD2948D740E96AFDF7C4A0C71C41BE2eaF716c0D2 value=0
+WARN [01-01|10:33:53.641] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=12 duration="415.241µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:53.910] Submitted contract creation              hash=0xeadb9df9e52137968d662b4fec35ef13c4eb40b2812a8fb184cd0468e3b959c9 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=203 contract=0xabB6BB1933486103F01c2012aa202c582a91A9D5 value=0
+INFO [01-01|10:33:54.284] Submitted contract creation              hash=0xf87a304491b7b26db64a70355ff4baffc7ad2f6e3355bf79b586c93ae33876ba from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=204 contract=0x5Fa1d57F0E1EB939C729700a171933c7D77b2987 value=0
+INFO [01-01|10:33:54.534] Submitted contract creation              hash=0xb20acf8ffcf4508dfbe96d1864f1c30627d6864437df6c767d374f62f39e0f03 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=205 contract=0x4E5Cdd53f698Ef0827CdB7419b1Ff40C328F7AfA value=0
+WARN [01-01|10:33:54.543] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=37 duration="371.708µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:54.785] Submitted contract creation              hash=0xbcc035c86e255ca4caa5dd355684c422ded5725b1c809cbc00caf9bd261ef153 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=206 contract=0xb85Db1875230c55115c999107d50C25d4B73caBd value=0
+WARN [01-01|10:33:54.795] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=48 duration="419.307µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:55.036] Submitted contract creation              hash=0x1d45607631908af6c0e7a28aa7cf1bf56965bf6a336e19f15b07d2e5f63b812f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=207 contract=0x9cB7DFC74229bDeb7713c7bb0379215B716615A8 value=0
+WARN [01-01|10:33:55.049] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=59 duration="592.633µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:55.286] Submitted contract creation              hash=0xfce7ec9c039e5fafe82c3dc60bb1fb98eb71c70a77604c8a715c05d5acdde831 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=208 contract=0xFD43EF0c7426c7eBF165De41FAa1724553B9623C value=0
+WARN [01-01|10:33:55.296] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=70 duration="398.557µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:55.538] Submitted contract creation              hash=0x00a79480ae4e93253a04e5aebc19a642b65caf680325b9c2d1768a2e503bc152 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=209 contract=0xD988fB60bF8d06F9C4Fc8832dbB9DB407e25d6A5 value=0
+WARN [01-01|10:33:55.547] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=81 duration="418.286µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:55.789] Submitted contract creation              hash=0x97afadeaed9e73ffe6ed955763f30ae9ca517948429181269617dca3d86005bc from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=210 contract=0x0Cd7B5A682c29056e01074496CBFBE512cf7B60b value=0
+WARN [01-01|10:33:55.799] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=92 duration="415.942µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:56.039] Submitted contract creation              hash=0x8c34e191a3c67adb0fc461663d83179d0c0e6fe136de370c7e712d6a204eb379 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=211 contract=0x6d660Ee236561d3dbF3dDF7503771DB0E58F5012 value=0
+WARN [01-01|10:33:56.047] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=103 duration="421.931µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:56.290] Submitted contract creation              hash=0x44723fe01901f9a7335d1e279d407a0149ae6352161dc7ae8fce2a317e1ed373 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=212 contract=0x556d6BEdfed32dCB89DA5EE9121a0fa5f95A47C2 value=0
+WARN [01-01|10:33:56.298] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=114 duration="416.393µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:56.540] Submitted contract creation              hash=0x8486c4910350c58c29ce4a5ac00399b91e6f991b06f831ddde63eab5baa4caf7 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=213 contract=0xeAC1453E317783a48B2420796b52f40588C593e0 value=0
+WARN [01-01|10:33:56.550] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=125 duration="412.037µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:56.791] Submitted contract creation              hash=0x302e4f6e337ca3391cdfb07b5c1daea75694588f62ebadbd52a0e95eb5c068ee from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=214 contract=0x7E1Bc9BE022bDF84f0E19AD3dcc3c15546D08281 value=0
+WARN [01-01|10:33:56.799] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=136 duration="399.719µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:57.041] Submitted contract creation              hash=0x56de37758a8862069ff934eddea511f150f62f6adf7b10465fe49038430d2e26 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=215 contract=0xCb45599F65Bb161c749822d6a89D628b921A6cF2 value=0
+WARN [01-01|10:33:57.049] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=147 duration="396.434µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+WARN [01-01|10:33:57.161] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=148 duration=104.172316ms err="execution reverted" errdata="\"0x\""
+INFO [01-01|10:33:57.378] Submitted transaction                    hash=0x4d61fac1a0394122d411bdd2ee186c99651e13fd12a6d8371c2a73331d29728a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=216 recipient=0xCb45599F65Bb161c749822d6a89D628b921A6cF2 value=16,666,000,000,000,000
+INFO [01-01|10:33:57.874] Submitted transaction                    hash=0xc8d32c418ed97247f33bdfd783310b1f8ac0082ba0e1db11bad717575e09430b from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=217 recipient=0xCb45599F65Bb161c749822d6a89D628b921A6cF2 value=49,999,000,000,000,000
+INFO [01-01|10:33:58.014] Submitted transaction                    hash=0x6aee31f9849392c38a9fae8b302cd1ce790e869ec628b2601930059d7d612941 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=218 recipient=0xCb45599F65Bb161c749822d6a89D628b921A6cF2 value=1,000,000,000,000
+INFO [01-01|10:33:58.308] Submitted transaction                    hash=0x721c23dcb581778ce88e161473706e192a8433671c36f0016a402a4c68753b76 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=219 recipient=0xCb45599F65Bb161c749822d6a89D628b921A6cF2 value=787,000,000,000,000
+WARN [01-01|10:33:58.317] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=177 duration="750.465µs" err="execution reverted: Too many notes" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e546f6f206d616e79206e6f746573000000000000000000000000000000000000\""
+INFO [01-01|10:33:58.510] Submitted contract creation              hash=0xea292b6e569f9d40b20af6e6464efebd2b31f5d6fc557ac9aca3a6273e1b2002 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=220 contract=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=0
+WARN [01-01|10:33:58.518] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=188 duration="406.248µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:58.760] Submitted contract creation              hash=0x3939dbc718d8fccd705a6e8b2435d99f98f0c08cf11aa494bf888971fec95861 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=221 contract=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=0
+WARN [01-01|10:33:58.771] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=199 duration="419.869µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:59.011] Submitted contract creation              hash=0xd547532d09f6652492194f18597dc24236bb3ff734dd484d262e7b9c621d49f6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=222 contract=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=0
+WARN [01-01|10:33:59.019] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=210 duration="437.945µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:59.261] Submitted contract creation              hash=0x3948d5b5c9b41c1afc7f37a3cb759d1a61eedcdbd7179865c5c02107ae584227 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=223 contract=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=0
+WARN [01-01|10:33:59.269] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=221 duration="411.767µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:59.512] Submitted contract creation              hash=0x5e90cf45b7624d78c78c0601bb2df840d8d4dfdc8a400b2adbc2351bdcab3935 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=224 contract=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=0
+WARN [01-01|10:33:59.520] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=232 duration="395.843µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:33:59.762] Submitted contract creation              hash=0x1e64f4c748e81e799318479f870604e21e55672001bf8deb29fec58ed5e665aa from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=225 contract=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+WARN [01-01|10:33:59.769] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=243 duration="422.102µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:00.013] Submitted contract creation              hash=0x3a74a15cceb003e8c82ab27e3cf4cd3bf3eee5c906e4875853e62b72d7cb12a9 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=226 contract=0x0593F793c2C5E4eB696f15F8d6a4B99f7986f25e value=0
+WARN [01-01|10:34:00.021] Served eth_estimateGas                   conn=127.0.0.1:60078 reqid=254 duration="402.062µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:00.263] Submitted transaction                    hash=0xff79e8a1da6a3a406c40f3c1a6c039d16c4dc3ef6ced30afe7daa8a06cbe5925 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=227 recipient=0x8963120D8c4bC86C527B10b19387895B95389436 value=545,000,000,000,000,000,000
+INFO [01-01|10:34:00.514] Submitted transaction                    hash=0xdbe7582d4b5be03cd192f98c2a4e8469339d93ed0d018e1e068c62170ec11960 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=0   recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=0
+INFO [01-01|10:34:00.764] Submitted transaction                    hash=0x97f35092681941212a1a031549a2f9b356dc69ec45a9d793a69f45765180af47 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=1   recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=12,000,000,000,000,000,000
+INFO [01-01|10:34:01.015] Submitted transaction                    hash=0x4ead26250d356b0aa42636d2cc18f86d975f68c93ebe68bc05574deac45b72a5 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=2   recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=200,000,000,000,000,000,000
+INFO [01-01|10:34:01.266] Submitted transaction                    hash=0x7a1c3d963128970eb1df07efd03854537b39a9dee967015cfcdc501159a5003b from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=3   recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=0
+INFO [01-01|10:34:01.516] Submitted transaction                    hash=0xccfe7060d8233de839a7a93360a6acf79f75fcdc9d3cfef326cc5e3d73039cf0 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=4   recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=0
+INFO [01-01|10:34:01.766] Submitted transaction                    hash=0x0e033e547e3e045bdbe2a5b215423117a4283ae1455c8989dad0aeb714b6bf97 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=5   recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=12,000,000,000,000,000,000
+INFO [01-01|10:34:02.017] Submitted transaction                    hash=0xd8321fbed7525370376a47d47880dc3931084ba019b3fe7576d154a0b92cdd73 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=6   recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=100,000,000,000,000,000,000
+INFO [01-01|10:34:02.267] Submitted transaction                    hash=0xcb658d9f3625aa99ca44154259553c6f32da9bfc487f011f4ec905a88a2b4208 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=7   recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=0
+INFO [01-01|10:34:02.518] Submitted transaction                    hash=0x2fc71b831f7beb4185620baeed4088386e889c6a7f4f84763fd082b5140cd0a7 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=8   recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=0
+INFO [01-01|10:34:02.769] Submitted transaction                    hash=0x3c886b52d4c2829ba7f6e6e2174ae579f6d165a0d5e7accd1a662c6cf67b91b0 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=9   recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=12,000,000,000,000,000,000
+INFO [01-01|10:34:03.020] Submitted transaction                    hash=0x2ea70a55e465e33ad1e9856f93d64c70fe0e5f2547edd73b4dbe99c865a52db7 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=10  recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=60,000,000,000,000,000,000
+INFO [01-01|10:34:03.270] Submitted transaction                    hash=0xed86d3efac052083ee5d949a7756fc06b9548690b7e7c384413ff0ba51f64d81 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=11  recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=0
+INFO [01-01|10:34:03.520] Submitted transaction                    hash=0x0144095601444be206151cf9a46ddeeac0b8362644b7b26373ec2d2a6606e975 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=12  recipient=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=0
+INFO [01-01|10:34:03.771] Submitted transaction                    hash=0x7f4b6b525ed4f4bbf3b1f9ca1983c021fc1dbece345c4963d68da30062763109 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=13  recipient=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=40,000,000,000,000,000,000
+INFO [01-01|10:34:04.021] Submitted transaction                    hash=0xfb1ef764f111c04b73cc5f10de9d227c6018a330baf5ae99108cc8b4982939fa from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=14  recipient=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=30,000,000,000,000,000,000
+INFO [01-01|10:34:04.271] Submitted transaction                    hash=0xd6dc02a2593ed4dacd319e8d4046ee3a9f8c75ecfa91487d18cbcde7ead9cae7 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=15  recipient=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=0
+INFO [01-01|10:34:04.522] Submitted transaction                    hash=0xc08570c744c8d7dbced8e9657e2894ebab986fd64f498cb29c60d0e10012acfa from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=16  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=0
+INFO [01-01|10:34:04.772] Submitted transaction                    hash=0x68dd029dcf2c0b8fba25e1a86490bfaa36d05dfa518d7a407f4410d4f8b86176 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=17  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=40,000,000,000,000,000,000
+INFO [01-01|10:34:05.023] Submitted transaction                    hash=0x97ccd66d8cc01e1c5956a6a3aa3933c03186421ce4bb2dda96b83eb38bd36941 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=18  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=30,000,000,000,000,000,000
+INFO [01-01|10:34:05.274] Submitted transaction                    hash=0x78b32f4b5fdb3911cdd7e11d9b16b4f80323937fad81117f9a59c69f4d969097 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=19  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=0
+INFO [01-01|10:34:05.818] Submitted transaction                    hash=0xfc7e73ec2a415897de119e36ce5cafeb29860d61c41de1bbe9805cc10e0bb90e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=228 recipient=0x0593F793c2C5E4eB696f15F8d6a4B99f7986f25e value=161,000,000,000,000,000,000
+INFO [01-01|10:34:08.398] Submitted transaction                    hash=0xf8caa43aa8a6fbea1d5eac30d95e86dacbc666788216a8520746b125cc11726a from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=20  recipient=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+INFO [01-01|10:34:09.983] Submitted transaction                    hash=0x7bbba63111f6097cc42a1ec9e8b59afb50bd7e5a415de7ff65521a27caca92fd from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=21  recipient=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+INFO [01-01|10:34:17.035] Submitted transaction                    hash=0xf59fd2202947ca4f2f3ef121027adfaaa319b131fd62d60a392d6f5261178532 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=22  recipient=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+INFO [01-01|10:34:17.443] Submitted transaction                    hash=0x2b9db4cbfeaf7cc1cddde381293e6ff74bc2961496cce149219262d7602b5080 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=229 recipient=0x0593F793c2C5E4eB696f15F8d6a4B99f7986f25e value=50,000,000,000,000,000,000
+INFO [01-01|10:34:20.845] Submitted transaction                    hash=0xde9511b94e740a61bf2851d4459817cae48c6792ee6d9469d92faae5f3932cb1 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=23  recipient=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+INFO [01-01|10:34:35.737] Submitted transaction                    hash=0x93b5b4f01f45e8be8477e7bd0b82152edae121708a9f1be532093b7f752d7c1a from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=24  recipient=0x47a0b71C7814642BE9fd03217C75BD124Ed1A7CB value=0
+INFO [01-02|04:35:40.035] Submitted transaction                    hash=0x92969edbe39293b4ea164e7eefae5be9a3fe647f3e148586072f0e4cece5b5bc from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=230 recipient=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E value=1
+INFO [01-01|10:34:37.212] Submitted transaction                    hash=0x135efa6f6ce124fcc10e1e166439ebdf481052782d1f1d46c72657bac9e2ae55 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=25  recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=0
+INFO [01-01|10:34:37.462] Submitted transaction                    hash=0x33bea10127f2fcf6960eef0ee3d8caf82ec0b6b3ccb539451bd7f4384df9ece9 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=26  recipient=0xa15971ADE1fdf1E8D3cC11CFa9dD42765FdFB25E value=0
+INFO [01-01|10:34:37.713] Submitted transaction                    hash=0x14cb392f6336c7de7f58d0cdeac293d88563628ca5397a48745484289f7ec491 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=27  recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=0
+INFO [01-01|10:34:37.963] Submitted transaction                    hash=0xfd31e020709df32c2f6478f1bb24823611d359e21b3656653c2b01ae8c6b1e32 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=28  recipient=0x1E0c4e02e8598A5BDb4F5AC9432fCf344D886b53 value=0
+INFO [01-01|10:34:38.213] Submitted transaction                    hash=0x445c5a2100cb86b1a8e5a5bb784f05c7e7c401fd8f7a052370cbe999cc1b9a2b from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=29  recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=0
+INFO [01-01|10:34:38.465] Submitted transaction                    hash=0xf33bd663ce88c20f0ecb57dc026ccda480aa833503ad047506e2c6b4cb16574c from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=30  recipient=0x597D2371660d8e7Dd1a998D43CE83D2BDF8F2629 value=0
+INFO [01-01|10:34:38.715] Submitted transaction                    hash=0xf5759b8f9ade06645a0da56af11b98e44edacf8996025dee8dfc6719edcf8628 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=31  recipient=0x86Ff8EdE4E6e83A3fD62d7C1eC9a5AC2aE4AF692 value=0
+INFO [01-01|10:34:38.966] Submitted transaction                    hash=0x3e411a99ba51e6912add8e39bbf1c7cc4d39807b70f368dd1a9e6c18a69b7283 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=32  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=0
+INFO [01-01|10:34:39.217] Submitted transaction                    hash=0xdd06d31899fa727ca64dcb1e37483aa7a4d68c5e273e1ea6fa07333097867ba2 from=0x8963120D8c4bC86C527B10b19387895B95389436 nonce=33  recipient=0xdaE6d7aF923A761A64620fF2404585aFd6E53b4d value=0
+INFO [01-01|10:34:39.998] Submitted contract creation              hash=0xe97aa1fe45361565914f7eb01dbbcf4b88bf600630ec166737715f7006dc64da from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=231 contract=0x3C1Ce51b2E4fD36bA8303e74BC63Be9CcA813A2E value=0
+WARN [01-01|10:34:40.026] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=5 duration="524.853µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:40.293] Submitted contract creation              hash=0x2a38d888db4e01e7a591bd9280ff64bb527aa36b0b6f2e81576132cf0f258ef3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=232 contract=0x637E73F2B7cc7EAe2c77aa54BD8E3774FD6Be9E8 value=0
+INFO [01-01|10:34:40.681] Submitted contract creation              hash=0xcd520b9b02311293971d63efacc72b7bc29e15f636dfdd730c0a9df6da5a5783 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=233 contract=0x4b5F7ACeb96e33Beabda41b793D59fC7Cdf79e2c value=0
+INFO [01-01|10:34:40.932] Submitted contract creation              hash=0x56ff8a2d715094f3cf72a414ab3a2ef51b0342c9fa76a7cda63d34297e8d5466 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=234 contract=0x553F909BD69b9cf5b37A94FeFC657737035C2d17 value=0
+WARN [01-01|10:34:40.945] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=15 duration="438.465µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:41.182] Submitted contract creation              hash=0x4f15080172fd16a894daaf95ed0aba3137f054114ba7d2053df00a40ca6fe411 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=235 contract=0x3842E6a9f173e02bC6C25E872B71BbD12Abd8701 value=0
+WARN [01-01|10:34:41.217] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=19 duration="492.425µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:41.433] Submitted contract creation              hash=0x8f8f54c75f3f56245c1c611248450922367ab38fed040a47eee1f708954a3b5f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=236 contract=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+WARN [01-01|10:34:41.468] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=25 duration="463.332µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:41.685] Submitted contract creation              hash=0xd642c061a6d49cc0a5a934ce3140e0beac9b7c266c64ff5b5225200da146974c from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=237 contract=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=0
+WARN [01-01|10:34:41.717] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=31 duration="491.684µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:41.935] Submitted contract creation              hash=0x40c898bc46047d938bd5494e58ee61d70e7edcf0737d6109b71d561024032b92 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=238 contract=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=0
+WARN [01-01|10:34:41.973] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=37 duration="500.346µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:42.185] Submitted contract creation              hash=0x10569449576c0c99b6904e30c53667f2bd7d22532f547335e23e8c1b7f5f19d6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=239 contract=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+WARN [01-01|10:34:42.200] Served eth_estimateGas                   conn=127.0.0.1:50680 reqid=43 duration="454.769µs" err="execution reverted: error ProgramUpToDate()" errdata="\"0xcc944bf2\""
+INFO [01-01|10:34:42.435] Submitted transaction                    hash=0x8b40ec585f18f63fe7912910073800a9dd1bf2c0e4839badc32f2aa9f68e730a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=240 recipient=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C value=600,000,000,000,000,000,000
+INFO [01-01|10:34:42.685] Submitted transaction                    hash=0xb8e9ca1a8bca057a4fac9276064a7f80ebe4f9fb7b10cadd058e92d313dc553d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=241 recipient=0x162A0cCb0E8FE53efd80ce86A1b149BA696F9D2B value=5,000,000,000,000,000,000
+INFO [01-01|10:34:42.935] Submitted transaction                    hash=0x12c52c14366adb2e8f43d5c6a7cc9197a61815712f66ece250a81c1531b42fb6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=242 recipient=0x42Ba673d0Db74C6fccC53d6123131dc0CbC11Ad6 value=2,000,000,000,000,000,000
+INFO [01-01|10:34:43.186] Submitted transaction                    hash=0x77dee5955818e6508b61d5bb1c0a905e6ee033c2f96d9239c0dbdbe76e9f1063 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=0   recipient=0x3842E6a9f173e02bC6C25E872B71BbD12Abd8701 value=0
+INFO [01-01|10:34:43.437] Submitted transaction                    hash=0x9e7f07ee0ceb5785fe7dcb665195367962a9be14d5714ad529a9e3547e6ed3aa from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=1   recipient=0x3842E6a9f173e02bC6C25E872B71BbD12Abd8701 value=25,000,000,000,000,000,000
+INFO [01-01|10:34:43.687] Submitted transaction                    hash=0x4d97c250a12dc028475c1d098372da1729fe5ba6feadb341195bdc7f6c603c88 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=2   recipient=0x3842E6a9f173e02bC6C25E872B71BbD12Abd8701 value=110,000,000,000,000,000,000
+INFO [01-01|10:34:43.938] Submitted transaction                    hash=0xbbf3ed3754ef8cf34b2ec9ad4a06c3e9a38b8940dda5db41be7a9ba5fc642258 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=3   recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:34:44.189] Submitted transaction                    hash=0x31ccdfdb779362c5e9eeae1f4f89c8af4c52eae609daf202effda3d26ee1bccb from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=4   recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=25,000,000,000,000,000,000
+INFO [01-01|10:34:44.439] Submitted transaction                    hash=0x6eabbad20bed6055a66b801eee75031485d48fb9182417613a058a51bc9fbfb7 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=5   recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=210,000,000,000,000,000,000
+INFO [01-01|10:34:44.690] Submitted transaction                    hash=0x7ae0c620094bfd740553ffb32fee925efec74736f404358e7dfe2d3300c20a0d from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=6   recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=0
+INFO [01-01|10:34:44.940] Submitted transaction                    hash=0x8714ff6532dd4aea4df7d389db8f56d650c18f855be5e13b69cf65e8864e90cf from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=7   recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=25,000,000,000,000,000,000
+INFO [01-01|10:34:45.191] Submitted transaction                    hash=0x95f3c891da1a1247a1844b81b8944dbc95f10ed176cc996e7c0fae1a0f22d223 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=8   recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=110,000,000,000,000,000,000
+INFO [01-01|10:34:45.442] Submitted transaction                    hash=0x19047410c179ae9076221d6d69e033695e43bf68d0fe9ea6842fe60c9c586d57 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=9   recipient=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=0
+INFO [01-01|10:34:45.692] Submitted transaction                    hash=0xebda7af8c331e082e573c613421a3b8f4c4ebab1a78c4e519dfc74ec86d262b2 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=10  recipient=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=25,000,000,000,000,000,000
+INFO [01-01|10:34:45.943] Submitted transaction                    hash=0x8005959cbc791050e6445a3b391ad7233f9cd42705e3deb6e3d4dc7ee7532317 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=11  recipient=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=15,000,000,000,000,000,000
+INFO [01-01|10:34:46.193] Submitted transaction                    hash=0xf0a68f0e963df1421bb54c7ccdd0dc20cd7d883089548c894784f53e043d433b from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=12  recipient=0x3842E6a9f173e02bC6C25E872B71BbD12Abd8701 value=0
+INFO [01-01|10:34:46.444] Submitted transaction                    hash=0x835218a606428b0f572c8f7f17cf38fabd099a354f67d22644122562a5bee8bd from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=13  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:34:46.694] Submitted transaction                    hash=0x7b8e26052be042a55d09f746bc2eb8bd729e35d9888110e371c77bc435aeb8f8 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=14  recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=0
+INFO [01-01|10:34:46.945] Submitted transaction                    hash=0x7ffe83652cf371846a9548d019f178ca7a68743d7ac54b153e8b0f3dad566ee2 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=15  recipient=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=0
+INFO [01-01|10:34:47.200] Submitted transaction                    hash=0x648efa74ca42a4794d99a4759ae818472c26dffe36e4a6bf22aa1a476e5ac4cb from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=243 recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=50,000,000,000,000,000,000
+INFO [01-01|10:34:47.451] Submitted transaction                    hash=0x8a1052842f7e27f94df119df082e35e67e6049ef057feaaf66892abd9b9159f3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=244 recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=50,000,000,000,000,000,000
+INFO [01-01|10:34:49.798] Submitted transaction                    hash=0x6e0208ac8289c574ccfaf2c3c7ad08ad2e00939259f3fe47e185f3c2782d63bc from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=16  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:34:52.917] Submitted transaction                    hash=0x3a8fabc0bbcdfac3de109cb49c9db1bdea2428f92ad1c695e02bd2040fd92712 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=17  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:34:55.959] Submitted transaction                    hash=0xdabb3fbac50c6472188ccb418933655ce4926f1a29726cf4d0c8b646540bced4 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=18  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:34:56.204] Submitted transaction                    hash=0xaf124542bc905ecca77ccfd85d73b35cef478a0a2c43ae385b1162e7f287c743 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=245 recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=50,000,000,000,000,000,000
+INFO [01-01|10:34:58.551] Submitted transaction                    hash=0xe3caaea3ea4ebbbfa4c280af079686103f682d8e3f4dbb2dbeb61f4d81a462d7 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=19  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:34:58.933] Submitted transaction                    hash=0xcff326cfb32ce273ee508a697a82ec6edee7b95f936dd63eac236a5302658550 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=20  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:35:18.929] Submitted transaction                    hash=0x926e60ac67c9c88594641247e6b6a6354803245fde9c65c70417790defde1982 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=21  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:35:20.524] Submitted transaction                    hash=0x02b43d43e09933822c0405d9249a15053128371479a0ac00691ea98057a661b3 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=22  recipient=0xB74201731dA171E3276344B3aFDeCB86361F9f99 value=0
+INFO [01-01|10:35:20.768] Submitted transaction                    hash=0xc5feb1093094c39539a344623109d8d36a430749a7c2bbc0a669567048790d5d from=0x162A0cCb0E8FE53efd80ce86A1b149BA696F9D2B nonce=0   recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=800,000,000,000,000,000
+INFO [01-01|10:35:21.028] Submitted transaction                    hash=0x0f978c6fdccd2725c405d6245c6f739a940df8c9812876d3abb508dceae3cbac from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=23  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-02|22:36:45.198] Submitted transaction                    hash=0xcbd7aae68c4a3f2758ff22cef3724d35e63cc7c4d036aad8564e4c2fdc55c403 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=246 recipient=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E value=1
+INFO [01-01|10:35:21.229] Submitted transaction                    hash=0xa3c6e9ba406ac082e18e20c4024dc2d6526f09ae47a99f2fa95605b15e5869a2 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=24  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:35:21.480] Submitted transaction                    hash=0x9c7ff802a30f877feddd460d64bbe5549d7c4107cb51eed32ca3eb5664ae43cb from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=25  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:35:21.730] Submitted transaction                    hash=0xd2f4a4416c304bed8274583487e1ce9fd00a97a041d8e2761e91ab759ac4c741 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=26  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:35:21.982] Submitted transaction                    hash=0x4df3eb33e5a0f5b703f0d0ce34f82d506c18d94aefe1ed01b120e3fb88c9a6b0 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=27  recipient=0x631B28009AcC100C4b800fAFD1F78770894279D7 value=0
+INFO [01-01|10:35:22.232] Submitted transaction                    hash=0x4dd9f1b753d81f20f918586db1903f9f74272d1c7652ad79f6fdf79a8a815020 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=28  recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=0
+INFO [01-01|10:35:22.482] Submitted transaction                    hash=0x6888500f089853516a1842cd6dcdcd7ef0ff8faff6c91f31e98d7f20249ad941 from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=29  recipient=0x48e1F1322f34dABEC2943837EbE64a8E10bb067D value=0
+INFO [01-01|10:35:22.734] Submitted transaction                    hash=0xf3a5faca8f4a57cd9d4fc14b95c02a115f996d02da1a87e9d1bc1ef6e0d353eb from=0x80a3ee6337BeA3eBF7DB84f1cbeA19Eb43b7801C nonce=30  recipient=0x363bbf7f3a43af070AceEA95Ec78C9492CE2Fb78 value=0
+INFO [01-01|10:35:22.841] shutting down because of sigint
+INFO [01-01|10:35:22.841] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|10:35:22.841] Waiting background transaction indexer to exit
+INFO [01-01|10:35:22.844] Writing cached state to disk             block=342 hash=b243d0..9ff0b8 root=00644b..6204ec
+INFO [01-01|10:35:22.852] Persisted trie from memory database      nodes=6242 flushnodes=0 size=687.96KiB flushsize=0.00B time=8.022272ms flushtime=0s gcnodes=2633 gcsize=485.80KiB gctime=2.399129ms livenodes=7680 livesize=1.27MiB
+INFO [01-01|10:35:22.853] Writing cached state to disk             block=341 hash=301f6a..5fe639 root=4f7f57..f32a97
+INFO [01-01|10:35:22.853] Persisted trie from memory database      nodes=78   flushnodes=0 size=15.48KiB  flushsize=0.00B time="180.276µs" flushtime=0s gcnodes=0    gcsize=0.00B     gctime=0s         livenodes=7602 livesize=1.26MiB
+INFO [01-01|10:35:22.853] Writing cached state to disk             block=215 hash=617a59..a564ef root=6ec25a..3a6894
+INFO [01-01|10:35:22.853] Persisted trie from memory database      nodes=122  flushnodes=0 size=22.83KiB  flushsize=0.00B time="271.269µs" flushtime=0s gcnodes=0    gcsize=0.00B     gctime=0s         livenodes=7480 livesize=1.23MiB
+INFO [01-01|10:35:22.853] Writing cached state to disk             block=208 hash=a2b44e..fc3984 root=34c530..717551
+INFO [01-01|10:35:22.853] Persisted trie from memory database      nodes=31   flushnodes=0 size=7.26KiB   flushsize=0.00B time="84.074µs"  flushtime=0s gcnodes=0    gcsize=0.00B     gctime=0s         livenodes=7449 livesize=1.23MiB
+INFO [01-01|10:35:22.853] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|10:35:22.853] Persisted trie from memory database      nodes=0    flushnodes=0 size=0.00B     flushsize=0.00B time="2.414µs"   flushtime=0s gcnodes=0    gcsize=0.00B     gctime=0s         livenodes=7449 livesize=1.23MiB
+ERROR[01-01|10:35:22.858] Dangling trie nodes after full cleanup
+INFO [01-01|10:35:22.858] Blockchain stopped
