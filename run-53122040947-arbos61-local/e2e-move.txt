@@ -1,0 +1,33 @@
+
+1. gas of the contract that moves notes
+{"step":"move 16,666: nine notes into nine empty pools","gasUsed":24135413,"gasUsedForL1":0,"l2":24135413,"calldataBytes":6276,"status":"0x1","notesIn":9,"notesOut":9,"proofMs":7815}
+ok   the first move into empty pools fits  24135413
+{"step":"move 16 notes of V8.1 into 16","gasUsed":22101886,"gasUsedForL1":0,"l2":22101886,"calldataBytes":10980,"status":"0x1","notesIn":16,"notesOut":16,"proofMs":13393}
+ok   16 notes, the most in one move, fit  22101886
+{"step":"move one note of V8.1","gasUsed":1971208,"gasUsedForL1":0,"l2":1971208,"calldataBytes":900,"status":"0x1","notesIn":1,"notesOut":1,"proofMs":828}
+{"step":"move 4 notes of V8","gasUsed":5622921,"gasUsedForL1":0,"l2":5622921,"calldataBytes":2916,"status":"0x1","notesIn":4,"notesOut":4,"proofMs":3302}
+ok   the contract holds nothing
+
+2. wallet and relayer
+  relayer: moved 0x145b602ae890d617de08f22ef0a336fd0b0c63d0a4477434f14bbe29bec761ff
+{"step":"the relayer moves 166 from V8.1","gasUsed":13453702,"gasUsedForL1":0,"l2":13453702,"calldataBytes":3588,"status":"0x1","ms":5336}
+ok   166 moved, the old key is empty
+  relayer: moved 0x14403ad47e86504aff5075b9f2463c6f3b3bed1aded68d35a2cb32005dce0132
+{"step":"the relayer moves 61 from V8","gasUsed":4879976,"gasUsedForL1":0,"l2":4879976,"calldataBytes":2244,"status":"0x1"}
+ok   61 from V8 too
+  relayer: moved 0xc6c4d3dacf46ac53b767689c4ebdc9a9a15eabf57bc5939ffc4994ba5c3f21d5
+ok   the same note again is refused
+  relayer: withdrawn 0xd33546e6cef5b98f98e7194c15d73ec99d6f1415e36c920d6567b915bed3d286
+{"step":"withdraw 100, one note, paid by the relayer","gasUsed":355765,"gasUsedForL1":0,"l2":355765,"calldataBytes":196,"status":"0x1","ms":1647}
+ok   100 at a new address
+  relayer: paid 0xcb6dde7a35e5ec2c0c3aa403249328fd5457fbe0b5a55292f5b46821c1380130
+  relayer: withdrawn 0xd8ac911321476cbe4897229f637698d90ca0742d5a93001663f17208a5d46f7e
+  relayer: withdrawn 0x20bc7a3b96cc78aaf3fbc91b6201c1526366edce03cb5531897ba889cb7a3de8
+  relayer: withdrawn 0x43d6754b7b3e50f2b2575ee98267bc3d5d5c08d8f3c66e750284ddaadac2bdcb
+{"step":"withdraw 37: 30 from one pool","gasUsed":472196,"gasUsedForL1":0,"l2":472196,"calldataBytes":356,"status":"0x1","ms":10444}
+{"step":"withdraw 37: 5 from one pool","gasUsed":335578,"gasUsedForL1":0,"l2":335578,"calldataBytes":196,"status":"0x1","ms":10444}
+{"step":"withdraw 37: 2 from one pool","gasUsed":391110,"gasUsedForL1":0,"l2":391110,"calldataBytes":260,"status":"0x1","ms":10444}
+ok   37 at a new address, with change made first
+{"step":"withdraw one note without a relayer","gasUsed":2473551,"gasUsedForL1":0,"l2":2473551,"calldataBytes":59268,"status":"0x1"}
+ok   one note without any relayer
+9 checks passed, 0 failed

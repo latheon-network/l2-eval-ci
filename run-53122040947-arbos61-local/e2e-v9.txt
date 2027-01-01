@@ -1,0 +1,71 @@
+{"step":"deploy post-quantum verifier","gasUsed":3340188,"gasUsedForL1":0,"l2":3340188,"calldataBytes":15216,"status":"0x1","codeBytes":15202}
+{"step":"deploy hybrid registry","gasUsed":1554586,"gasUsedForL1":0,"l2":1554586,"calldataBytes":6252,"status":"0x1","codeBytes":6118}
+
+1. the deposit router over nine pools
+{"step":"deploy pool of 10000","gasUsed":5342251,"gasUsedForL1":0,"l2":5342251,"calldataBytes":23854,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 5000","gasUsed":5342263,"gasUsedForL1":0,"l2":5342263,"calldataBytes":23854,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 1000","gasUsed":5342263,"gasUsedForL1":0,"l2":5342263,"calldataBytes":23854,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 500","gasUsed":5342263,"gasUsedForL1":0,"l2":5342263,"calldataBytes":23854,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 100","gasUsed":5342247,"gasUsedForL1":0,"l2":5342247,"calldataBytes":23853,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 50","gasUsed":5342247,"gasUsedForL1":0,"l2":5342247,"calldataBytes":23853,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 10","gasUsed":5342247,"gasUsedForL1":0,"l2":5342247,"calldataBytes":23853,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 5","gasUsed":5342247,"gasUsedForL1":0,"l2":5342247,"calldataBytes":23853,"status":"0x1","codeBytes":23736}
+{"step":"deploy pool of 1","gasUsed":5342231,"gasUsedForL1":0,"l2":5342231,"calldataBytes":23852,"status":"0x1","codeBytes":23736}
+{"step":"deploy deposit router","gasUsed":2104330,"gasUsedForL1":0,"l2":2104330,"calldataBytes":8683,"status":"0x1","codeBytes":8448}
+{"probe":"49,999 (24 notes) into nine empty pools, estimate","answer":"eth_estimateGas: execution reverted"}
+{"step":"first deposit: 16,666, one note into each of the nine empty pools","gasUsed":21751183,"gasUsedForL1":0,"l2":21751183,"calldataBytes":3044,"status":"0x1","notes":9}
+ok   one note into each of nine empty pools fits  21751183
+{"step":"deposit of 49,999, 24 notes, all pools hold notes","gasUsed":26268747,"gasUsedForL1":0,"l2":26268747,"calldataBytes":7844,"status":"0x1","notes":24}
+ok   49,999 in 24 notes fits  26268747
+{"step":"deposit of 1, one note","gasUsed":1678926,"gasUsedForL1":0,"l2":1678926,"calldataBytes":484,"status":"0x1","notes":1}
+{"step":"deposit of 787, ten notes","gasUsed":11853049,"gasUsedForL1":0,"l2":11853049,"calldataBytes":3364,"status":"0x1","notes":10}
+ok   more than 24 notes are refused
+
+2. wallet, shop, relayer
+{"step":"deploy wallet pool of 100","gasUsed":5342283,"gasUsedForL1":0,"l2":5342283,"calldataBytes":23856,"status":"0x1","codeBytes":23736}
+{"step":"deploy wallet pool of 50","gasUsed":5342283,"gasUsedForL1":0,"l2":5342283,"calldataBytes":23856,"status":"0x1","codeBytes":23736}
+{"step":"deploy wallet pool of 10","gasUsed":5342267,"gasUsedForL1":0,"l2":5342267,"calldataBytes":23855,"status":"0x1","codeBytes":23736}
+{"step":"deploy wallet pool of 5","gasUsed":5342267,"gasUsedForL1":0,"l2":5342267,"calldataBytes":23855,"status":"0x1","codeBytes":23736}
+{"step":"deploy wallet pool of 1","gasUsed":5342267,"gasUsedForL1":0,"l2":5342267,"calldataBytes":23855,"status":"0x1","codeBytes":23736}
+{"step":"deploy payment contract","gasUsed":1966404,"gasUsedForL1":0,"l2":1966404,"calldataBytes":8365,"status":"0x1","codeBytes":8226}
+{"step":"deploy deposit router of the wallet","gasUsed":2014364,"gasUsedForL1":0,"l2":2014364,"calldataBytes":8587,"status":"0x1","codeBytes":8448}
+{"step":"the buyer deposits 161 (100 + 50 + 10 + 1)","gasUsed":9749648,"gasUsedForL1":0,"l2":9749648,"calldataBytes":1444,"status":"0x1"}
+ok   the wallet finds 161 in four notes
+  relayer: paid 0xdd842dd7479c4f13280d965420c41e0d72432d812640233f75c5abcb5aec05ba
+{"step":"pay 37 from one note of 50","gasUsed":12416777,"gasUsedForL1":0,"l2":12416777,"calldataBytes":1028,"status":"0x1","price":37,"notesIn":1,"outputs":10,"proofMs":1791,"ms":419}
+ok   37 paid, the shop sees it
+  relayer: paid 0x07cd996a2f90ba447368118879cae5d571f8ec542a49e5ba94c027590931b95f
+{"step":"pay 100 exactly, no change","gasUsed":1744362,"gasUsedForL1":0,"l2":1744362,"calldataBytes":420,"status":"0x1","price":100,"notesIn":1,"outputs":1,"proofMs":1445,"ms":125}
+ok   100 paid, the shop sees it
+  relayer: paid 0x36eb5d37d79bf48e71bf7705a23fc46c9cc830c33bdb7c110bb52c08183132b3
+{"step":"pay 23 from several notes","gasUsed":6550092,"gasUsedForL1":0,"l2":6550092,"calldataBytes":996,"status":"0x1","price":23,"notesIn":5,"outputs":5,"proofMs":6662,"ms":371}
+ok   23 paid, the shop sees it
+ok   the same order from another wallet is refused
+  relayer: paid 0x1478cce93561c55e4e28a3a9262c0a8d8e9e21b79d925392e70929c46c1dca81
+{"step":"refund of 17","gasUsed":12589969,"gasUsedForL1":0,"l2":12589969,"calldataBytes":1092,"status":"0x1","ms":1885}
+ok   17 came back, private  18
+  relayer: paid 0xf0388b7dd8e04bfcb17903972243a87cd4de1d1c906619ab2142c84b280eb3fe
+{"step":"the shop joins its notes","notesBefore":18,"notesAfter":8,"payments":[1],"ms":15112}
+ok   the shop has 143 in the fewest notes  8
+
+3. the report, one proof, the key alone
+ok   the accountant finds no problems in the report  []
+ok   revenue 160, returned 17
+{"step":"report made and checked","ms":107,"bytes":10115}
+ok   "I paid", with the receipt
+ok   the buyer's key alone finds the same money  18
+ok   the shop's key alone finds the same money  143
+
+4. settlement
+  relayer: finalize batch 1 of pool 0: 0x408b51b1901e63c850886dc4022629eaf1ec075ead31347409a7700504e84ee4
+  relayer: finalize batch 2 of pool 0: 0x0d9b7973329319b77dcd87aa6c2525d90861b2d46824cb0b72bec3fdde981bbd
+  relayer: finalize batch 1 of pool 1: 0xdafecdc87ec687147d3099964746417289e5bc83355800b728c36617ffb79482
+  relayer: finalize batch 2 of pool 1: 0x329f468370110083ccd5f9c1a9a65d0adce886210551db90e7aecd1c5cfc357d
+  relayer: finalize batch 1 of pool 2: 0x4f8ce4bb25272087249417c18ec81f4e07f993af572c14a70be0ee84233ca3fd
+  relayer: finalize batch 2 of pool 2: 0x5d833de4576f5a36386dec58715b3b4aa07dfc77a15d1fa5b771b2f4ea05f32e
+  relayer: finalize batch 1 of pool 3: 0xc36995eccfd28b33edf73f3e8d1b017eb396e51e73f8988000262a1b74c698da
+  relayer: finalize batch 1 of pool 4: 0x0894faee248dd7f375262256492472d8c9f3e8cca4d91f1bb9077d7561b00ef3
+  relayer: finalize batch 2 of pool 4: 0xece796dc9148114c49b4b1bc4fed7baaa038107de2805b91205f95edb57f91c7
+ok   the relayer has its money back  {"before":["0","0","0","25","22"],"after":["200","100","60","30","30"],"sent":9}
+ok   the balances stay  18
+17 checks passed, 0 failed
