@@ -12,6 +12,8 @@ on:
       new_image:
         description: 'Node image to move to'
         default: 'offchainlabs/nitro-node:v3.13.0-b72783f'
+  push:   # only the free job below
+    paths: ['.github/workflows/arbos61-stack.yml', 'testnet/chain/config-check.mjs']
 
 permissions:
   contents: write
@@ -25,8 +27,33 @@ defaults:
     shell: bash
 
 jobs:
+  preflight:   # free, no secrets: everything that can be known before ETH is spent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: sudo passes the environment on (sudo-rs of Ubuntu 26.04 does not)
+        run: |
+          export PROBE=yes; [ "$(sudo -E sh -c 'echo $PROBE')" = yes ]; [ "$(CONFIRM=61 sudo -E sh -c 'echo $CONFIRM')" = 61 ]
+      - name: Both node images accept the config of our chain
+        run: |
+          (cd testnet/chain && npm ci --no-audit --no-fund > /dev/null 2>&1 && node config-check.mjs /tmp/node-config.json)
+          . <(grep '^NITRO_IMAGE=' testnet/.env.example); bad=0
+          for image in "$NITRO_IMAGE" "${{ inputs.new_image || 'offchainlabs/nitro-node:v3.13.0-b72783f' }}"; do
+            docker pull -q "$image"; echo "== $image"
+            timeout 60 docker run --rm -v /tmp/node-config.json:/config/node-config.json:ro "$image" --conf.file /config/node-config.json --ensure-rollup-deployment=false > /tmp/o.txt 2>&1 || true
+            grep -v DEBUG /tmp/o.txt | tail -12 | cut -c1-300
+            # with no parent chain to talk to, a good config ends at the connection, a bad one before it
+            if grep -qi 'configuration error\|unknown flag\|invalid keys\|error parsing\|Usage of' /tmp/o.txt || ! grep -qi 'connection refused\|parent chain\|127.0.0.1:1' /tmp/o.txt; then echo "::error::$image does not accept the config"; bad=1; fi
+          done; exit $bad
+
   stack:
-    runs-on: ubuntu-latest
+    needs: preflight
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04   # sudo -E below needs the classic sudo
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4

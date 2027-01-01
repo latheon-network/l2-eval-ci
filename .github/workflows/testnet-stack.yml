@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   stack:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # sudo -E below needs the classic sudo
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
