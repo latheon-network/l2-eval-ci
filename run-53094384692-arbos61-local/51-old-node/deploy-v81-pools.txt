@@ -1,0 +1,33 @@
+05:29:12 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 998977.9997584 LTH
+05:29:12 1. Deploy: 5 new pools, the router over 9 pools, the pay router
+05:29:13    PoolV81_10000: 0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA  (block 45, gas 2759108)
+05:29:13    PoolV81_5000: 0x0702AA6Ec5fbC66a4CcdDaaa9B29CB667F6528e3  (block 46, gas 2759108)
+05:29:13    PoolV81_1000: 0x726dA98eA36289AA08EFCf638154DfA82F9FDEB6  (block 47, gas 2759096)
+05:29:13    PoolV81_500: 0x858c481353E5CD7485c35FcEc35b2c9150218d93  (block 48, gas 2759096)
+05:29:13    PoolV81_5: 0xD542490eBA60E4B4d28d23c5B392b1607438F3cc  (block 49, gas 2759084)
+05:29:14    RouterV81x9: 0x663e903Ff15A0e911258cEA2116b2071e80fED68  (block 50, gas 1327318)
+05:29:14    PayRouterV3: 0xED7EC2d4d4d9a6a702769679FB5A36f55EBf197B  (block 51, gas 1015968)
+05:29:14 2. Checks
+05:29:14    ✔ pool 10000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+05:29:14    ✔ pool 5000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+05:29:14    ✔ pool 1000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+05:29:14    ✔ pool 500: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+05:29:14    ✔ pool 100: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+05:29:14    ✔ pool 50: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+05:29:14    ✔ pool 10: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+05:29:14    ✔ pool 5: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+05:29:14    ✔ pool 1: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+05:29:14    ✔ router: 9 pools, 32 notes per deposit, 16 per withdrawMany
+05:29:14    ✔ router and pay router: pool 0 is 10000 LTH
+05:29:14    ✔ router and pay router: pool 1 is 5000 LTH
+05:29:14    ✔ router and pay router: pool 2 is 1000 LTH
+05:29:14    ✔ router and pay router: pool 3 is 500 LTH
+05:29:14    ✔ router and pay router: pool 4 is 100 LTH
+05:29:14    ✔ router and pay router: pool 5 is 50 LTH
+05:29:14    ✔ router and pay router: pool 6 is 10 LTH
+05:29:14    ✔ router and pay router: pool 7 is 5 LTH
+05:29:14    ✔ router and pay router: pool 8 is 1 LTH
+05:29:15    ✔ router: 16666 LTH splits into one note of each pool
+05:29:15    ✔ pay router: works over the new router
+05:29:15 3. Public V8.1 entry
+05:29:15 Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-deployments-v81.json

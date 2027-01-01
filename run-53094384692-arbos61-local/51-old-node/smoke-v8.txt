@@ -1,0 +1,27 @@
+05:29:24 1. Deposit 12 LTH through the router (one note of 10, two of 1)
+05:29:24    ✔ router deposit 12 LTH (3 notes): gas 2436681 (execution 2436681, parent-chain data 0), fee 0.00002436681 LTH  https://explorer.testnet.latheon.xyz/tx/0xc6022a4b5cd7be3e78ba03355330c7097c38a19497f9c5f6a874fe97837d4c3d
+05:29:24    ✔ notes landed in the 10 pool and twice in the 1 pool
+05:29:24    ✔ router holds no LTH after the deposit
+05:29:24 2. One 1-LTH note withdrawn on its own, directly from the pool, to an empty address
+05:29:26    ✔ pool withdraw 1 note: gas 306405 (execution 306405, parent-chain data 0), fee 0.00000306405 LTH  https://explorer.testnet.latheon.xyz/tx/0x595210113531e5ca3be6e6770cfe968e71316c8c4cb8f06dea6f6edb2c1d87ea
+05:29:26    ✔ the empty address received exactly 1 LTH
+05:29:26 3. withdrawMany of all three notes, fee 0.1 LTH and a payment reference per note bound into the proofs
+05:29:26    ✔ recipient 0x8394334435331BC1422958eE7dADfF91aE989027 starts with 0 LTH
+05:29:30    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+05:29:30    ✔ the same batch with one payment reference changed is refused
+05:29:30    ✔ withdrawMany would pay 2 notes and skip the one already withdrawn
+05:29:30    ✔ withdrawMany 3 notes (1 skipped) with fees: gas 630829 (execution 630829, parent-chain data 0), fee 0.00000630829 LTH  https://explorer.testnet.latheon.xyz/tx/0xec8ecaab1363fbce053f03d7304a9997f9f71cebcc1233024d74afeab6aa705a
+05:29:30    ✔ one NoteSkipped event, for the note withdrawn in step 2
+05:29:30    ✔ the empty address received exactly 10.8 LTH, usable as gas
+05:29:30    ✔ the relayer named in the proofs received exactly 0.2 LTH
+05:29:30 3b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+05:29:31    ✔ router deposit 999 LTH (23 notes): gas 16251672 (execution 16251672, parent-chain data 0), fee 0.00016251672 LTH  https://explorer.testnet.latheon.xyz/tx/0xcf9fb398d2cd05f94f79e4ce712d102e50273c1297619b4f7f8e1086bf597909
+05:29:31 4. Invariants and disclosure
+05:29:31    ✔ router holds no LTH
+05:29:31    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+05:29:31    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+05:29:31    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+05:29:31    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+05:29:31    ✔ disclose_v2: proof for the deposited 10-LTH note verifies on chain
+05:29:32    ✔ disclose_link: proof verifies on chain and its nullifier is the one in the 10 pool's Withdrawal event (a receipt)
+05:29:32 All checks passed. Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-smoke-v8.json

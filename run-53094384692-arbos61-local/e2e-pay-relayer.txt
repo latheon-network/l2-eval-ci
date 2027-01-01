@@ -1,0 +1,17 @@
+Local Nitro dev chain http://127.0.0.1:8547, chain id 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E
+{"step":"deploy post-quantum verifier","gasUsed":3340188,"gasUsedForL1":0,"l2":3340188,"calldataBytes":15216,"status":"0x1","codeBytes":15202}
+file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38
+        const e = new Error(`${method}: ${j.error.message}`);
+                  ^
+
+Error: eth_estimateGas: program activation failed: stylus activations not allowed for this request
+    at Object.request (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async send (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-pay-relayer.mjs:73:22)
+    at async deployStylus (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-pay-relayer.mjs:118:5)
+    at async file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-pay-relayer.mjs:150:20 {
+  data: undefined,
+  reason: null
+}
+
+Node.js v22.24.0

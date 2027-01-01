@@ -1,0 +1,49 @@
+{"phase":"51-old-node","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.11.2-3599aca/linux-amd64/go1.25.11, block 0"}
+{"phase":"51-old-node","note":"Stylus version","detail":"2"}
+{"phase":"51-old-node","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v6","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v7","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v8","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81-pools","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"51-old-node","check":"161 in V8.1 and 61 in V8, deposited at ArbOS 51","ok":true,"detail":""}
+{"phase":"51-old-node","check":"a Stylus program works at ArbOS 51","ok":true,"detail":"program version 2"}
+{"phase":"51-new-node","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 88"}
+{"phase":"51-new-node","note":"Stylus version","detail":"2"}
+{"phase":"51-new-node","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"way-back","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 88"}
+{"phase":"way-back","note":"Stylus version","detail":"2"}
+{"phase":"way-back","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"way-back","check":"the old node starts again on data the new node has written","ok":true,"detail":""}
+{"phase":"way-back","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.11.2-3599aca/linux-amd64/go1.25.11, block 90"}
+{"phase":"way-back","note":"Stylus version","detail":"2"}
+{"phase":"way-back","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"61-new-node","check":"scheduleArbOSUpgrade(61, 0) by the owner","ok":true,"detail":"block 105 to 107, 357 ms"}
+{"phase":"61-new-node","check":"the chain runs ArbOS 61","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 107"}
+{"phase":"61-new-node","note":"Stylus version","detail":"3"}
+{"phase":"61-new-node","check":"the history is the same chain","ok":true,"detail":""}
+{"phase":"61-new-node","check":"v8.1: the notes from before the upgrade are found","ok":true,"detail":"161.0"}
+{"phase":"61-new-node","check":"v8.1: 61 of them withdrawn to a new address","ok":true,"detail":""}
+{"phase":"61-new-node","check":"v8: the notes from before the upgrade are found","ok":true,"detail":"61.0"}
+{"phase":"61-new-node","check":"v8: 11 of them withdrawn to a new address","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"61-new-node","note":"a program activated at ArbOS 51, after the upgrade","detail":"missing revert data"}
+{"phase":"61-restart","check":"the chain runs ArbOS 61","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 124"}
+{"phase":"61-restart","note":"Stylus version","detail":"3"}
+{"phase":"v9","check":"e2e-move.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-v9.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-pay-relayer.mjs","ok":false,"detail":"Node.js v22.24.0"}

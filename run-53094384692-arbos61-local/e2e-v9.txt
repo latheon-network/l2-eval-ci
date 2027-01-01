@@ -1,0 +1,17 @@
+{"step":"deploy post-quantum verifier","gasUsed":3340188,"gasUsedForL1":0,"l2":3340188,"calldataBytes":15216,"status":"0x1","codeBytes":15202}
+file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38
+        const e = new Error(`${method}: ${j.error.message}`);
+                  ^
+
+Error: eth_estimateGas: program activation failed: stylus activations not allowed for this request
+    at Object.request (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.sendTransaction (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/signer.js:71:45)
+    at async send (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-v9.mjs:33:73)
+    at async stylus (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-v9.mjs:40:9)
+    at async file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-v9.mjs:46:44 {
+  data: undefined,
+  reason: null
+}
+
+Node.js v22.24.0
