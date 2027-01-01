@@ -54,7 +54,7 @@ jobs:
     needs: preflight
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04   # sudo -E below needs the classic sudo
-    timeout-minutes: 120
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
 
@@ -149,13 +149,22 @@ jobs:
           echo "the node answered again after $(( $(date +%s) - T )) s, image download included" | tee -a $GITHUB_WORKSPACE/upgrade.txt
           sudo -E ./chain-cmd.sh upgrade-info 2>&1 | tee -a $GITHUB_WORKSPACE/upgrade.txt
 
-      - name: Upgrade 2, module root, ArbOS 61 and the 12-hour delay
+      - name: Upgrade 2, module root, two assertions, restart, ArbOS 61, the 12-hour delay
         working-directory: testnet
         env:
           DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
         run: |
           set -o pipefail
-          { sudo -E ./chain-cmd.sh wasm-root && ! sudo -E ./chain-cmd.sh arbos && CONFIRM=61 sudo -E ./chain-cmd.sh arbos && sudo -E ./chain-cmd.sh delay; } 2>&1 | tee -a $GITHUB_WORKSPACE/upgrade.txt
+          say() { echo "== $*"; }
+          {
+            say "module root"; sudo -E ./chain-cmd.sh wasm-root || exit 1
+            say "too early, must be refused"; if CONFIRM=61 sudo -E ./chain-cmd.sh arbos; then exit 1; fi
+            say "two assertions"; ROOT_POLL_SECONDS=20 ROOT_TIMEOUT_MIN=45 sudo -E ./chain-cmd.sh wait-root || exit 1
+            say "restart"; sudo docker compose restart nitro
+            for i in $(seq 1 60); do sudo docker compose logs --no-color nitro 2>/dev/null | grep 'BlockValidator initialized' | tail -1 | grep -q 'current=c10cd7' && break; sleep 3; done; sudo docker compose logs --no-color nitro | grep 'BlockValidator initialized' | cut -c1-200
+            say "ArbOS 61"; CONFIRM=61 sudo -E ./chain-cmd.sh arbos || exit 1
+            say "delay"; sudo -E ./chain-cmd.sh delay || exit 1
+          } 2>&1 | tee -a $GITHUB_WORKSPACE/upgrade.txt
           sudo -E ./chain-cmd.sh upgrade-info 2>&1 | tee /tmp/now.txt; grep -q 'ArbOS 61,' /tmp/now.txt; grep -q 'consensus-v61' /tmp/now.txt; grep -q 'delay 12 h' /tmp/now.txt
 
       - name: Contracts, faucet and relayer after the upgrade
@@ -188,6 +197,12 @@ jobs:
           set -o pipefail
           { sudo -E ./chain-cmd.sh validator && sudo -E ./chain-cmd.sh withdraw && sudo -E ./chain-cmd.sh validator; } 2>&1 | tee $GITHUB_WORKSPACE/withdraw.txt
 
+      - name: The node has not failed since the upgrade
+        if: always()
+        run: |
+          cd testnet; sudo docker compose logs --no-color nitro 2>&1 | grep -i 'fatal error\|Jit Machine Failure\|CRIT\|failed entry pos' | cut -c1-400 | tail -20 > /tmp/fatal.txt || true
+          cat /tmp/fatal.txt | tee -a $GITHUB_WORKSPACE/upgrade.txt; sudo docker compose logs --no-color nitro 2>&1 | grep 'validated execution' | tail -1 | cut -c1-200 | tee -a $GITHUB_WORKSPACE/upgrade.txt; [ ! -s /tmp/fatal.txt ]
+
       - name: Explorer over HTTPS (API indexes the chain, web page loads)
         run: |
           E() { curl -sk --resolve explorer.localhost:443:127.0.0.1 "https://explorer.localhost$1"; }
@@ -209,7 +224,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         working-directory: testnet
         run: |
-          sudo docker compose logs --no-color nitro 2>&1 | grep -v '^.*DEBUG' | tail -200 > /tmp/nitro-log.txt || true
+          sudo docker compose logs --no-color nitro 2>&1 | grep -v '^.*DEBUG' | grep -v 'rpc response' | tail -2500 | cut -c1-600 > /tmp/nitro-log.txt || true
           sudo docker compose logs --no-color nitro 2>&1 | grep -iE 'assertion|staker|bold|validat|confirm' | tail -150 > /tmp/validator-log.txt || true
           sudo docker compose logs --no-color blockscout frontend caddy faucet 2>&1 | tail -300 > /tmp/services-log.txt || true
           sudo docker compose down || true
