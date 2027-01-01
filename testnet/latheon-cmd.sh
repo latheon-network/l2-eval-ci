@@ -18,12 +18,14 @@
 #   deploy-v81-pools  larger V8.1 set: new pools (default 10000 5000 1000 500 100 50 10 5 1 LTH, V81_DENOMS), a router over all of them
 #              and the QR pay router V3; the pools already deployed stay; rewrites latheon/out/latheon-deployments-v81.json
 #   smoke-v81-pools   a QR payment with change, then one note through every pool and back (needs 16,716 LTH for a minute; SMOKE_BIG=no skips it)
+#   guest-deposits    private notes for test wallets that visitors of Latheon Pay get (GUEST_COUNT 1000 of GUEST_LTH 1000 LTH); goes on where
+#              it stopped; the seed of all keys is relayer/secret/guests.json
 #   mark-legacy  marks every pool and router before V7 as frozen and forgeable in latheon/out/latheon-deployments.json (no key)
 # Asks for the deployer key without echo unless DEPLOYER_KEY is set. Uses the node's local RPC (127.0.0.1:8449).
 # Public result: latheon/out/latheon-deployments.json (goes into demo/deployments.json); latheon/secret/ stays private.
 set -euo pipefail
 cd "$(dirname "$0")"
-case "${1:-}" in deploy|smoke|deploy-v6|smoke-v6|deploy-v7|smoke-v7|deploy-v8|smoke-v8|deploy-v81|smoke-v81|deploy-v81-pools|smoke-v81-pools|mark-legacy) ;; *) echo "usage: $0 deploy|smoke|deploy-v6|smoke-v6|deploy-v7|smoke-v7|deploy-v8|smoke-v8|deploy-v81|smoke-v81|deploy-v81-pools|smoke-v81-pools|mark-legacy"; exit 2 ;; esac
+case "${1:-}" in deploy|smoke|deploy-v6|smoke-v6|deploy-v7|smoke-v7|deploy-v8|smoke-v8|deploy-v81|smoke-v81|deploy-v81-pools|smoke-v81-pools|guest-deposits|mark-legacy) ;; *) echo "usage: $0 deploy|smoke|deploy-v6|smoke-v6|deploy-v7|smoke-v7|deploy-v8|smoke-v8|deploy-v81|smoke-v81|deploy-v81-pools|smoke-v81-pools|guest-deposits|mark-legacy"; exit 2 ;; esac
 if [ "$1" = mark-legacy ]; then
   exec docker run --rm -u 0 -v "$PWD/latheon:/latheon" -w /latheon node:22-bookworm-slim node mark-legacy.js
 fi
@@ -32,10 +34,10 @@ if [ -z "${DEPLOYER_KEY:-}" ]; then
   read -r -s -p "Deployer private key (input hidden): " DEPLOYER_KEY; echo
   export DEPLOYER_KEY
 fi
-mkdir -p latheon/secret latheon/out && chmod 700 latheon/secret
+mkdir -p latheon/secret latheon/out relayer/secret && chmod 700 latheon/secret relayer/secret && chown 1000:1000 relayer/secret
 docker run --rm --network host -u 0 \
-  -e DEPLOYER_KEY -e L3_RPC=http://127.0.0.1:8449 -e V8_GUARDIAN -e V8_TIMELOCK_DELAY -e V81_GUARDIAN -e V81_DENOMS -e SMOKE_BIG \
+  -e DEPLOYER_KEY -e L3_RPC=http://127.0.0.1:8449 -e V8_GUARDIAN -e V8_TIMELOCK_DELAY -e V81_GUARDIAN -e V81_DENOMS -e SMOKE_BIG -e GUEST_COUNT -e GUEST_LTH \
   -e PUBLIC_RPC="https://${RPC_HOST}" -e EXPLORER_URL="https://${EXPLORER_HOST}" \
   -e STATE_DIR=/latheon/secret -e OUT_DIR=/latheon/out -e CIRCUIT_CACHE=/latheon/secret/circuits \
-  -v "$PWD/latheon:/latheon" -w /latheon node:22-bookworm-slim \
+  -v "$PWD/latheon:/latheon" -v "$PWD/relayer/secret:/guest" -w /latheon node:22-bookworm-slim \
   sh -c 'npm ci --omit=dev --no-audit --no-fund >/tmp/npm.log 2>&1 || { echo "npm ci failed:"; tail -20 /tmp/npm.log; exit 1; }; node "$0.js"' "$1"

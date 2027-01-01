@@ -186,7 +186,7 @@ services:
     user: "1000:1000"
     # Read-only code, copied into the container to install packages (see faucet); only secret/ is writable.
     working_dir: /tmp
-    command: sh -c 'mkdir -p /tmp/app && cp /relayer/package.json /relayer/package-lock.json /relayer/relayer.js /tmp/app/ && cd /tmp/app && npm ci --omit=dev --no-audit --no-fund --cache /tmp/npm >/dev/null 2>&1 && exec node relayer.js serve'
+    command: sh -c 'mkdir -p /tmp/app && cp /relayer/package.json /relayer/package-lock.json /relayer/relayer.js /relayer/guest.js /tmp/app/ && cd /tmp/app && npm ci --omit=dev --no-audit --no-fund --cache /tmp/npm >/dev/null 2>&1 && exec node relayer.js serve'
     depends_on:
       - nitro
     environment:
@@ -204,6 +204,9 @@ services:
       RELAY_MAX_SCHEDULED: ${RELAY_MAX_SCHEDULED:-200}
       RELAY_MIN_BALANCE: ${RELAY_MIN_BALANCE:-1}
       RELAY_VERSIONS: ${RELAY_VERSIONS:-v7-native,v7}
+      # Test wallets for visitors (./latheon-cmd.sh guest-deposits makes them): per address and day, and in all per day.
+      RELAY_GUEST_PER_IP_DAY: ${RELAY_GUEST_PER_IP_DAY:-3}
+      RELAY_GUEST_DAILY_CAP: ${RELAY_GUEST_DAILY_CAP:-200}
       # Latheon Pay: the payment contracts. Buyers' payments to them are sent for free, and their paid orders get gas for their
       # deposit when a shop closes its day. PAY_FROM_BLOCK is the first of their blocks.
       RELAY_PAY_PER_IP_HOUR: ${RELAY_PAY_PER_IP_HOUR:-120}

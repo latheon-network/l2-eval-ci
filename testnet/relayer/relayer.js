@@ -560,6 +560,7 @@ function createRelayer(o) {
       delay: { enabled: maxDelaySeconds > 0, minSeconds: minWindowSeconds, maxSeconds: maxDelaySeconds, waiting: [...jobs.values()].filter((j) => j.state === 'waiting' && j.kind !== 'shopDeposit').length, maxWaiting: maxScheduled },
       shopDeposits: { enabled: shopOn, perRequest: SHOP_BATCH, perIpHour: shopPerIpHour, dailyCap: shopDailyCap, waiting: [...jobs.values()].filter((j) => j.kind === 'shopDeposit' && j.state === 'waiting').length },
       pay: { enabled: payOn, perIpHour: payPerIpHour, dailyCap: payDailyCap, last24h: payTaken.filter((x) => Date.now() - x.t < 86400e3).length },
+      ...(o.guests ? { guest: o.guests.status() } : {}),
       yourIp: ip, exempt: exempt.has(ip) };   // the caller's own address as the relayer sees it (to set RELAY_EXEMPT_IPS / FAUCET_EXEMPT_IPS)
   }
 
@@ -572,6 +573,7 @@ function createRelayer(o) {
         return { status: r.scheduled ? 202 : 200, body: r };
       }
       if (method === 'POST' && url === '/relay/api/pay') return { status: 200, body: await pay(body || {}, ip) };
+      if (method === 'POST' && url === '/relay/api/guest' && o.guests) return o.guests.take(ip);   // a test wallet for a visitor (guest.js)
       if (method === 'POST' && url === '/relay/api/shopDeposits') return { status: 202, body: await shopDeposits(body || {}, ip) };
       const m = /^\/relay\/api\/scheduled\/([0-9a-f]{32})$/.exec(url);
       if (m && method === 'GET') return { status: 200, body: scheduledState(m[1]) };
@@ -653,7 +655,9 @@ if (require.main === module) {
       load: () => { try { return JSON.parse(fs.readFileSync(QUEUE_FILE, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') log('queue file unreadable, starting empty: ' + e.message); return []; } },
       save: (list) => { const tmp = QUEUE_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(list), { mode: 0o600 }); fs.renameSync(tmp, QUEUE_FILE); },
     } : null;
-    const relayer = createRelayer({ ethers, wallet, log, store, maxDelaySeconds: Math.round(maxDelayHours * 3600), maxScheduled: Number(env('RELAY_MAX_SCHEDULED', '200')),
+    const exemptIps = env('RELAY_EXEMPT_IPS', '').split(',').map((x) => x.trim()).filter(Boolean);
+    const guests = require('./guest').createGuests({ ethers, file: env('RELAY_GUEST_FILE', path.join(path.dirname(KEY_FILE), 'guests.json')), perIpDay: Number(env('RELAY_GUEST_PER_IP_DAY', '3')), dailyCap: Number(env('RELAY_GUEST_DAILY_CAP', '200')), exempt: new Set(exemptIps), log });
+    const relayer = createRelayer({ ethers, wallet, log, store, guests, maxDelaySeconds: Math.round(maxDelayHours * 3600), maxScheduled: Number(env('RELAY_MAX_SCHEDULED', '200')),
       pools: [], routers: [],
       v6Pools: dep.pools.filter((p) => cur(p) && !isV8(p)).map((p) => p.address), v6Routers: (dep.routers || []).filter((r) => cur(r) && !isV8(r)).map((r) => r.address),
       v8Pools, v8Routers,
@@ -662,7 +666,7 @@ if (require.main === module) {
       payPerIpHour: Number(env('RELAY_PAY_PER_IP_HOUR', '120')), payDailyCap: Number(env('RELAY_PAY_DAILY_CAP', '2000')),
       retiredPools: dep.pools.filter((p) => !cur(p) && !v8Ok(p)).map((p) => p.address), retiredRouters: (dep.routers || []).filter((r) => !cur(r) && !v8Ok(r)).map((r) => r.address),
       perIpHour: Number(env('RELAY_PER_IP_HOUR', '10')), failPerIpHour: Number(env('RELAY_FAIL_PER_IP_HOUR', '20')), chainFailsPerDay: Number(env('RELAY_CHAIN_FAILS_PER_DAY', '20')), maxQueue: Number(env('RELAY_MAX_QUEUE', '30')), dailyCap: Number(env('RELAY_DAILY_CAP', '500')), minBalance: ethers.parseEther(env('RELAY_MIN_BALANCE', '1')),
-      minFee: ethers.parseEther(env('RELAY_MIN_FEE', '0')), exemptIps: env('RELAY_EXEMPT_IPS', '').split(',').map((x) => x.trim()).filter(Boolean) });
+      minFee: ethers.parseEther(env('RELAY_MIN_FEE', '0')), exemptIps });
     const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' };
     const ipOf = (req) => { const x = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean); return x.length ? x[x.length - 1] : (req.socket.remoteAddress || 'unknown'); };
     const server = http.createServer((req, res) => {
