@@ -1,0 +1,26 @@
+08:56:53 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999999.9997584 LTH
+08:56:53 1. Deploy
+08:56:53    PoseidonT3: 0x1294b86822ff4976BfE136cB06CF43eC7FCF2574  (block 3, gas 3695103)
+08:56:53    WithdrawVerifier: 0xA6E41fFD769491a42A6e5Ce453259b93983a22EF  (block 4, gas 390473)
+08:56:54    DiscloseVerifier: 0xe1080224B632A93951A7CFA33EeEa9Fd81558b5e  (block 5, gas 393241)
+08:56:54    Pool100: 0x7E32b54800705876d3b5cFbc7d9c226a211F7C1a  (block 6, gas 1406667)
+08:56:54    Pool50: 0x525c2aBA45F66987217323E8a05EA400C65D06DC  (block 7, gas 1406667)
+08:56:54    Pool10: 0x85D9a8a4bd77b9b5559c1B7FCb8eC9635922Ed49  (block 8, gas 1406655)
+08:56:55    Pool1: 0x4A2bA922052bA54e29c5417bC979Daaf7D5Fe4f4  (block 9, gas 1406655)
+08:56:55    Router: 0x4Af567288e68caD4aA93A272fe6139Ca53859C70  (block 10, gas 877972)
+08:56:55 2. Checks
+08:56:55    ✔ pool 100: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+08:56:55    ✔ pool 50: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+08:56:55    ✔ pool 10: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+08:56:55    ✔ pool 1: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+08:56:55    ✔ router: native coin
+08:56:55    ✔ router: pool 0 and denomination 100
+08:56:55    ✔ router: pool 1 and denomination 50
+08:56:55    ✔ router: pool 2 and denomination 10
+08:56:55    ✔ router: pool 3 and denomination 1
+08:56:55    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+08:56:56    ✔ withdraw verifier accepts a real withdraw_v3 proof
+08:56:56    ✔ withdraw verifier rejects the same proof for another recipient
+08:56:56    ✔ disclosure verifier accepts a real disclose proof
+08:56:56 3. Public deployment entry
+08:56:56 Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-deployments.json

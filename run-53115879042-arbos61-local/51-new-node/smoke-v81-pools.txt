@@ -1,0 +1,17 @@
+08:58:44 Deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 992687.9997584 LTH
+08:58:44 1. Router deposit of 6 LTH
+08:58:44    ✔ router deposit 6 LTH (2 notes): gas 1749211 (execution 1749211)  https://explorer.testnet.latheon.xyz/tx/0x29e13d95fdc0aec113a5c28cc2097f76a409189447f640183955cdedb9bfbee5
+08:58:44 2. A QR payment: price 2 LTH from the 5 note, change 3 LTH
+08:58:44    ✔ pay router: orderRefOf() equals the reference formula
+08:58:45    ✔ the same payment with a lower price is refused
+08:58:45    ✔ QR payment 2 LTH from a 5 note: gas 2636460 (execution 2636460)  https://explorer.testnet.latheon.xyz/tx/0xe63b5541e3a51e1e6610cab8ed087c41ea6c9bef927ce3492c04354a21dde90b
+08:58:45    ✔ the shop received exactly 2 LTH; the pay router holds nothing
+08:58:47    ✔ withdraw one change note: gas 306090 (execution 306090)  https://explorer.testnet.latheon.xyz/tx/0x3bf71559257071853e8c91b15992ae814140ea1329ab8359265878e57a37c8e5
+08:58:47    ✔ the change is real money: 1 LTH withdrawn to an empty address
+08:58:47 3. One note in every pool (16666 LTH) and back
+08:58:47    ✔ router deposit 16666 LTH (9 notes): gas 7654454 (execution 7654454)  https://explorer.testnet.latheon.xyz/tx/0x745ac869d1fc37f052304a9752fa0e8f065f64764a169bae43ffba44c74c4dc5
+08:58:57    ✔ withdrawMany would pay all 9 notes
+08:58:57    ✔ withdrawMany 9 notes: gas 2382439 (execution 2382439)  https://explorer.testnet.latheon.xyz/tx/0x1149a8aa90fa64acce0b772ef9ffc320d65e8f2a14fde2eebf4135e6e41b2221
+08:58:57    ✔ all 16666 LTH came back to the deployer
+08:58:57    ✔ the router holds nothing
+08:58:57 All checks passed. Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-smoke-v81-pools.json
