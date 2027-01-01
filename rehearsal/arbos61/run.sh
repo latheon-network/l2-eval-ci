@@ -30,6 +30,8 @@ say "3. ArbOS 51 -> 61"; PHASE=61-new-node; start "$NEW" || exit 1; step upgrade
 stop; start "$NEW" || exit 1; PHASE=61-restart; WANT=61 step expect; step table
 
 say "4. V9 on ArbOS 61"; PHASE=v9
+# The new node refuses to try an activation in eth_estimateGas unless told otherwise. V9's test scripts estimate; a deployment sends a fixed limit, as steps.mjs does.
+stop; start "$NEW" $VOLUME --execution.stylus-target.allow-offchain-activation || exit 1
 v9() { (cd "$LATHEON" && sudo --preserve-env=PATH,NODE_PATH env PATH="$PATH" NODE_PATH="$LATHEON/test/native-v8/node_modules" RPC=$RPC WARP=1 node "pq/sdk/test/$1.mjs" "$OUT/$1.jsonl") > "$OUT/$1.txt" 2>&1; local rc=$?; [ $rc = 0 ] || tail -15 "$OUT/$1.txt"; record "$1.mjs" $rc "$(tail -1 "$OUT/$1.txt" | cut -c1-200)"; }
 v9 e2e-move; v9 e2e-v9; v9 e2e-pay-relayer
 stop; rm -rf "$OUT/secret" "$OUT/before.json" "$OUT/cfg"; say "result"; node -e '

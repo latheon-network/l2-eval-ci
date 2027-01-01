@@ -32,7 +32,7 @@ const steps = {
   },
   /** ArbOS 59 raises the Stylus version: a program activated before must be activated again. */
   async program() {
-    const p = readFileSync(file('program.txt'), 'utf8'), said = await why(ask(p)); note('a program activated at ArbOS 51, after the upgrade', said === 'accepted' ? 'still answers' : said); if (said !== 'accepted') { await (await arbWasm.activateProgram(p, { value: E18 })).wait(); check('… works again after activateProgram', (await ask(p)).length > 2, `program version ${await arbWasm.programVersion(p)}`); } else check('… works', true);
+    const p = readFileSync(file('program.txt'), 'utf8'), said = await why(ask(p)); note('a program activated at ArbOS 51, after the upgrade', said === 'accepted' ? 'still answers' : said); if (said !== 'accepted') { note('gas estimate of an activation', await why(arbWasm.activateProgram.estimateGas(p, { value: E18 }))); const r = await (await arbWasm.activateProgram(p, { value: E18, gasLimit: 30_000_000n })).wait(); note('gas of the activation, sent with a fixed limit', r.gasUsed); check('… works again after activateProgram', (await ask(p)).length > 2, `program version ${await arbWasm.programVersion(p)}`); } else check('… works', true);
   },
   async table() {   // gas of every step of today's smoke tests in each phase
     const phases = ['51-old-node', '51-new-node', '61-new-node'], rows = new Map(); for (const p of phases) for (const f of ['v6', 'v7', 'v8', 'v81-pools']) { const n = file(`${p}/latheon-smoke-${f}.json`); if (!existsSync(n)) continue; for (const [k, x] of Object.entries(JSON.parse(readFileSync(n, 'utf8')).steps)) if (x?.gasUsed) { const id = `${f}: ${k}`; rows.set(id, { ...rows.get(id), [p]: Number(x.gasUsedExecution ?? x.gasUsed) }); } }
