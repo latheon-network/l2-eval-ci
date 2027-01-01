@@ -7,7 +7,7 @@ V9 step 6. An ArbOS upgrade cannot be undone, so it is rehearsed before the test
 | Where | one local node, no parent chain | a new throw-away chain on Arbitrum Sepolia with the server's own scripts |
 | Shows | contracts, money from before, gas, V9 | module root, validator, batches, a withdrawal to the parent chain, faucet, relayer, explorer |
 | Cost | nothing | a little Arbitrum Sepolia ETH |
-| State | **passed 1 January 2027** | **not passed yet**, see below |
+| State | **passed 1 January 2027** | **passed 1 January 2027** |
 
 ## Part 1, 1 January 2027: 43 checks passed, 0 failed
 
@@ -45,12 +45,25 @@ L2 gas:
 
 Not covered by part 1: QR payments V1 and V2 (V3 was tested; all three call the same pools), the bridge, the explorer, the validator.
 
-## Part 2: start it by hand
+## Part 2, 1 January 2027: passed in the fourth run
 
-GitHub, Actions, "ArbOS 61 rehearsal, server stack on Arbitrum Sepolia", Run workflow. About an hour. It needs `REHEARSAL_DEPLOYER_KEY` with at least 0.06 ETH on Arbitrum
-Sepolia; what the batch poster and the validator do not use comes back.
+Run [53128867609](https://github.com/latheon-network/l2-eval-ci/actions/runs/53128867609), results in the `results` branch. On ArbOS 61, with the server's own scripts:
 
-What part 2 has found so far (1 January 2027, run [53119087163](https://github.com/latheon-network/l2-eval-ci/actions/runs/53119087163)): node, module root, ArbOS 61 and the 12-hour delay went through in
+- `wait-root` took 2 minutes there (assertions every 30 s), then restart, ArbOS 61 at block 79, forced inclusion after 12 hours.
+- `smoke-v6`, `smoke-v7`, `smoke-v8` and `smoke-v81-pools` passed, the faucet and the relayer answered.
+- 6 LTH went through the relayer over HTTPS to an address that never had a coin.
+- **10 LTH were withdrawn to Arbitrum Sepolia**: the validator proved ArbOS 61 blocks with consensus-v61 and the assertion was confirmed
+  ([transaction](https://sepolia.arbiscan.io/tx/0x5644fcf023e3bf5fb2e0e5f9ffaa9bfcd479cf044c88d59eefbf8048d2193597)).
+- Batches, the explorer and the node's log were in order.
+
+The challenge period there is 10 parent blocks, far shorter than on the live chain. Cost: about 0.001 ETH.
+
+To repeat it: GitHub, Actions, "ArbOS 61 rehearsal, server stack on Arbitrum Sepolia", Run workflow. About 20 minutes. It needs `REHEARSAL_DEPLOYER_KEY` with at least
+0.06 ETH on Arbitrum Sepolia; what the batch poster and the validator do not use comes back.
+
+### What the earlier runs found
+
+Run [53119087163](https://github.com/latheon-network/l2-eval-ci/actions/runs/53119087163): node, module root, ArbOS 61 and the 12-hour delay went through in
 two minutes, `smoke-v6` and `smoke-v7` passed on ArbOS 61, and then **the whole node stopped**: its validator still proved with the old module root, which does not know ArbOS 61, and a failed
 validation is fatal for the node. Setting the root in the contract is not enough. In BoLD an assertion is proven with the root its parent recorded, so the new root counts from the second
 assertion after the change. `wait-root` waits for that, and `arbos` now refuses to run earlier, both by the contract and by the running node's own log.
@@ -58,14 +71,15 @@ assertion after the change. `wait-root` waits for that, and `arbos` now refuses 
 The next run, [53123620407](https://github.com/latheon-network/l2-eval-ci/actions/runs/53123620407), did it in the new order: the early attempt was refused, `wait-root` took two minutes (assertions every 30 s there), and after the
 upgrade all smoke tests passed, batches went out and the validator validated ArbOS 61 blocks with the new root. It stopped while waiting for the withdrawal: one of the nodes behind the public
 RPC of Arbitrum Sepolia was a few blocks behind and refused a question. Since then `chain.mjs` asks such questions again (tried against a stand-in parent that failed 28 % of the requests), and the
-checks after the upgrade are independent of each other. Still open: the withdrawal to Arbitrum Sepolia and the explorer on ArbOS 61.
+checks after the upgrade are independent of each other.
 
 (The first run, 53116053946, stopped before creating a chain: a new Ubuntu on GitHub's runners, whose `sudo` ignores `-E`.)
 
-## The order on the server, after part 2 has passed
+## The order on the server
 
 Each command refuses to run before the one above it is done; `upgrade-info` sends nothing.
 
+0. `./upgrade-check.sh`: does the new image accept this server's own config. Changes nothing.
 1. `NITRO_IMAGE` in `.env`, `docker compose up -d nitro`, `./chain-cmd.sh upgrade-info`. Way back: the old image.
 2. `./chain-cmd.sh wasm-root`. Way back: the same call with the old root, which is printed.
 3. `./chain-cmd.sh wait-root`, inside tmux. Two assertions; on the live chain, with batches every hour and assertions every 15 minutes at most, expect a few hours. Nothing changes for users meanwhile.

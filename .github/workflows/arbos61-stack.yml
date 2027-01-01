@@ -13,7 +13,7 @@ on:
         description: 'Node image to move to'
         default: 'offchainlabs/nitro-node:v3.13.0-b72783f'
   push:   # only the free job below
-    paths: ['.github/workflows/arbos61-stack.yml', 'testnet/chain/config-check.mjs']
+    paths: ['.github/workflows/arbos61-stack.yml', 'testnet/chain/config-check.mjs', 'testnet/upgrade-check.sh']
 
 permissions:
   contents: write
@@ -49,6 +49,12 @@ jobs:
             # with no parent chain to talk to, a good config ends at the connection, a bad one before it
             if grep -qi 'configuration error\|unknown flag\|invalid keys\|error parsing\|Usage of' /tmp/o.txt || ! grep -qi 'connection refused\|parent chain\|127.0.0.1:1' /tmp/o.txt; then echo "::error::$image does not accept the config"; bad=1; fi
           done; exit $bad
+      - name: upgrade-check.sh, the same question asked on the server about its own config
+        run: |
+          mkdir -p testnet/chain/secret; cp /tmp/node-config.json testnet/chain/secret/; cp testnet/.env.example testnet/.env
+          testnet/upgrade-check.sh | tee /tmp/check.txt; grep -q '^OK' /tmp/check.txt
+          sed -i 's/^{/{"no-such-setting": 1,/' testnet/chain/secret/node-config.json
+          if testnet/upgrade-check.sh; then echo "::error::a wrong config passed"; exit 1; fi
 
   stack:
     needs: preflight
