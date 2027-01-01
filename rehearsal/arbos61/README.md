@@ -7,7 +7,7 @@ V9 step 6. An ArbOS upgrade cannot be undone, so it is rehearsed before the test
 | Where | one local node, no parent chain | a new throw-away chain on Arbitrum Sepolia with the server's own scripts |
 | Shows | contracts, money from before, gas, V9 | module root, validator, batches, a withdrawal to the parent chain, faucet, relayer, explorer |
 | Cost | nothing | a little Arbitrum Sepolia ETH |
-| State | **passed 1 January 2027** | **not run yet** |
+| State | **passed 1 January 2027** | **not passed yet**, see below |
 
 ## Part 1, 1 January 2027: 43 checks passed, 0 failed
 
@@ -50,12 +50,21 @@ Not covered by part 1: QR payments V1 and V2 (V3 was tested; all three call the 
 GitHub, Actions, "ArbOS 61 rehearsal, server stack on Arbitrum Sepolia", Run workflow. About an hour. It needs `REHEARSAL_DEPLOYER_KEY` with at least 0.06 ETH on Arbitrum
 Sepolia; what the batch poster and the validator do not use comes back.
 
+What part 2 has found so far (1 January 2027, run [53119087163](https://github.com/latheon-network/l2-eval-ci/actions/runs/53119087163)): node, module root, ArbOS 61 and the 12-hour delay went through in
+two minutes, `smoke-v6` and `smoke-v7` passed on ArbOS 61, and then **the whole node stopped**: its validator still proved with the old module root, which does not know ArbOS 61, and a failed
+validation is fatal for the node. Setting the root in the contract is not enough. In BoLD an assertion is proven with the root its parent recorded, so the new root counts from the second
+assertion after the change. `wait-root` waits for that, and `arbos` now refuses to run earlier, both by the contract and by the running node's own log.
+
+(The run before it, 53116053946, stopped before creating a chain: a new Ubuntu on GitHub's runners, whose `sudo` ignores `-E`.)
+
 ## The order on the server, after part 2 has passed
 
 Each command refuses to run before the one above it is done; `upgrade-info` sends nothing.
 
 1. `NITRO_IMAGE` in `.env`, `docker compose up -d nitro`, `./chain-cmd.sh upgrade-info`. Way back: the old image.
 2. `./chain-cmd.sh wasm-root`. Way back: the same call with the old root, which is printed.
-3. `CONFIRM=61 ./chain-cmd.sh arbos`. **No way back.**
-4. `./chain-cmd.sh delay`: forced inclusion after 12 hours instead of 96. The other side of it: if our server posts no batches for more than 12 hours, messages in them fall out of the
+3. `./chain-cmd.sh wait-root`, inside tmux. Two assertions; on the live chain, with batches every hour and assertions every 15 minutes at most, expect a few hours. Nothing changes for users meanwhile.
+   Then `docker compose restart nitro`.
+4. `CONFIRM=61 ./chain-cmd.sh arbos`. **No way back.**
+5. `./chain-cmd.sh delay`: forced inclusion after 12 hours instead of 96. The other side of it: if our server posts no batches for more than 12 hours, messages in them fall out of the
    allowed time window and the last blocks can change. The server alert comes after 2 hours without a batch.
