@@ -15,6 +15,11 @@ record() { node -e 'require("fs").appendFileSync(process.argv[1]+"/checks.jsonl"
 server() { # the server's own scripts, as ./latheon-cmd.sh runs them
   export OUT_DIR=$OUT/deployed; mkdir -p "$OUT_DIR"; (cd "$TN" && node "$1.js") > "$OUT/$PHASE/$1.txt" 2>&1; local rc=$?; [ $rc = 0 ] || tail -12 "$OUT/$PHASE/$1.txt"; record "$1" $rc; }
 # smoke (V5) and smoke-v81 expect to run before newer sets exist, so they run once, below; V6 has V5's rules, smoke-v81-pools covers V8.1
+relay() { # the server's relayer as a service, and a withdrawal through it
+  local log="$OUT/$PHASE/relayer.txt"; (cd ../../testnet/relayer && export RELAYER_KEY_FILE=$OUT/secret/relayer.key L3_RPC=$RPC LATHEON_JSON=$OUT/deployed/latheon-deployments.json PORT=8090; node relayer.js init && node relayer.js fund 50) > "$log" 2>&1
+  (cd ../../testnet/relayer && RELAYER_KEY_FILE=$OUT/secret/relayer.key L3_RPC=$RPC LATHEON_JSON=$OUT/deployed/latheon-deployments.json PORT=8090 exec node relayer.js serve) >> "$log" 2>&1 & local pid=$!
+  for _ in $(seq 1 30); do curl -s -m 2 http://127.0.0.1:8090/relay/api/status | grep -q '"enabled":true' && break; sleep 1; done
+  DEPLOYED=$OUT/deployed RELAY_URL=http://127.0.0.1:8090/relay/api node relay-check.mjs >> "$log" 2>&1; local rc=$?; grep 'PASS\|FAIL' "$log"; [ $rc = 0 ] || tail -15 "$log"; kill $pid; record "a withdrawal through the relayer" $rc; }
 today() { mkdir -p "$OUT/$PHASE"; for s in smoke-v6 smoke-v7 smoke-v8 smoke-v81-pools; do server $s; done; cp "$OUT"/deployed/latheon-smoke*.json "$OUT/$PHASE/" 2>/dev/null; }
 
 say "1. a chain as ours: $OLD, ArbOS 51"; PHASE=51-old-node; mkdir -p "$OUT/$PHASE"
@@ -26,7 +31,7 @@ say "2. only the node is new: $NEW"; PHASE=51-new-node; stop; docker volume crea
 start "$NEW" || exit 1; WANT=51 step expect; today
 stop; PHASE=way-back; start "$NEW" rehearsal-copy && WANT=51 step expect; stop; if start "$OLD" rehearsal-copy; then record "the old node starts again on data the new node has written" 0; WANT=51 step expect; else record "the old node starts again on data the new node has written" 1; fi; stop
 
-say "3. ArbOS 51 -> 61"; PHASE=61-new-node; start "$NEW" || exit 1; step upgrade; WANT=61 step expect; step after; today; step program
+say "3. ArbOS 51 -> 61"; PHASE=61-new-node; start "$NEW" || exit 1; step upgrade; WANT=61 step expect; step after; today; relay; step program
 stop; start "$NEW" || exit 1; PHASE=61-restart; WANT=61 step expect; step table
 
 say "4. V9 on ArbOS 61"; PHASE=v9

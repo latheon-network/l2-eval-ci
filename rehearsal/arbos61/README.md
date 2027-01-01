@@ -55,7 +55,12 @@ two minutes, `smoke-v6` and `smoke-v7` passed on ArbOS 61, and then **the whole 
 validation is fatal for the node. Setting the root in the contract is not enough. In BoLD an assertion is proven with the root its parent recorded, so the new root counts from the second
 assertion after the change. `wait-root` waits for that, and `arbos` now refuses to run earlier, both by the contract and by the running node's own log.
 
-(The run before it, 53116053946, stopped before creating a chain: a new Ubuntu on GitHub's runners, whose `sudo` ignores `-E`.)
+The next run, [53123620407](https://github.com/latheon-network/l2-eval-ci/actions/runs/53123620407), did it in the new order: the early attempt was refused, `wait-root` took two minutes (assertions every 30 s there), and after the
+upgrade all smoke tests passed, batches went out and the validator validated ArbOS 61 blocks with the new root. It stopped while waiting for the withdrawal: one of the nodes behind the public
+RPC of Arbitrum Sepolia was a few blocks behind and refused a question. Since then `chain.mjs` asks such questions again (tried against a stand-in parent that failed 28 % of the requests), and the
+checks after the upgrade are independent of each other. Still open: the withdrawal to Arbitrum Sepolia and the explorer on ArbOS 61.
+
+(The first run, 53116053946, stopped before creating a chain: a new Ubuntu on GitHub's runners, whose `sudo` ignores `-E`.)
 
 ## The order on the server, after part 2 has passed
 

@@ -77,13 +77,26 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (!process.env.DEPLOYER_KEY) throw new Error('DEPLOYER_KEY is not set');
+/**
+ * The public RPC of Arbitrum Sepolia is many nodes behind one address: some are a few blocks behind, and it limits requests. Questions that only such a
+ * node would refuse are asked again. Transactions are never repeated here.
+ */
+const PASSING = /beyond current head|header not found|unknown block|block not found|missing trie node|too many requests|rate limit|\b(429|502|503|504)\b|timed? ?out|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|socket hang up|fetch failed|network error|could not detect network|SERVER_ERROR/i;
+const told = (e) => [e?.code, e?.status, e?.shortMessage, e?.message, e?.details, e?.body, e?.reason, e?.error?.message, e?.error?.body, e?.cause?.message, e?.cause?.code].filter(Boolean).join(' ');
+async function again(f, { tries = 12, wait = 3000 } = {}) { for (let i = 1; ; i++) { try { return await f(); } catch (e) { if (i >= tries || !PASSING.test(told(e))) throw e; await sleep(wait); } } }
+const patient = (url) => (config) => { const t = http(url, { retryCount: 5, retryDelay: 2000 })(config); return { ...t, request: (q) => (q.method === 'eth_sendRawTransaction' ? t.request(q) : again(() => t.request(q))) }; };
+class PatientProvider extends ethers5.providers.StaticJsonRpcProvider { send(method, params) { return method === 'eth_sendRawTransaction' ? super.send(method, params) : again(() => super.send(method, params)); } }
+/** A transaction that was sent is waited for by its hash only: the node that answers may not know it yet. */
+async function parentReceipt(hash, minutes = 5) {
+  for (const t0 = Date.now(); ;) { const rc = await parent.getTransactionReceipt({ hash }).catch((e) => { if (!/not be found|not found/i.test(told(e))) throw e; }); if (rc) return rc; if (Date.now() - t0 > minutes * 60_000) throw new Error(`no receipt for ${hash} after ${minutes} min; run the same command again`); await sleep(2000); }
+}
 const deployer = privateKeyToAccount(sanitizePrivateKey(process.env.DEPLOYER_KEY));
-const parent = createPublicClient({ chain: arbitrumSepolia, transport: http(PARENT_RPC, { retryCount: 5, retryDelay: 2000 }) });
-const parentWallet = createWalletClient({ account: deployer, chain: arbitrumSepolia, transport: http(PARENT_RPC, { retryCount: 5, retryDelay: 2000 }) });
+const parent = createPublicClient({ chain: arbitrumSepolia, transport: patient(PARENT_RPC) });
+const parentWallet = createWalletClient({ account: deployer, chain: arbitrumSepolia, transport: patient(PARENT_RPC) });
 
 async function send(label, p) {
   const hash = await p;
-  const rc = await parent.waitForTransactionReceipt({ hash, timeout: 300_000 });
+  const rc = await parentReceipt(hash);
   if (rc.status !== 'success') throw new Error(`${label} reverted: ${hash}`);
   log(`${label}: ${hash} (gas ${rc.gasUsed})`);
   return rc;
@@ -336,25 +349,28 @@ async function withdraw() {
     ethBridge: { bridge: st.core.bridge, inbox: st.core.inbox, sequencerInbox: st.core.sequencerInbox, outbox: st.core.outbox, rollup: st.core.rollup },
   }, { throwIfAlreadyRegistered: false });
   const childProvider = new ethers5.providers.StaticJsonRpcProvider(L3_RPC);
-  const parentSigner = new ethers5.Wallet(sanitizePrivateKey(process.env.DEPLOYER_KEY), new ethers5.providers.StaticJsonRpcProvider(PARENT_RPC));
+  const parentSigner = new ethers5.Wallet(sanitizePrivateKey(process.env.DEPLOYER_KEY), new PatientProvider(PARENT_RPC));
   const receipt = new arbSdk.ChildTransactionReceipt(await childProvider.getTransactionReceipt(st.withdrawal.l3Tx));
   const [msg] = await receipt.getChildToParentMessages(parentSigner);
   if (!msg) throw new Error('no outgoing message in ' + st.withdrawal.l3Tx);
   const S = arbSdk.ChildToParentMessageStatus;
   const t0 = Date.now();
-  let status = await msg.status(childProvider);
+  // one look may need several answers from different nodes; whatever goes wrong in it, the next look starts afresh until the time is up
+  let bad = 0; const look = async () => { try { const s = await msg.status(childProvider); bad = 0; return s; } catch (e) { if (++bad >= 10) throw e; log('could not look this time: ' + told(e).slice(0, 160)); return S.UNCONFIRMED; } };
+  let status = await look();
   while (status === S.UNCONFIRMED) {
     if (Date.now() - t0 > timeoutMin * 60_000) throw new Error(`not confirmed within ${timeoutMin} min (still waiting for the validator's assertion); run again later`);
     log(`waiting for the assertion to be posted and confirmed (${Math.round((Date.now() - st.withdrawal.at) / 60_000)} min since the withdrawal)`);
     await sleep(60_000);
-    status = await msg.status(childProvider);
+    status = await look();
   }
   pub.withdrawal.minutesUntilExecutable = Math.round((Date.now() - st.withdrawal.at) / 60_000);
   if (status === S.CONFIRMED) {
     const before = await parent.readContract({ address: st.token, abi: erc20Abi, functionName: 'balanceOf', args: [deployer.address] });
     const tx = await msg.execute(childProvider);
-    const rc = await tx.wait();
-    const after = await parent.readContract({ address: st.token, abi: erc20Abi, functionName: 'balanceOf', args: [deployer.address] });
+    const rc = await parentReceipt(tx.hash); if (rc.status !== 'success') throw new Error('the execution reverted: ' + tx.hash);
+    const balance = () => parent.readContract({ address: st.token, abi: erc20Abi, functionName: 'balanceOf', args: [deployer.address] });
+    let after = await balance(); for (let i = 0; i < 20 && after === before; i++) { await sleep(3000); after = await balance(); }   // a node that is behind still shows the old balance
     pub.withdrawal.parentTx = rc.transactionHash;
     pub.withdrawal.parentReceived = formatEther(after - before);
     log(`executed on Arbitrum Sepolia: ${rc.transactionHash}; the deployer received ${formatEther(after - before)} test LTH`);
@@ -376,7 +392,7 @@ async function sweep() {
     const bal = await parent.getBalance({ address: acct.address });
     if (bal > fee) {
       const hash = await w.sendTransaction({ to: deployer.address, value: bal - fee, gas: 300_000n, maxFeePerGas: gasPrice * 2n, maxPriorityFeePerGas: 0n });
-      await parent.waitForTransactionReceipt({ hash });
+      await parentReceipt(hash);
       log(`swept ${formatEther(bal - fee)} ETH from the ${label} back to the deployer: ${hash}`);
       pub.txs['sweep ' + label] = hash;
     }
@@ -398,7 +414,7 @@ const stakeAbi = parseAbi(['function latestStakedAssertion(address) view returns
 async function provingRoot(st, rollupRoot) {
   const rollup = { address: st.core.rollup, abi: stakeAbi }, staked = await parent.readContract({ ...rollup, functionName: 'latestStakedAssertion', args: [privateKeyToAccount(st.validatorKey).address] });
   if (/^0x0+$/.test(staked)) return { proving: rollupRoot, next: rollupRoot, staked: null };
-  const at = '0x' + (await parent.readContract({ ...rollup, functionName: 'getAssertionCreationBlockForLogLookup', args: [staked] })).toString(16), [ev] = await parent.request({ method: 'eth_getLogs', params: [{ address: st.core.rollup, fromBlock: at, toBlock: at, topics: [ASSERTION_CREATED, staked] }] });
+  const at = '0x' + (await parent.readContract({ ...rollup, functionName: 'getAssertionCreationBlockForLogLookup', args: [staked] })).toString(16), [ev] = await parent.request({ method: 'eth_getLogs', params: [{ address: st.core.rollup, fromBlock: at, toBlock: at, topics: [ASSERTION_CREATED, staked] }] }).then(async (l) => { for (let i = 0; i < 10 && !l.length; i++) { await sleep(3000); l = await parent.request({ method: 'eth_getLogs', params: [{ address: st.core.rollup, fromBlock: at, toBlock: at, topics: [ASSERTION_CREATED, staked] }] }); } return l; });
   if (!ev) throw new Error(`no AssertionCreated event for ${staked}`); const word = (i) => '0x' + ev.data.slice(2 + 64 * i, 66 + 64 * i);
   return { proving: /^0x0+$/.test(ev.topics[2]) ? rollupRoot : word(2), next: word(21), staked };   // word 2: the parent's root; word 21: the root recorded now, for its children
 }

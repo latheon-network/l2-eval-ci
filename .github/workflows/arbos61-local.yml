@@ -12,7 +12,7 @@ on:
         description: 'Node image to move to'
         default: 'offchainlabs/nitro-node:v3.13.0-b72783f'
   push:
-    paths: ['rehearsal/arbos61/**', '.github/workflows/arbos61-local.yml']
+    paths: ['rehearsal/arbos61/**', '!rehearsal/arbos61/README.md', '.github/workflows/arbos61-local.yml']
 
 permissions:
   contents: write
@@ -39,7 +39,7 @@ jobs:
           rustup toolchain install 1.97.0 --profile minimal --target wasm32-unknown-unknown && rustup default 1.97.0
           (cd Latheon/pq/pool && sh tools/build.sh)
           (cd Latheon/pq/latheon-pq && RUSTFLAGS="-C target-feature=+simd128" cargo build --quiet --release --lib --target wasm32-unknown-unknown)
-          for d in Latheon/test/native-v8 Latheon/sdk Latheon/pq/sdk/test/evm testnet/latheon; do (cd $d && npm ci --no-audit --no-fund > /dev/null 2>&1) || { echo "::error::npm ci failed in $d"; exit 1; }; done
+          for d in Latheon/test/native-v8 Latheon/sdk Latheon/pq/sdk/test/evm testnet/latheon testnet/relayer; do (cd $d && npm ci --no-audit --no-fund > /dev/null 2>&1) || { echo "::error::npm ci failed in $d"; exit 1; }; done
       - name: Rehearsal
         env:
           LATHEON: ${{ github.workspace }}/Latheon
