@@ -149,25 +149,28 @@ jobs:
           echo "the node answered again after $(( $(date +%s) - T )) s, image download included" | tee -a $GITHUB_WORKSPACE/upgrade.txt
           sudo -E ./chain-cmd.sh upgrade-info 2>&1 | tee -a $GITHUB_WORKSPACE/upgrade.txt
 
-      - name: Upgrade 2, module root, two assertions, restart, ArbOS 61, the 12-hour delay
+      - id: upgraded
+        name: Upgrade 2, module root, two assertions, restart, ArbOS 61, the 12-hour delay
         working-directory: testnet
         env:
           DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
         run: |
           set -o pipefail
           say() { echo "== $*"; }
+          thrice() { for n in 1 2 3; do sudo -E ./chain-cmd.sh "$1" && return 0; echo "(attempt $n of $1 failed)"; sleep 20; done; return 1; }   # every command first looks at what is done already
           {
-            say "module root"; sudo -E ./chain-cmd.sh wasm-root || exit 1
+            say "module root"; thrice wasm-root || exit 1
             say "too early, must be refused"; if CONFIRM=61 sudo -E ./chain-cmd.sh arbos; then exit 1; fi
-            say "two assertions"; ROOT_POLL_SECONDS=20 ROOT_TIMEOUT_MIN=45 sudo -E ./chain-cmd.sh wait-root || exit 1
+            say "two assertions"; export ROOT_POLL_SECONDS=20 ROOT_TIMEOUT_MIN=45; thrice wait-root || exit 1
             say "restart"; sudo docker compose restart nitro
             for i in $(seq 1 60); do sudo docker compose logs --no-color nitro 2>/dev/null | grep 'BlockValidator initialized' | tail -1 | grep -q 'current=c10cd7' && break; sleep 3; done; sudo docker compose logs --no-color nitro | grep 'BlockValidator initialized' | cut -c1-200
-            say "ArbOS 61"; CONFIRM=61 sudo -E ./chain-cmd.sh arbos || exit 1
-            say "delay"; sudo -E ./chain-cmd.sh delay || exit 1
+            say "ArbOS 61"; export CONFIRM=61; thrice arbos || exit 1
+            say "delay"; thrice delay || exit 1
           } 2>&1 | tee -a $GITHUB_WORKSPACE/upgrade.txt
           sudo -E ./chain-cmd.sh upgrade-info 2>&1 | tee /tmp/now.txt; grep -q 'ArbOS 61,' /tmp/now.txt; grep -q 'consensus-v61' /tmp/now.txt; grep -q 'delay 12 h' /tmp/now.txt
 
       - name: Contracts, faucet and relayer after the upgrade
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
         working-directory: testnet
         env:
           DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
@@ -176,10 +179,26 @@ jobs:
           for c in smoke-v6 smoke-v7 smoke-v8 smoke-v81-pools; do echo "== $c, ArbOS 61"; SMOKE_BIG=no sudo -E ./latheon-cmd.sh $c || exit 1; done 2>&1 | tee -a $GITHUB_WORKSPACE/latheon-contracts.txt
           { sudo -E ./relayer-cmd.sh init && sudo -E ./relayer-cmd.sh fund 50; } 2>&1 | tee $GITHUB_WORKSPACE/relayer.txt; sudo docker compose restart relayer
           F() { curl -sk --resolve explorer.localhost:443:127.0.0.1 "https://explorer.localhost$1" "${@:2}"; }
-          for i in $(seq 1 40); do F /relay/api/status | grep -q '"relayer"\|"address"' && break; sleep 3; done; echo "relayer: $(F /relay/api/status)" | tee -a $GITHUB_WORKSPACE/relayer.txt
+          for i in $(seq 1 40); do F /relay/api/status | grep -q '"enabled":true' && break; sleep 3; done; F /relay/api/status | grep -q '"enabled":true'; echo "relayer: $(F /relay/api/status)" | tee -a $GITHUB_WORKSPACE/relayer.txt
           echo "faucet: $(F /faucet/api/status)" | tee -a $GITHUB_WORKSPACE/faucet.txt; F /faucet/api/status | grep -q '"configured":true'
 
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
+        with:
+          repository: latheon-network/Latheon
+          path: Latheon
+      - name: A withdrawal through the relayer to an empty address, over HTTPS like a user
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
+        env:
+          DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
+        run: |
+          set -o pipefail
+          for d in Latheon/sdk Latheon/test/native-v8; do (cd $d && npm ci --no-audit --no-fund > /dev/null 2>&1); done
+          sudo cp -r testnet/latheon/out /tmp/deployed && sudo chmod -R a+rX /tmp/deployed
+          LATHEON=$PWD/Latheon DEPLOYED=/tmp/deployed L3_RPC=http://127.0.0.1:8449 RELAY_URL=https://explorer.localhost/relay/api node rehearsal/arbos61/relay-check.mjs 2>&1 | tee -a relayer.txt
+
       - name: Batches after the upgrade
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
         working-directory: testnet
         env:
           DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
@@ -188,22 +207,8 @@ jobs:
           n() { sudo docker compose logs --no-color nitro 2>&1 | grep -c 'BatchPoster: batch sent' || true; }
           A=$(n); for i in $(seq 1 30); do [ "$(n)" -gt "$A" ] && break; sleep 10; done; B=$(n); echo "batches sent by this node: $A, then $B" | tee -a $GITHUB_WORKSPACE/upgrade.txt; [ "$B" -ge 1 ]
 
-      - name: A withdrawal made after the upgrade (the validator proves and confirms ArbOS 61 blocks on Arbitrum Sepolia)
-        working-directory: testnet
-        env:
-          DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
-          WITHDRAW_TIMEOUT_MIN: "50"
-        run: |
-          set -o pipefail
-          { sudo -E ./chain-cmd.sh validator && sudo -E ./chain-cmd.sh withdraw && sudo -E ./chain-cmd.sh validator; } 2>&1 | tee $GITHUB_WORKSPACE/withdraw.txt
-
-      - name: The node has not failed since the upgrade
-        if: always()
-        run: |
-          cd testnet; sudo docker compose logs --no-color nitro 2>&1 | grep -i 'fatal error\|Jit Machine Failure\|CRIT\|failed entry pos' | cut -c1-400 | tail -20 > /tmp/fatal.txt || true
-          cat /tmp/fatal.txt | tee -a $GITHUB_WORKSPACE/upgrade.txt; sudo docker compose logs --no-color nitro 2>&1 | grep 'validated execution' | tail -1 | cut -c1-200 | tee -a $GITHUB_WORKSPACE/upgrade.txt; [ ! -s /tmp/fatal.txt ]
-
       - name: Explorer over HTTPS (API indexes the chain, web page loads)
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
         run: |
           E() { curl -sk --resolve explorer.localhost:443:127.0.0.1 "https://explorer.localhost$1"; }
           ok=""
@@ -217,6 +222,22 @@ jobs:
             echo "home page HTTP status: $(curl -sk -o /dev/null -w '%{http_code}' --resolve explorer.localhost:443:127.0.0.1 https://explorer.localhost/)"; } | tee $GITHUB_WORKSPACE/explorer-check.txt
           [ -n "$ok" ] && grep -q "home page HTTP status: 200" $GITHUB_WORKSPACE/explorer-check.txt
 
+      - name: A withdrawal made after the upgrade (the validator proves and confirms ArbOS 61 blocks on Arbitrum Sepolia)
+        if: ${{ !cancelled() && steps.upgraded.outcome == 'success' }}
+        working-directory: testnet
+        env:
+          DEPLOYER_KEY: ${{ secrets.REHEARSAL_DEPLOYER_KEY }}
+          WITHDRAW_TIMEOUT_MIN: "50"
+        run: |
+          set -o pipefail
+          { sudo -E ./chain-cmd.sh validator; for n in 1 2 3; do sudo -E ./chain-cmd.sh withdraw && break; echo "(attempt $n stopped; the next one goes on with the same withdrawal)"; sleep 30; [ $n -lt 3 ] || exit 1; done; sudo -E ./chain-cmd.sh validator; } 2>&1 | tee $GITHUB_WORKSPACE/withdraw.txt
+
+      - name: The node has not failed since the upgrade
+        if: always()
+        run: |
+          cd testnet; sudo docker compose logs --no-color nitro 2>&1 | grep -i 'fatal error\|Jit Machine Failure\|CRIT\|failed entry pos' | cut -c1-400 | tail -20 > /tmp/fatal.txt || true
+          cat /tmp/fatal.txt | tee -a $GITHUB_WORKSPACE/upgrade.txt; sudo docker compose logs --no-color nitro 2>&1 | grep 'validated execution' | tail -1 | cut -c1-200 | tee -a $GITHUB_WORKSPACE/upgrade.txt; [ ! -s /tmp/fatal.txt ]
+
       - name: Stop, return leftover ETH, save public results
         if: always()
         env:
@@ -227,6 +248,7 @@ jobs:
           sudo docker compose logs --no-color nitro 2>&1 | grep -v '^.*DEBUG' | grep -v 'rpc response' | tail -2500 | cut -c1-600 > /tmp/nitro-log.txt || true
           sudo docker compose logs --no-color nitro 2>&1 | grep -iE 'assertion|staker|bold|validat|confirm' | tail -150 > /tmp/validator-log.txt || true
           sudo docker compose logs --no-color blockscout frontend caddy faucet 2>&1 | tail -300 > /tmp/services-log.txt || true
+          { echo; echo 'at the end:'; sudo docker compose ps --format '{{.Service}}: {{.Status}}'; } >> $GITHUB_WORKSPACE/compose-ps.txt 2>/dev/null || true
           sudo docker compose down || true
           sudo test -f chain/secret/state.json && sudo -E ./chain-cmd.sh sweep 2>&1 | tee -a $GITHUB_WORKSPACE/deploy-log.txt || true
           mkdir -p /tmp/out
