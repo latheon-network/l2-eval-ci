@@ -1,0 +1,59 @@
+name: ArbOS 61 rehearsal, local chain
+
+# Free, no secrets, no public network: a throw-away chain on the runner goes from our server's node and ArbOS 51 to ArbOS 61 with all Latheon
+# contracts on it (rehearsal/arbos61/README.md). Results go to the results branch.
+on:
+  workflow_dispatch:
+    inputs:
+      latheon_ref:
+        description: 'Commit of latheon-network/Latheon'
+        default: '1553795ed94baa4029c6afa3e220b33eecfcb112'
+      new_image:
+        description: 'Node image to move to'
+        default: 'offchainlabs/nitro-node:v3.13.0-b72783f'
+  push:
+    paths: ['rehearsal/arbos61/**', '.github/workflows/arbos61-local.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: latheon-network/Latheon
+          ref: ${{ inputs.latheon_ref || '1553795ed94baa4029c6afa3e220b33eecfcb112' }}
+          path: Latheon
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build V9's programs and prover, install the tools
+        run: |
+          rustup toolchain install 1.97.0 --profile minimal --target wasm32-unknown-unknown && rustup default 1.97.0
+          (cd Latheon/pq/pool && sh tools/build.sh)
+          (cd Latheon/pq/latheon-pq && RUSTFLAGS="-C target-feature=+simd128" cargo build --quiet --release --lib --target wasm32-unknown-unknown)
+          for d in Latheon/test/native-v8 Latheon/sdk Latheon/pq/sdk/test/evm testnet/latheon; do (cd $d && npm ci --no-audit --no-fund > /dev/null 2>&1) || { echo "::error::npm ci failed in $d"; exit 1; }; done
+      - name: Rehearsal
+        env:
+          LATHEON: ${{ github.workspace }}/Latheon
+          OUT: ${{ github.workspace }}/out
+          NEW_IMAGE: ${{ inputs.new_image || 'offchainlabs/nitro-node:v3.13.0-b72783f' }}
+        run: |
+          sudo systemctl stop systemd-timesyncd chrony 2>/dev/null || true   # one V9 script moves the clock for one block
+          rehearsal/arbos61/run.sh
+      - name: Save the results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$(id -u)" out || true; rm -rf out/secret out/cfg; grep -v '^TRACE\|^DEBUG' out/node.log 2>/dev/null | tail -400 > out/node-tail.log; rm -f out/node.log
+          git clone -q --depth 1 --branch results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res && cd res
+          git config user.name latheon-network; git config user.email latheon.protocol@gmail.com
+          D="run-${{ github.run_id }}-arbos61-local"; mkdir -p "$D" && cp -r ../out/. "$D/" && git add "$D" && git commit -qm "ArbOS 61 rehearsal on a local chain, run ${{ github.run_id }}" && git push -q origin results
