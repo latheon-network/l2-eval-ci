@@ -1,0 +1,39 @@
+05:34:28 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999988.9997584 LTH
+05:34:28 Guardian: TimelockController, delay 60 s, proposer and executor 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E
+05:34:28 1. Deploy V8
+05:34:28    WithdrawVerifierV6: 0x1D55838a9EC169488D360783D65e6CD985007b72  (block 25, gas 411438)
+05:34:28    DiscloseVerifierV2: 0x79b994D378518EAe46917Aa19F05cE6545fAAc26  (block 26, gas 390473)
+05:34:28    DiscloseLinkVerifier: 0xd9bF5428C4a93aA2DEdd0161F299071b9D1FEc0a  (block 27, gas 430662)
+05:34:28    TimelockV8: 0xD92773693917F0fF664f85c3cB698c33420947ff  (block 28, gas 1645936)
+05:34:29    PoolV8_100: 0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D  (block 29, gas 2724025)
+05:34:29    PoolV8_50: 0x7AF2571dC86B7608DDc6AcfBf01B2BE6F0EfC244  (block 30, gas 2724025)
+05:34:29    PoolV8_10: 0x5f9f988cE4d2DcDcf57790548682728BaAeA8943  (block 31, gas 2724013)
+05:34:29    PoolV8_1: 0xBd7f7c83BdBABfD65a98c6D2AFc9261F3d2Eb03B  (block 32, gas 2724013)
+05:34:30    RouterV8: 0x11673B5eF84c5e30898246fBf5499a6080Ce50Ca  (block 33, gas 979915)
+05:34:30 2. Checks
+05:34:30    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+05:34:30    ✔ pool 100: the empty tree's root is known
+05:34:30    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+05:34:30    ✔ pool 50: the empty tree's root is known
+05:34:30    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+05:34:30    ✔ pool 10: the empty tree's root is known
+05:34:30    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+05:34:30    ✔ pool 1: the empty tree's root is known
+05:34:30    ✔ timelock: delay 60 s, deployer is proposer and executor, nobody holds the admin role but the timelock itself
+05:34:30    ✔ router: native coin
+05:34:30    ✔ router: pool 0 and denomination 100
+05:34:30    ✔ router: pool 1 and denomination 50
+05:34:30    ✔ router: pool 2 and denomination 10
+05:34:30    ✔ router: pool 3 and denomination 1
+05:34:30    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+05:34:30    ✔ pool computes extDataHash as the SDK does
+05:34:31    ✔ withdraw verifier V6 accepts a real withdraw_v6 proof
+05:34:31    ✔ … and rejects it for another pool (ctx of the 50 pool)
+05:34:31    ✔ … and rejects it for another recipient
+05:34:31    ✔ … and rejects it for another fee
+05:34:32    ✔ disclosure verifier V2 accepts a real disclose_v2 proof
+05:34:32    ✔ … and rejects it for another auditor code
+05:34:32    ✔ disclose_link verifier accepts a real proof; its nullifier equals the withdrawal's
+05:34:32    ✔ … and rejects it for another pool
+05:34:32 3. Public V8 entry (separate file; the demo entry is unchanged)
+05:34:32 Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-deployments-v8.json

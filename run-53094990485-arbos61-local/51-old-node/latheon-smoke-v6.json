@@ -1,0 +1,46 @@
+{
+ "chainId": 60531373273,
+ "started": "2027-01-01T05:34:45.223Z",
+ "steps": {
+  "router deposit 11 LTH (2 notes)": {
+   "tx": "0xa93ec0910d6b34bcf65f36ca012201a6d38a9c79c3ec993a304222fea1bff508",
+   "block": 52,
+   "gasUsed": "1749602",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "1749602",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00001749602"
+  },
+  "notes landed in the 10 and 1 pools": true,
+  "router holds no LTH after the deposit": true,
+  "recipient 0xe8D298ad69e807CeB0f4216328721bb5b0B88b4f starts with 0 LTH": true,
+  "the same batch naming another relayer is refused (the fee recipient is in the proofs)": true,
+  "withdrawMany 2 notes with fees": {
+   "tx": "0xdbc12f3333def2a07aff7c70210645920c169caad4d669d8e70f4e3992ec8a37",
+   "block": 53,
+   "gasUsed": "625860",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "625860",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.0000062586"
+  },
+  "the empty address received exactly 10.8 LTH, usable as gas": true,
+  "the relayer named in the proofs received exactly 0.2 LTH": true,
+  "router deposit 999 LTH (23 notes)": {
+   "tx": "0x63b123e669c772bb736518fe6c27c8ad5469504ee3cce643bc106fc424a22fde",
+   "block": 54,
+   "gasUsed": "16229532",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "16229532",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00016229532"
+  },
+  "router holds no LTH": true,
+  "pool 100: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 50: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 10: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 1: holds at least denomination × (deposits − withdrawals)": true,
+  "disclosure proof for a deposited note verifies on chain": true
+ },
+ "finished": "2027-01-01T05:34:49.076Z"
+}
