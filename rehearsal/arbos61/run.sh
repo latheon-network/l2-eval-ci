@@ -14,12 +14,13 @@ step() { PHASE=$PHASE node steps.mjs "$1" "$OUT" || bad=1; }
 record() { node -e 'require("fs").appendFileSync(process.argv[1]+"/checks.jsonl",JSON.stringify({phase:process.argv[2],check:process.argv[3],ok:process.argv[4]==="0",detail:process.argv[5]||""})+"\n")' "$OUT" "$PHASE" "$1" "$2" "${3:-}"; [ "$2" = 0 ] && echo "PASS $1" || { echo "FAIL $1"; bad=1; }; }
 server() { # the server's own scripts, as ./latheon-cmd.sh runs them
   export OUT_DIR=$OUT/deployed; mkdir -p "$OUT_DIR"; (cd "$TN" && node "$1.js") > "$OUT/$PHASE/$1.txt" 2>&1; local rc=$?; [ $rc = 0 ] || tail -12 "$OUT/$PHASE/$1.txt"; record "$1" $rc; }
-today() { mkdir -p "$OUT/$PHASE"; for s in smoke smoke-v6 smoke-v7 smoke-v8 smoke-v81 smoke-v81-pools; do server $s; done; cp "$OUT"/deployed/latheon-smoke*.json "$OUT/$PHASE/" 2>/dev/null; }
+# smoke (V5) and smoke-v81 expect to run before newer sets exist, so they run once, below; V6 has V5's rules, smoke-v81-pools covers V8.1
+today() { mkdir -p "$OUT/$PHASE"; for s in smoke-v6 smoke-v7 smoke-v8 smoke-v81-pools; do server $s; done; cp "$OUT"/deployed/latheon-smoke*.json "$OUT/$PHASE/" 2>/dev/null; }
 
 say "1. a chain as ours: $OLD, ArbOS 51"; PHASE=51-old-node; mkdir -p "$OUT/$PHASE"
 config "$CFG"; chmod -R a+rX "$CFG"; init "$OLD" $VOLUME > "$OUT/init.txt" 2>&1 || { tail -20 "$OUT/init.txt"; exit 1; }
 start "$OLD" || exit 1; WANT=51 step expect
-for s in deploy deploy-v6 deploy-v7 deploy-v8 deploy-v81 deploy-v81-pools; do server $s; done; today; step before
+for s in deploy smoke deploy-v6 deploy-v7 deploy-v8 deploy-v81 smoke-v81 deploy-v81-pools; do server $s; done; today; step before
 
 say "2. only the node is new: $NEW"; PHASE=51-new-node; stop; docker volume create rehearsal-copy > /dev/null; docker run --rm -u 0 -v $VOLUME:/a:ro -v rehearsal-copy:/b --entrypoint cp "$OLD" -a /a/. /b/
 start "$NEW" || exit 1; WANT=51 step expect; today
