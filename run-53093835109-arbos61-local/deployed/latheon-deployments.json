@@ -1,0 +1,328 @@
+{
+ "network": {
+  "id": "latheon-testnet",
+  "name": "Latheon Testnet",
+  "chainId": 60531373273,
+  "chainIdHex": "0xe17f374d9",
+  "rpcUrl": "https://rpc.testnet.latheon.xyz",
+  "explorerUrl": "https://explorer.testnet.latheon.xyz",
+  "blockscoutApi": "https://explorer.testnet.latheon.xyz/api/v2",
+  "nativeCurrency": {
+   "name": "LTH (test)",
+   "symbol": "LTH",
+   "decimals": 18
+  },
+  "v5Verifier": "0x11B57FE348584f042E436c6Bf7c3c3deF171de49",
+  "discloseVerifier": "0x1294b86822ff4976BfE136cB06CF43eC7FCF2574",
+  "poseidonDeployedThisRelease": [
+   "0xda52b25ddB0e3B9CC393b0690Ac62245Ac772527"
+  ],
+  "tokens": {
+   "LTH": {
+    "address": "0x0000000000000000000000000000000000000000",
+    "decimals": 18,
+    "native": true,
+    "note": "The chain's gas coin. Pools and router take it as msg.value and pay it out directly: no wrapping, no approve."
+   }
+  },
+  "v6Verifier": "0x4A2bA922052bA54e29c5417bC979Daaf7D5Fe4f4",
+  "v7Verifier": "0xDB2D15a3EB70C347E0D2C2c7861cAFb946baAb48"
+ },
+ "pools": [
+  {
+   "id": "latheon-testnet:LTH-100:v7",
+   "network": "latheon-testnet",
+   "version": "v7-native",
+   "token": "LTH",
+   "amount": 100,
+   "address": "0xA39FFA43ebA037D67a0f4fe91956038ABA0CA386",
+   "deployBlock": 16
+  },
+  {
+   "id": "latheon-testnet:LTH-50:v7",
+   "network": "latheon-testnet",
+   "version": "v7-native",
+   "token": "LTH",
+   "amount": 50,
+   "address": "0xdB3F4Ecb0298238a19eC5AFD087C6d9dF8041919",
+   "deployBlock": 17
+  },
+  {
+   "id": "latheon-testnet:LTH-10:v7",
+   "network": "latheon-testnet",
+   "version": "v7-native",
+   "token": "LTH",
+   "amount": 10,
+   "address": "0x1B9CbDC65a7BebB0bE7F18d93A1896ea1FD46d7A",
+   "deployBlock": 18
+  },
+  {
+   "id": "latheon-testnet:LTH-1:v7",
+   "network": "latheon-testnet",
+   "version": "v7-native",
+   "token": "LTH",
+   "amount": 1,
+   "address": "0x47Cec0749BD110bc11F9577a70061202b1b6C034",
+   "deployBlock": 19
+  },
+  {
+   "id": "latheon-testnet:LTH-100:v6",
+   "network": "latheon-testnet",
+   "version": "v6-native",
+   "token": "LTH",
+   "amount": 100,
+   "address": "0x4Af567288e68caD4aA93A272fe6139Ca53859C70",
+   "deployBlock": 10,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-50:v6",
+   "network": "latheon-testnet",
+   "version": "v6-native",
+   "token": "LTH",
+   "amount": 50,
+   "address": "0x3DF948c956e14175f43670407d5796b95Bb219D8",
+   "deployBlock": 11,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-10:v6",
+   "network": "latheon-testnet",
+   "version": "v6-native",
+   "token": "LTH",
+   "amount": 10,
+   "address": "0x75E0E92A79880Bd81A69F72983D03c75e2B33dC8",
+   "deployBlock": 12,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-1:v6",
+   "network": "latheon-testnet",
+   "version": "v6-native",
+   "token": "LTH",
+   "amount": 1,
+   "address": "0xF5FfD11A55AFD39377411Ab9856474D2a7Cb697e",
+   "deployBlock": 13,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-100",
+   "network": "latheon-testnet",
+   "version": "v5-native",
+   "token": "LTH",
+   "amount": 100,
+   "address": "0xA6E41fFD769491a42A6e5Ce453259b93983a22EF",
+   "deployBlock": 4,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-50",
+   "network": "latheon-testnet",
+   "version": "v5-native",
+   "token": "LTH",
+   "amount": 50,
+   "address": "0xe1080224B632A93951A7CFA33EeEa9Fd81558b5e",
+   "deployBlock": 5,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-10",
+   "network": "latheon-testnet",
+   "version": "v5-native",
+   "token": "LTH",
+   "amount": 10,
+   "address": "0x7E32b54800705876d3b5cFbc7d9c226a211F7C1a",
+   "deployBlock": 6,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH-1",
+   "network": "latheon-testnet",
+   "version": "v5-native",
+   "token": "LTH",
+   "amount": 1,
+   "address": "0x525c2aBA45F66987217323E8a05EA400C65D06DC",
+   "deployBlock": 7,
+   "frozen": true,
+   "forgeable": true
+  }
+ ],
+ "routers": [
+  {
+   "id": "latheon-testnet:LTH:v7",
+   "network": "latheon-testnet",
+   "token": "LTH",
+   "native": true,
+   "version": "v7",
+   "address": "0x841118047F42754332d0Ad4db8a2893761dD7F5d",
+   "deployBlock": 20
+  },
+  {
+   "id": "latheon-testnet:LTH:v6",
+   "network": "latheon-testnet",
+   "token": "LTH",
+   "native": true,
+   "version": "v6",
+   "address": "0x408Da76E87511429485C32E4Ad647DD14823Fdc4",
+   "deployBlock": 14,
+   "frozen": true,
+   "forgeable": true
+  },
+  {
+   "id": "latheon-testnet:LTH",
+   "network": "latheon-testnet",
+   "token": "LTH",
+   "native": true,
+   "address": "0x85D9a8a4bd77b9b5559c1B7FCb8eC9635922Ed49",
+   "deployBlock": 8,
+   "frozen": true,
+   "forgeable": true
+  }
+ ],
+ "build": {
+  "compiler": "solc 0.8.37+commit.f401782d.Emscripten.clang",
+  "settings": {
+   "optimizer": {
+    "enabled": true,
+    "runs": 200
+   },
+   "evmVersion": "paris"
+  },
+  "latheonCommit": "38999bb98df7b2da145349529a14dafefba1db11"
+ },
+ "deployTx": {
+  "PoseidonT3": {
+   "hash": "0x33c2576e1cd08b0555b24d90a18901b6c487d5d5eed03d42209c1577e1c92750",
+   "block": 1,
+   "gasUsed": "65399103"
+  },
+  "WithdrawVerifier": {
+   "hash": "0x41326550a0e85ea59f6b00e07dff4547fddc66735aabb43035ef3878cb28cb90",
+   "block": 2,
+   "gasUsed": "13038473"
+  },
+  "DiscloseVerifier": {
+   "hash": "0x607b45ed6a1d1f8975bf6f4b03eb193be4b84b91c3a241dad70a6520dbf9195b",
+   "block": 3,
+   "gasUsed": "13097241"
+  },
+  "Pool100": {
+   "hash": "0x256b8f4cf20815fe7eb3a6a0356aa8d6439400b8cb7dcd00ef6b9dfb1d0966a3",
+   "block": 4,
+   "gasUsed": "21734667"
+  },
+  "Pool50": {
+   "hash": "0xdae5ffeba535942a5007614bdb4aab809562b6c28cfe93a8c36be1c0f4f0f87b",
+   "block": 5,
+   "gasUsed": "21742667"
+  },
+  "Pool10": {
+   "hash": "0xe1407b8beaea6be1973146796ef3cf872c73b5025ae70003e738a47558b09227",
+   "block": 6,
+   "gasUsed": "21702655"
+  },
+  "Pool1": {
+   "hash": "0xfea86199a6c22a9984bea82ab4587ae6193701a1b8cd2f18cb0973e6256e4478",
+   "block": 7,
+   "gasUsed": "21694655"
+  },
+  "Router": {
+   "hash": "0x104a7d2d35c5c7b326db3851ae4e532d3562b5b1fee9c57fb08ca145b4dc177c",
+   "block": 8,
+   "gasUsed": "21493972"
+  }
+ },
+ "buildV6": {
+  "compiler": "solc 0.8.37+commit.f401782d.Emscripten.clang",
+  "settings": {
+   "optimizer": {
+    "enabled": true,
+    "runs": 200
+   },
+   "evmVersion": "paris"
+  },
+  "latheonCommit": "38999bb98df7b2da145349529a14dafefba1db11"
+ },
+ "deployTxV6": {
+  "WithdrawVerifierV4": {
+   "hash": "0xbb970a4bbef680f58d900853a0731e89bb8a8ac19545566a968d713c6143746e",
+   "block": 9,
+   "gasUsed": "14342614"
+  },
+  "PoolV6_100": {
+   "hash": "0xdd2a4ebb21888fb7f7c8d5fc61553da5b875aaeec9509fcea290c856af53870d",
+   "block": 10,
+   "gasUsed": "24644117"
+  },
+  "PoolV6_50": {
+   "hash": "0xbc873e6112d7207d4fb6ef027e33874fec82cbe87e0f36d1281f5d2a98ebf549",
+   "block": 11,
+   "gasUsed": "24644117"
+  },
+  "PoolV6_10": {
+   "hash": "0x4c00858db039df9272e603abed4eb5fb58efc17455220c36190609eda88f95ca",
+   "block": 12,
+   "gasUsed": "24676105"
+  },
+  "PoolV6_1": {
+   "hash": "0x606ab16eb66a57a134548b38c898fa21163774fc2464afe6b9b64453cd8f69be",
+   "block": 13,
+   "gasUsed": "24612105"
+  },
+  "RouterV6": {
+   "hash": "0xf80148fc510ce8a11cafd94f471426629ae18e7b911b21e7e7fa152e010ed79c",
+   "block": 14,
+   "gasUsed": "22186102"
+  }
+ },
+ "buildV7": {
+  "compiler": "solc 0.8.37+commit.f401782d.Emscripten.clang",
+  "settings": {
+   "optimizer": {
+    "enabled": true,
+    "runs": 200
+   },
+   "evmVersion": "paris"
+  },
+  "latheonCommit": "38999bb98df7b2da145349529a14dafefba1db11"
+ },
+ "deployTxV7": {
+  "WithdrawVerifierV5": {
+   "hash": "0x7e24f5ab0bffbefaca51ae38b8ed4784c411c033199fb20e74537c5a6677d08f",
+   "block": 15,
+   "gasUsed": "14390410"
+  },
+  "PoolV7_100": {
+   "hash": "0xb03bae07666fc241281aba0cd6d2e0bdde2fb75f3626aab383554c08b15c4af2",
+   "block": 16,
+   "gasUsed": "24652117"
+  },
+  "PoolV7_50": {
+   "hash": "0x63df480bf0e7324a3d0512e244fa558622af50f12862b10c929878429ff89f9e",
+   "block": 17,
+   "gasUsed": "24636117"
+  },
+  "PoolV7_10": {
+   "hash": "0xc58037e51571f751f257afdf2631681333f68e2bb58c1b718d8f40082b201ce1",
+   "block": 18,
+   "gasUsed": "24628105"
+  },
+  "PoolV7_1": {
+   "hash": "0xeae79f1e713a885dccb6b9530aa295ff70189fef03769fc017d07eb5320a9fe3",
+   "block": 19,
+   "gasUsed": "24620105"
+  },
+  "RouterV7": {
+   "hash": "0x52a116876393c2f8b523b99b0b1ff579a1756a46e2cd6a3700cc46aeff54b4e4",
+   "block": 20,
+   "gasUsed": "22130102"
+  }
+ }
+}

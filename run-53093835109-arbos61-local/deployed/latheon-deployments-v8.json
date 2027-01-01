@@ -1,0 +1,140 @@
+{
+ "network": {
+  "id": "latheon-testnet",
+  "chainId": 60531373273,
+  "rpcUrl": "https://rpc.testnet.latheon.xyz",
+  "explorerUrl": "https://explorer.testnet.latheon.xyz",
+  "poseidon": "0xda52b25ddB0e3B9CC393b0690Ac62245Ac772527"
+ },
+ "version": "v8-native",
+ "verifiers": {
+  "withdraw": "0xC2C0c3398915A2d2E9C33C186AbFEF3192Ee25E8",
+  "disclose": "0x8e1308925a26cb5cF400afb402d67B3523473379",
+  "discloseLink": "0xCe5303b8e8BFCa9d1857976F300fb29928522c6F"
+ },
+ "guardian": {
+  "address": "0x84401CD7AbBeBB22ACb7aF2beCfd9bE56C30bcf1",
+  "kind": "TimelockController",
+  "delaySeconds": 60,
+  "proposer": "0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E",
+  "executor": "0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E",
+  "note": "one key plus a delay, not a multisig"
+ },
+ "pools": [
+  {
+   "id": "latheon-testnet:LTH-100:v8",
+   "network": "latheon-testnet",
+   "version": "v8-native",
+   "token": "LTH",
+   "amount": 100,
+   "address": "0x1D55838a9EC169488D360783D65e6CD985007b72",
+   "deployBlock": 25
+  },
+  {
+   "id": "latheon-testnet:LTH-50:v8",
+   "network": "latheon-testnet",
+   "version": "v8-native",
+   "token": "LTH",
+   "amount": 50,
+   "address": "0x79b994D378518EAe46917Aa19F05cE6545fAAc26",
+   "deployBlock": 26
+  },
+  {
+   "id": "latheon-testnet:LTH-10:v8",
+   "network": "latheon-testnet",
+   "version": "v8-native",
+   "token": "LTH",
+   "amount": 10,
+   "address": "0xd9bF5428C4a93aA2DEdd0161F299071b9D1FEc0a",
+   "deployBlock": 27
+  },
+  {
+   "id": "latheon-testnet:LTH-1:v8",
+   "network": "latheon-testnet",
+   "version": "v8-native",
+   "token": "LTH",
+   "amount": 1,
+   "address": "0xD92773693917F0fF664f85c3cB698c33420947ff",
+   "deployBlock": 28
+  }
+ ],
+ "routers": [
+  {
+   "id": "latheon-testnet:LTH:v8",
+   "network": "latheon-testnet",
+   "token": "LTH",
+   "native": true,
+   "version": "v8",
+   "address": "0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D",
+   "deployBlock": 29
+  }
+ ],
+ "build": {
+  "compiler": "solc 0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "settings": {
+   "optimizer": {
+    "enabled": true,
+    "runs": 200
+   },
+   "evmVersion": "paris"
+  },
+  "latheonCommit": "38999bb98df7b2da145349529a14dafefba1db11",
+  "circuits": {
+   "withdraw_v6/withdraw_v6.wasm": "c35826903926dd200414616c9d7d60dd8f7340899c5a1ad41c58b234fa6af041",
+   "withdraw_v6/withdraw_v6_final.zkey": "967c4e8b90b427bd22ab14df138631de1ca680cc6f97548982bec3b6b238b81c",
+   "disclose_v2/disclose_v2.wasm": "1b09707268e800968d35e92ddbedfe9f82aa38094ce131227471bc96e9b83fa8",
+   "disclose_v2/disclose_v2_final.zkey": "2062e44c6685212eb87e19f3b34cf7943a4adeee1bfec6642ccf2250a1b751e8",
+   "disclose_link/disclose_link.wasm": "babfe878006e4868fd3daed5040d616972c5709e06b4f54463388c4950cfe387",
+   "disclose_link/disclose_link_final.zkey": "3d010b4ce0b0ea7bfb5eeb63a57c4f6fb89083468815f7e817ee21c1e8049e97",
+   "disclose_link_v2/disclose_link_v2.wasm": "7b84df6e6ae4350ae5b9a48f65d785a5082a03ae9bd3fdbda8fac55ef4f61ffe",
+   "disclose_link_v2/disclose_link_v2_final.zkey": "4111694fbc4d39c34117501becba482bd59ba24f4b790cec6858530b40ef501e"
+  }
+ },
+ "deployTx": {
+  "WithdrawVerifierV6": {
+   "hash": "0xf03f0320e972e47901256cc07f7632abe5a19017e0a65195ff56f21e29617b4d",
+   "block": 21,
+   "gasUsed": "13667438"
+  },
+  "DiscloseVerifierV2": {
+   "hash": "0xafa5adfe065cbe5a3fdf7b5b2a829f0bdf3243e1c1dea8dfff8390e4c5e9454b",
+   "block": 22,
+   "gasUsed": "12966473"
+  },
+  "DiscloseLinkVerifier": {
+   "hash": "0xa89541a711578a0fcdce92a8ebe2f6de5e6982e873422da2270046366d141bca",
+   "block": 23,
+   "gasUsed": "14318662"
+  },
+  "TimelockV8": {
+   "hash": "0x4db467fcc6335317419986728f66acc22056e7d14d138238254840526fc98dcc",
+   "block": 24,
+   "gasUsed": "36981936"
+  },
+  "PoolV8_100": {
+   "hash": "0x582f10866dcbcae33a186075fd4287c7930930c9f451683b024a3b8f2b596fb0",
+   "block": 25,
+   "gasUsed": "30148037"
+  },
+  "PoolV8_50": {
+   "hash": "0x024055ffec958a8397e7b14f1899f51923776ab2d7ee0e9ac8ccb48b22e0b21c",
+   "block": 26,
+   "gasUsed": "30188037"
+  },
+  "PoolV8_10": {
+   "hash": "0x19aaeda3a5c4104d7fe3bd19f3b507466c72538da2134f5e954541db84d92e76",
+   "block": 27,
+   "gasUsed": "30100025"
+  },
+  "PoolV8_1": {
+   "hash": "0xca617f64e4c21f48aeb8053e783009685bae6639a742b61e12bb6089dea78541",
+   "block": 28,
+   "gasUsed": "30140025"
+  },
+  "RouterV8": {
+   "hash": "0x155d3de44700f70049e3a02d4b62c49883ce453289e8dc305c75eac05b9e8732",
+   "block": 29,
+   "gasUsed": "23859903"
+  }
+ }
+}

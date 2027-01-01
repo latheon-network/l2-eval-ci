@@ -1,0 +1,4 @@
+05:24:47 1. Deposit 11 LTH through the router (one transaction, no wrapping, no approve)
+05:24:47    ✔ router deposit 11 LTH (2 notes): gas 3967977 (execution 1655977, parent-chain data 2312000), fee 0.0003967977 LTH  https://explorer.testnet.latheon.xyz/tx/0xf7f04d9ba5ba76f1b4dbd4eb5c379810988c18f2cf47f30b14568a601a442242
+
+ERROR: check failed: notes landed in the 10 and 1 pools

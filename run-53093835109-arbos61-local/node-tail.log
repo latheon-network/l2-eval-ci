@@ -1,0 +1,400 @@
+INFO [01-01|05:24:45.907] Chain ID:  60531373273 (unknown)
+INFO [01-01|05:24:45.907] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] Pre-Merge hard forks (block based):
+INFO [01-01|05:24:45.907]  - Homestead:                   #0       
+INFO [01-01|05:24:45.907]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|05:24:45.907]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|05:24:45.907]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|05:24:45.907]  - Byzantium:                   #0       
+INFO [01-01|05:24:45.907]  - Constantinople:              #0       
+INFO [01-01|05:24:45.907]  - Petersburg:                  #0       
+INFO [01-01|05:24:45.907]  - Istanbul:                    #0       
+INFO [01-01|05:24:45.907]  - Muir Glacier:                #0       
+INFO [01-01|05:24:45.907]  - Berlin:                      #0       
+INFO [01-01|05:24:45.907]  - London:                      #0       
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] Merge configured:
+INFO [01-01|05:24:45.907]  - Total terminal difficulty:  <nil>
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] Post-Merge hard forks (timestamp based):
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:24:45.907] 
+INFO [01-01|05:24:45.907] Loaded most recent local block           number=60 hash=dca8eb..155149 age=32s
+INFO [01-01|05:24:45.913] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|05:24:45.916] Using pebble as the backing database
+WARN [01-01|05:24:45.916] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:24:45.916] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|05:24:45.922] sequencer enabled without l1 client
+INFO [01-01|05:24:45.922] State scheme set by user                 scheme=hash
+INFO [01-01|05:24:45.922] Initialized log indexer                  firstblock=0 lastblock=60 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|05:24:45.923] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|05:24:45.923] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|05:24:45.923] P2P server will be useless, neither dialing nor listening
+INFO [01-01|05:24:45.929] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|05:24:45.930] New local node record                    seq=1,798,780,997,595 id=b956ab3423413b16 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|05:24:45.930] Started P2P networking                   self=enode://83e300f88132595b5e4a8c0e656ac17ae8da0f591fe7a44d5e0734709e30dfd9885ff99e1dbffe5d21e05063255c844056c15808e7679f8b783a4d2c3511bf92@127.0.0.1:0
+INFO [01-01|05:24:46.120] Started log indexer
+INFO [01-01|05:24:47.283] Sequencer transaction ordering strategy  strategy=FIFO blockNumber=61
+INFO [01-01|05:24:47.293] Submitted transaction                    hash=0xf7f04d9ba5ba76f1b4dbd4eb5c379810988c18f2cf47f30b14568a601a442242 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=60 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=11,000,000,000,000,000,000
+INFO [01-01|05:24:47.802] Submitted transaction                    hash=0xecdedc3f0347a5e25f8c72d6309f85201cd54318fb638f64262b8abe9cc45cc3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=61 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=11,000,000,000,000,000,000
+WARN [01-01|05:24:50.784] Served eth_call                          conn=127.0.0.1:45510 reqid=114 duration=2.169769ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:24:50.898] Submitted transaction                    hash=0xcb105c5656a9ffceccae20272715ecd77999041269be0a14be1e0a9888ab7d25 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=62 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=0
+INFO [01-01|05:24:51.388] Submitted transaction                    hash=0x9dc15e7317785fd52a1820fec6bc40740c8bc0c8b7b56a321af1745f11569f7e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=63 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=999,000,000,000,000,000,000
+INFO [01-01|05:24:52.331] Submitted transaction                    hash=0x1125318dab2cc391f4c41d3251d3f15a67b98966fa6511301382e75cf364a765 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=64 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=11,000,000,000,000,000,000
+WARN [01-01|05:24:55.285] Served eth_call                          conn=127.0.0.1:45526 reqid=114 duration=2.086405ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:24:55.397] Submitted transaction                    hash=0x275e2e46a553e4022eef8c17517b95bd5a6fde4982b023c9d8f7149a5f79dc52 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=65 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=0
+INFO [01-01|05:24:55.888] Submitted transaction                    hash=0xcfd850a0e9ca48522ce163af17b0033139c1282e30ad0fe73fd0c356dd535508 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=66 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=999,000,000,000,000,000,000
+INFO [01-01|05:24:56.857] Submitted transaction                    hash=0xeb5778288204ade6eee1c3df68e21c700126fa14fd890de444b3472a5a0fc305 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=67 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=12,000,000,000,000,000,000
+INFO [01-01|05:24:58.630] Submitted transaction                    hash=0x6e13037ee2b79ace5badc8a70c724d827a6de4d187642398026e4080a7bbed14 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=68 recipient=0xD92773693917F0fF664f85c3cB698c33420947ff value=0
+WARN [01-01|05:25:02.616] Served eth_call                          conn=127.0.0.1:60196 reqid=231 duration=2.013669ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+WARN [01-01|05:25:02.635] Served eth_call                          conn=127.0.0.1:60196 reqid=233 duration=2.085391ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:02.757] Submitted transaction                    hash=0xd2230502a5fc093a0dd7c74a06d6f16fe2081f81bd648aae2ed0a7516e8286a2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=69 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=0
+INFO [01-01|05:25:03.237] Submitted transaction                    hash=0xc3268bb326c06c3093a2a3e0277f7d10f9fb0731dfd80420b1752437e4d71858 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=70 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=999,000,000,000,000,000,000
+INFO [01-01|05:25:04.466] Submitted transaction                    hash=0x0ad0534e3e93a9aaacc4af554dcd08d366924ff1370833fe946d10b97344ff36 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=71 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=12,000,000,000,000,000,000
+INFO [01-01|05:25:04.954] Submitted transaction                    hash=0xe7a091917bcbf31e960f0de1d8dab1e9bf59236c4f5ea4d10398dedc161c82fa from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=72 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=6,000,000,000,000,000,000
+WARN [01-01|05:25:06.667] Served eth_call                          conn=127.0.0.1:48116 reqid=70 duration=2.227024ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:06.812] Submitted transaction                    hash=0x44189401bdf87a5ad4d0509ba38331ecfd308c19ff13a798d39b139c04bbc626 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=73 recipient=0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c value=0
+INFO [01-01|05:25:08.293] Submitted transaction                    hash=0xe3a02b5fcc71a6ffbbaa5ff816462b63a7aff3f79190daadf9f8c10cbc4afe9f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=74 recipient=0x3d76278b12eD405618aB335b64979A3C91445EfA value=0
+INFO [01-01|05:25:08.577] Submitted transaction                    hash=0xddf8d50a77abaa83f61dfa53e0b4a9155636c2410a32c269cd43c0bc51bc3f97 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=75 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=16,666,000,000,000,000,000,000
+INFO [01-01|05:25:20.433] Submitted transaction                    hash=0x0ef8e78680e75b64ecacc09f9b9dd46e8652a65c8d10b5d5eec240dfb0a7d3a5 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=76 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=0
+INFO [01-01|05:25:20.556] shutting down because of sigint
+INFO [01-01|05:25:20.556] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|05:25:20.559] Writing cached state to disk             block=77 hash=aea08c..5cb6f2 root=ac87e3..4075db
+INFO [01-01|05:25:20.561] Persisted trie from memory database      nodes=1070 flushnodes=0 size=133.89KiB flushsize=0.00B time=1.910834ms flushtime=0s gcnodes=0 gcsize=0.00B gctime="56.839µs" livenodes=852 livesize=143.86KiB
+INFO [01-01|05:25:20.561] Writing cached state to disk             block=76 hash=e25ff3..e12dc2 root=dfc8d4..8b2fb2
+INFO [01-01|05:25:20.561] Persisted trie from memory database      nodes=49   flushnodes=0 size=12.09KiB  flushsize=0.00B time="167.106µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=803 livesize=131.78KiB
+INFO [01-01|05:25:20.562] Writing cached state to disk             block=61 hash=f45358..7cbf06 root=410c74..d849dd
+INFO [01-01|05:25:20.562] Persisted trie from memory database      nodes=87   flushnodes=0 size=13.05KiB  flushsize=0.00B time="212.636µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=716 livesize=118.73KiB
+INFO [01-01|05:25:20.562] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|05:25:20.562] Persisted trie from memory database      nodes=0    flushnodes=0 size=0.00B     flushsize=0.00B time="1.583µs"   flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=716 livesize=118.73KiB
+INFO [01-01|05:25:20.562] Blockchain stopped
+WARN [01-01|05:25:20.828] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-01|05:25:20.828] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-01|05:25:20.828] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-01|05:25:20.828] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-01|05:25:20.828] Resources detected                       GOMAXPROCS=4
+WARN [01-01|05:25:20.828] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-01|05:25:20.828] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-01|05:25:20.829] Using pebble as the backing database
+WARN [01-01|05:25:20.829] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:20.829] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:25:20.850] Using pebble as the backing database
+WARN [01-01|05:25:20.850] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:20.850] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:25:20.870] Using pebble as the backing database
+WARN [01-01|05:25:20.870] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:20.870] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+INFO [01-01|05:25:20.930] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|05:25:20.930] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|05:25:20.930] Using pebble as the backing database
+WARN [01-01|05:25:20.930] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:20.930] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v1
+WARN [01-01|05:25:20.934] Detected wasmer serialize version mismatch - removing old wasm entries detected=16 expected=17
+INFO [01-01|05:25:20.934] Wasm entries successfully removed.
+INFO [01-01|05:25:20.935] State scheme set to already existing     scheme=hash
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:20.935] Chain ID:  60531373273 (unknown)
+INFO [01-01|05:25:20.935] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] Pre-Merge hard forks (block based):
+INFO [01-01|05:25:20.935]  - Homestead:                   #0       
+INFO [01-01|05:25:20.935]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|05:25:20.935]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|05:25:20.935]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|05:25:20.935]  - Byzantium:                   #0       
+INFO [01-01|05:25:20.935]  - Constantinople:              #0       
+INFO [01-01|05:25:20.935]  - Petersburg:                  #0       
+INFO [01-01|05:25:20.935]  - Istanbul:                    #0       
+INFO [01-01|05:25:20.935]  - Muir Glacier:                #0       
+INFO [01-01|05:25:20.935]  - Berlin:                      #0       
+INFO [01-01|05:25:20.935]  - London:                      #0       
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] Merge configured:
+INFO [01-01|05:25:20.935]  - Total terminal difficulty:  <nil>
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] Post-Merge hard forks (timestamp based):
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.935] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:20.935] 
+INFO [01-01|05:25:20.936] Loaded most recent local block           number=60 hash=dca8eb..155149 age=1m7s
+INFO [01-01|05:25:20.941] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|05:25:20.944] Using pebble as the backing database
+WARN [01-01|05:25:20.944] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:20.944] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|05:25:20.950] sequencer enabled without l1 client
+INFO [01-01|05:25:20.951] State scheme set by user                 scheme=hash
+INFO [01-01|05:25:20.951] Initialized log indexer                  firstblock=0 lastblock=60 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|05:25:20.951] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|05:25:20.951] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|05:25:20.951] P2P server will be useless, neither dialing nor listening
+INFO [01-01|05:25:20.956] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|05:25:20.957] New local node record                    seq=1,798,780,997,595 id=b956ab3423413b16 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|05:25:20.957] Started P2P networking                   self=enode://83e300f88132595b5e4a8c0e656ac17ae8da0f591fe7a44d5e0734709e30dfd9885ff99e1dbffe5d21e05063255c844056c15808e7679f8b783a4d2c3511bf92@127.0.0.1:0
+INFO [01-01|05:25:21.144] Started log indexer
+INFO [01-01|05:25:21.881] shutting down because of sigint
+INFO [01-01|05:25:21.882] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|05:25:21.883] Writing cached state to disk             block=60 hash=dca8eb..155149 root=819679..55a217
+INFO [01-01|05:25:21.883] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="3.788µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:21.883] Writing cached state to disk             block=59 hash=7328cb..e04d69 root=903c68..c37eb4
+INFO [01-01|05:25:21.883] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="1.976µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:21.883] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|05:25:21.883] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time=858ns     flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:21.883] Blockchain stopped
+WARN [01-01|05:25:23.207] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-01|05:25:23.207] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-01|05:25:23.208] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-01|05:25:23.208] Running Arbitrum nitro node              revision=v3.11.2-3599aca vcs.time=2026-07-01T04:16:44-05:00
+INFO [01-01|05:25:23.208] Resources detected                       GOMAXPROCS=4
+WARN [01-01|05:25:23.208] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-01|05:25:23.208] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-01|05:25:23.208] Using pebble as the backing database
+INFO [01-01|05:25:23.208] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16
+INFO [01-01|05:25:23.209] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=true
+INFO [01-01|05:25:23.209] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|05:25:23.209] Using pebble as the backing database
+INFO [01-01|05:25:23.209] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512
+INFO [01-01|05:25:23.215] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|05:25:23.215] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|05:25:23.216] Using pebble as the backing database
+INFO [01-01|05:25:23.216] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512
+WARN [01-01|05:25:23.220] Detected wasmer serialize version mismatch - removing old wasm entries detected=17 expected=16
+INFO [01-01|05:25:23.220] Wasm entries successfully removed.
+INFO [01-01|05:25:23.221] State scheme set by user                 scheme=hash
+INFO [01-01|05:25:23.221] 
+INFO [01-01|05:25:23.221] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:23.222] Chain ID:  60531373273 (unknown)
+INFO [01-01|05:25:23.222] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] Pre-Merge hard forks (block based):
+INFO [01-01|05:25:23.222]  - Homestead:                   #0       
+INFO [01-01|05:25:23.222]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|05:25:23.222]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|05:25:23.222]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|05:25:23.222]  - Byzantium:                   #0       
+INFO [01-01|05:25:23.222]  - Constantinople:              #0       
+INFO [01-01|05:25:23.222]  - Petersburg:                  #0       
+INFO [01-01|05:25:23.222]  - Istanbul:                    #0       
+INFO [01-01|05:25:23.222]  - Muir Glacier:                #0       
+INFO [01-01|05:25:23.222]  - Berlin:                      #0       
+INFO [01-01|05:25:23.222]  - London:                      #0       
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] Merge configured:
+INFO [01-01|05:25:23.222]  - Total terminal difficulty:  <nil>
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] Post-Merge hard forks (timestamp based):
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:23.222] 
+INFO [01-01|05:25:23.222] Loaded most recent local block           number=60 hash=dca8eb..155149 age=1m10s
+INFO [01-01|05:25:23.228] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|05:25:23.230] Using pebble as the backing database
+INFO [01-01|05:25:23.230] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16
+WARN [01-01|05:25:23.233] sequencer enabled without l1 client
+INFO [01-01|05:25:23.233] State scheme set by user                 scheme=hash
+INFO [01-01|05:25:23.233] Initialized log indexer                  firstblock=0 lastblock=60 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|05:25:23.234] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|05:25:23.433] Started log indexer
+INFO [01-01|05:25:23.433] Starting peer-to-peer node               instance=nitro/v3.11.2-3599aca/linux-amd64/go1.25.11
+WARN [01-01|05:25:23.434] P2P server will be useless, neither dialing nor listening
+INFO [01-01|05:25:23.440] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|05:25:23.441] New local node record                    seq=1,798,780,997,596 id=b956ab3423413b16 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|05:25:23.441] Started P2P networking                   self=enode://83e300f88132595b5e4a8c0e656ac17ae8da0f591fe7a44d5e0734709e30dfd9885ff99e1dbffe5d21e05063255c844056c15808e7679f8b783a4d2c3511bf92@127.0.0.1:0
+INFO [01-01|05:25:24.287] shutting down because of sigint
+INFO [01-01|05:25:24.287] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|05:25:24.289] Writing cached state to disk             block=60 hash=dca8eb..155149 root=819679..55a217
+INFO [01-01|05:25:24.289] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="4.108µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:24.289] Writing cached state to disk             block=59 hash=7328cb..e04d69 root=903c68..c37eb4
+INFO [01-01|05:25:24.289] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="3.527µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:24.289] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|05:25:24.289] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="1.527µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-01|05:25:24.289] Blockchain stopped
+WARN [01-01|05:25:25.701] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-01|05:25:25.702] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-01|05:25:25.702] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-01|05:25:25.702] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-01|05:25:25.702] Resources detected                       GOMAXPROCS=4
+WARN [01-01|05:25:25.702] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-01|05:25:25.702] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-01|05:25:25.702] Using pebble as the backing database
+WARN [01-01|05:25:25.702] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:25.702] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:25:25.705] Using pebble as the backing database
+WARN [01-01|05:25:25.705] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:25.705] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:25:25.709] Using pebble as the backing database
+WARN [01-01|05:25:25.709] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:25.709] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+INFO [01-01|05:25:25.725] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|05:25:25.725] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|05:25:25.725] Using pebble as the backing database
+WARN [01-01|05:25:25.725] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:25.725] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v1
+INFO [01-01|05:25:25.730] State scheme set to already existing     scheme=hash
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:25.730] Chain ID:  60531373273 (unknown)
+INFO [01-01|05:25:25.730] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] Pre-Merge hard forks (block based):
+INFO [01-01|05:25:25.730]  - Homestead:                   #0       
+INFO [01-01|05:25:25.730]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|05:25:25.730]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|05:25:25.730]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|05:25:25.730]  - Byzantium:                   #0       
+INFO [01-01|05:25:25.730]  - Constantinople:              #0       
+INFO [01-01|05:25:25.730]  - Petersburg:                  #0       
+INFO [01-01|05:25:25.730]  - Istanbul:                    #0       
+INFO [01-01|05:25:25.730]  - Muir Glacier:                #0       
+INFO [01-01|05:25:25.730]  - Berlin:                      #0       
+INFO [01-01|05:25:25.730]  - London:                      #0       
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] Merge configured:
+INFO [01-01|05:25:25.730]  - Total terminal difficulty:  <nil>
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] Post-Merge hard forks (timestamp based):
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.730] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:25:25.730] 
+INFO [01-01|05:25:25.731] Loaded most recent local block           number=77 hash=aea08c..5cb6f2 age=5s
+INFO [01-01|05:25:25.737] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|05:25:25.741] Using pebble as the backing database
+WARN [01-01|05:25:25.742] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:25:25.742] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|05:25:25.746] sequencer enabled without l1 client
+INFO [01-01|05:25:25.746] State scheme set by user                 scheme=hash
+INFO [01-01|05:25:25.747] Initialized log indexer                  firstblock=0 lastblock=77 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|05:25:25.747] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|05:25:25.747] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|05:25:25.747] P2P server will be useless, neither dialing nor listening
+INFO [01-01|05:25:25.752] New local node record                    seq=1,798,780,997,596 id=b956ab3423413b16 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|05:25:25.752] Started P2P networking                   self=enode://83e300f88132595b5e4a8c0e656ac17ae8da0f591fe7a44d5e0734709e30dfd9885ff99e1dbffe5d21e05063255c844056c15808e7679f8b783a4d2c3511bf92@127.0.0.1:0
+INFO [01-01|05:25:25.752] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|05:25:25.975] Started log indexer
+INFO [01-01|05:25:27.215] Sequencer transaction ordering strategy  strategy=FIFO blockNumber=78
+INFO [01-01|05:25:27.225] Submitted transaction                    hash=0x7c13e97025f04a9c9700a454ef830303b71a78e1e9361bd0e8bccd7d3691bd0e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=77 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=11,000,000,000,000,000,000
+INFO [01-01|05:25:27.724] Submitted transaction                    hash=0x1ef82b3e67e8ac2c7412ea73b88cf2dca217fe12fdcafad65f3df87faa4eb848 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=78 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=11,000,000,000,000,000,000
+WARN [01-01|05:25:30.699] Served eth_call                          conn=127.0.0.1:33482 reqid=114 duration=2.25671ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:30.803] Submitted transaction                    hash=0xa4cd605b7c1ce16d457a2c678bbdc73f29c9a9196b7724e51566871b635128fd from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=79 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=0
+INFO [01-01|05:25:31.293] Submitted transaction                    hash=0x4d87bae12bb27fb2db32c27155ccde81de3a55d29a28b285936d091898d89aad from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=80 recipient=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=999,000,000,000,000,000,000
+INFO [01-01|05:25:32.234] Submitted transaction                    hash=0x81b7775be4c8a7cb6465a64c06e3bca324035a75e4445082f948fad07d61eb65 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=81 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=11,000,000,000,000,000,000
+WARN [01-01|05:25:35.216] Served eth_call                          conn=127.0.0.1:33490 reqid=114 duration=2.332963ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:35.324] Submitted transaction                    hash=0xcb15f920840583e5751f535dc3a69758c2db8ed698ad727da9bb1dc35c8b1f6c from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=82 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=0
+INFO [01-01|05:25:35.815] Submitted transaction                    hash=0xf2a07a2de1f687e518a059bf76289cbef1b5e3e0cad8188b5ca2a5776545dd38 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=83 recipient=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=999,000,000,000,000,000,000
+INFO [01-01|05:25:36.787] Submitted transaction                    hash=0x812e3de9cb1329d5dc22869aa67140c11f4384edceae8185c3e3e67803c100f6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=84 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=12,000,000,000,000,000,000
+INFO [01-01|05:25:38.527] Submitted transaction                    hash=0x5608b99a7317800be095f465e4e3676c4499ef252850b54919674211841abf7a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=85 recipient=0xD92773693917F0fF664f85c3cB698c33420947ff value=0
+WARN [01-01|05:25:42.491] Served eth_call                          conn=127.0.0.1:37856 reqid=231 duration=2.134536ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+WARN [01-01|05:25:42.509] Served eth_call                          conn=127.0.0.1:37856 reqid=233 duration=2.415725ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:42.639] Submitted transaction                    hash=0xc112eae42ff768785756c04bb7e01a4b5c9838c8d5ce2189419c894cf080ff86 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=86 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=0
+INFO [01-01|05:25:43.118] Submitted transaction                    hash=0xfa3c5d0be66bc03e1ec6ba37ce518b6b66229009991644d7225c34e9459ddb71 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=87 recipient=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=999,000,000,000,000,000,000
+INFO [01-01|05:25:44.341] Submitted transaction                    hash=0x083271537c994ffa9f7a03499a9495c1342f99a09d5b9b35061d9f873876d0e3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=88 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=12,000,000,000,000,000,000
+INFO [01-01|05:25:44.816] Submitted transaction                    hash=0xc2aeaf73a55f1240c1220cb8ab64c23c45c9b009174b4970a2c058dde9304a1d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=89 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=6,000,000,000,000,000,000
+WARN [01-01|05:25:46.515] Served eth_call                          conn=127.0.0.1:45676 reqid=70 duration=2.377058ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+INFO [01-01|05:25:46.655] Submitted transaction                    hash=0x475d0224c6762034c9588244a346a126b904c7a4417ec6e36ba05d84235ca6ab from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=90 recipient=0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c value=0
+INFO [01-01|05:25:48.120] Submitted transaction                    hash=0x32e5eca876d97ca88f943695b78b5a4486245444093a7708e192b912740e2bb8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=91 recipient=0x3d76278b12eD405618aB335b64979A3C91445EfA value=0
+INFO [01-01|05:25:48.405] Submitted transaction                    hash=0x4c5079be1371b0368f8d1cb237f2d323ad51d2a14f146d4771b4da1f972d7342 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=92 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=16,666,000,000,000,000,000,000
+INFO [01-01|05:26:00.175] Submitted transaction                    hash=0x9f4854a378d94c909a16b6ecadaa1cb4f89fdbf697726cd61047e4ef90db0c94 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=93 recipient=0x95e7a50F9bd7189C9e8D52462410C921592E821e value=0
+INFO [01-01|05:26:00.333] shutting down because of sigint
+INFO [01-01|05:26:00.333] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|05:26:00.337] Writing cached state to disk             block=94 hash=4a1513..e592df root=0e5013..1ffa47
+INFO [01-01|05:26:00.339] Persisted trie from memory database      nodes=1090 flushnodes=0 size=139.26KiB flushsize=0.00B time=2.275138ms flushtime=0s gcnodes=0 gcsize=0.00B gctime="43.31µs" livenodes=852 livesize=146.49KiB
+INFO [01-01|05:26:00.339] Writing cached state to disk             block=93 hash=3f89ef..aee5c8 root=15a7eb..21b887
+INFO [01-01|05:26:00.340] Persisted trie from memory database      nodes=52   flushnodes=0 size=12.89KiB  flushsize=0.00B time="198.708µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s        livenodes=800 livesize=133.60KiB
+INFO [01-01|05:26:00.340] Writing cached state to disk             block=78 hash=c48098..7b39e7 root=2b0102..bd3c80
+INFO [01-01|05:26:00.340] Persisted trie from memory database      nodes=88   flushnodes=0 size=13.34KiB  flushsize=0.00B time="191.452µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s        livenodes=712 livesize=120.26KiB
+INFO [01-01|05:26:00.340] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|05:26:00.340] Persisted trie from memory database      nodes=0    flushnodes=0 size=0.00B     flushsize=0.00B time="1.792µs"   flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s        livenodes=712 livesize=120.26KiB
+INFO [01-01|05:26:00.341] Blockchain stopped
+WARN [01-01|05:26:00.619] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-01|05:26:00.619] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-01|05:26:00.619] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-01|05:26:00.619] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-01|05:26:00.619] Resources detected                       GOMAXPROCS=4
+WARN [01-01|05:26:00.619] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-01|05:26:00.619] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-01|05:26:00.619] Using pebble as the backing database
+WARN [01-01|05:26:00.620] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:26:00.620] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:26:00.623] Using pebble as the backing database
+WARN [01-01|05:26:00.623] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:26:00.623] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+INFO [01-01|05:26:00.627] Using pebble as the backing database
+WARN [01-01|05:26:00.627] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:26:00.627] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+INFO [01-01|05:26:00.640] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-01|05:26:00.640] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-01|05:26:00.640] Using pebble as the backing database
+WARN [01-01|05:26:00.640] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:26:00.640] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v1
+INFO [01-01|05:26:00.646] State scheme set to already existing     scheme=hash
+INFO [01-01|05:26:00.646] 
+INFO [01-01|05:26:00.646] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:26:00.648] Chain ID:  60531373273 (unknown)
+INFO [01-01|05:26:00.648] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.648] Pre-Merge hard forks (block based):
+INFO [01-01|05:26:00.648]  - Homestead:                   #0       
+INFO [01-01|05:26:00.648]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-01|05:26:00.648]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-01|05:26:00.648]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-01|05:26:00.648]  - Byzantium:                   #0       
+INFO [01-01|05:26:00.648]  - Constantinople:              #0       
+INFO [01-01|05:26:00.648]  - Petersburg:                  #0       
+INFO [01-01|05:26:00.648]  - Istanbul:                    #0       
+INFO [01-01|05:26:00.648]  - Muir Glacier:                #0       
+INFO [01-01|05:26:00.648]  - Berlin:                      #0       
+INFO [01-01|05:26:00.648]  - London:                      #0       
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.648] Merge configured:
+INFO [01-01|05:26:00.648]  - Total terminal difficulty:  <nil>
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.648] Post-Merge hard forks (timestamp based):
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.648] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.648] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-01|05:26:00.648] 
+INFO [01-01|05:26:00.649] Loaded most recent local block           number=94 hash=4a1513..e592df age=0
+INFO [01-01|05:26:00.657] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-01|05:26:00.660] Using pebble as the backing database
+WARN [01-01|05:26:00.660] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+INFO [01-01|05:26:00.660] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+WARN [01-01|05:26:00.665] sequencer enabled without l1 client
+INFO [01-01|05:26:00.665] State scheme set by user                 scheme=hash
+INFO [01-01|05:26:00.665] Initialized log indexer                  firstblock=0 lastblock=94 firstmap=0 lastmap=0 headindexed=true
+INFO [01-01|05:26:00.665] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-01|05:26:00.665] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-01|05:26:00.665] P2P server will be useless, neither dialing nor listening
+INFO [01-01|05:26:00.672] HTTP server started                      endpoint=127.0.0.1:8547 auth=false prefix= cors= vhosts=localhost
+INFO [01-01|05:26:00.672] New local node record                    seq=1,798,780,997,597 id=b956ab3423413b16 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-01|05:26:00.672] Started P2P networking                   self=enode://83e300f88132595b5e4a8c0e656ac17ae8da0f591fe7a44d5e0734709e30dfd9885ff99e1dbffe5d21e05063255c844056c15808e7679f8b783a4d2c3511bf92@127.0.0.1:0
+INFO [01-01|05:26:00.892] Started log indexer
+INFO [01-01|05:26:03.245] Sequencer transaction ordering strategy  strategy=FIFO blockNumber=95
+INFO [01-01|05:26:03.247] Submitted contract creation              hash=0x75f1352b03c72430161e8c8ec6286153142105b226422be875332d4b266dd4f5 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=94 contract=0xe56bdC533E7EF3388b30c7323C35cBdB55303033 value=0
+WARN [01-01|05:26:03.266] Served eth_estimateGas                   conn=127.0.0.1:58452 reqid=12 duration="867.178µs" err="program activation failed: stylus activations not allowed for this request"
+INFO [01-01|05:26:04.105] Submitted contract creation              hash=0x75ba2e45ebdd13609c6bd4900c33beff46856efde5ac82ab4da520d8b69c1d36 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=95 contract=0xdfF854d7380Cb5aC8Da05b39F431907F963Bdf4F value=0
+WARN [01-01|05:26:04.125] Served eth_estimateGas                   conn=127.0.0.1:58454 reqid=12 duration="790.376µs" err="program activation failed: stylus activations not allowed for this request"
+INFO [01-01|05:26:04.990] Submitted contract creation              hash=0xf8a699186f84ae7641fc1eb51eab1526961489f83b6839f60472cf06c16fa69e from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=96 contract=0x3e8fdE46E0d00b3C6A0efB07244caE8e9526a395 value=0
+WARN [01-01|05:26:05.030] Served eth_estimateGas                   conn=127.0.0.1:46900 reqid=5 duration=2.646599ms err="program activation failed: stylus activations not allowed for this request"
+INFO [01-01|05:26:05.140] shutting down because of sigint
+INFO [01-01|05:26:05.141] HTTP server stopped                      endpoint=127.0.0.1:8547
+INFO [01-01|05:26:05.141] Waiting background transaction indexer to exit
+INFO [01-01|05:26:05.144] Writing cached state to disk             block=97 hash=104942..acc608 root=87ca2b..7b73df
+INFO [01-01|05:26:05.144] Persisted trie from memory database      nodes=29 flushnodes=0 size=5.90KiB flushsize=0.00B time="115.561µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime="2.42µs" livenodes=34 livesize=7.43KiB
+INFO [01-01|05:26:05.144] Writing cached state to disk             block=96 hash=8cfcbc..baaf9b root=12d910..442c7b
+INFO [01-01|05:26:05.144] Persisted trie from memory database      nodes=18 flushnodes=0 size=3.85KiB flushsize=0.00B time="62.996µs"  flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s       livenodes=16 livesize=3.58KiB
+INFO [01-01|05:26:05.144] Writing cached state to disk             block=95 hash=f43340..0dd727 root=e98309..18213a
+INFO [01-01|05:26:05.144] Persisted trie from memory database      nodes=16 flushnodes=0 size=3.58KiB flushsize=0.00B time="139.993µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s       livenodes=0  livesize=0.00B
+INFO [01-01|05:26:05.144] Writing snapshot state to disk           root=534226..902e66
+INFO [01-01|05:26:05.144] Persisted trie from memory database      nodes=0  flushnodes=0 size=0.00B   flushsize=0.00B time="1.865µs"   flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s       livenodes=0  livesize=0.00B
+INFO [01-01|05:26:05.145] Blockchain stopped

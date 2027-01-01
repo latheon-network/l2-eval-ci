@@ -1,0 +1,28 @@
+{"phase":"51-old-node","check":"deploy","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v6","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v7","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v8","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81-pools","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"way-back","check":"the old node starts again on data the new node has written","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v6","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v7","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v8","ok":true,"detail":""}
+{"phase":"61-new-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v81-pools","ok":true,"detail":""}
+{"phase":"v9","check":"e2e-move.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-v9.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-pay-relayer.mjs","ok":false,"detail":"Node.js v22.24.0"}

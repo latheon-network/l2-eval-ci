@@ -1,0 +1,4 @@
+05:25:04 1. Deposit 12 LTH through the router (one note of 10, two of 1)
+05:25:04    ✔ router deposit 12 LTH (3 notes): gas 5017539 (execution 2449539, parent-chain data 2568000), fee 0.0005017539 LTH  https://explorer.testnet.latheon.xyz/tx/0x0ad0534e3e93a9aaacc4af554dcd08d366924ff1370833fe946d10b97344ff36
+
+ERROR: check failed: notes landed in the 10 pool and twice in the 1 pool
