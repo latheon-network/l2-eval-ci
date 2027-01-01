@@ -75,6 +75,10 @@ checks after the upgrade are independent of each other.
 
 (The first run, 53116053946, stopped before creating a chain: a new Ubuntu on GitHub's runners, whose `sudo` ignores `-E`.)
 
+## The live chain, 1 January 2027: done
+
+Node at 13:49 UTC, module root at 13:56, `wait-root` 150 minutes, ArbOS 61 at 16:45 from block 28036 (`0x944053b02bd05a2af73e1bf1df421eed949e224aa761d8a98eb7cee7905171a6`), the 12-hour delay at 16:46. In this order:
+
 ## The order on the server
 
 Each command refuses to run before the one above it is done; `upgrade-info` sends nothing.
