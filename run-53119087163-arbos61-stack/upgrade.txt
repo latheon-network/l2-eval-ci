@@ -1,0 +1,26 @@
+09:32:17 node nitro/v3.11.2-3599aca/linux-amd64/go1.25.11 (ArbOS 61 needs v3.11.3 or newer)
+09:32:17 ArbOS 51, block 13
+09:32:17 module root 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+09:32:17 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+the node answered again after 33 s, image download included
+09:34:19 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+09:34:19 ArbOS 51, block 68
+09:34:19 module root 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+09:34:19 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+09:34:31 module root now: 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c (the way back: the same call with this value, possible until ArbOS 61)
+09:34:33 setWasmModuleRoot: 0x857bdb22d20d5a2d4bcc35b16a7d9a65d6bd2e25a9760d1b062bc879402395c2 (gas 74976)
+09:34:33 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+09:34:33 ArbOS 51, block 69
+09:34:33 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+09:34:33 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+an ArbOS upgrade cannot be undone. Everything is ready; run it with CONFIRM=61
+09:35:14 ArbOS 61 since block 71, 0x7cc9f18b57801179badbd32e3bf2a7e9c4c98218ea3b080125e730c6c376ee4a
+09:35:14 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+09:35:14 ArbOS 61, block 71
+09:35:14 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+09:35:14 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+09:35:26 setMaxTimeVariation: 0x31e8fb5792e52c14521e7942d1bc74e8ea0a637de5f81926c501f948ba427d3c (gas 71839)
+09:35:26 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+09:35:26 ArbOS 61, block 71
+09:35:26 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+09:35:26 force-inclusion delay 12 h and 3600 parent (L1) blocks, future 3600 s and 300 blocks

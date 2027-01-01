@@ -1,0 +1,300 @@
+blockscout-1  | {"time":"2027-01-01T09:31:08.506Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.506Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-01 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.506Z","severity":"info","message":"tx/per day chart: latest date 2026-12-01 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.527Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.537Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.537Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.537Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-02 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.537Z","severity":"info","message":"tx/per day chart: latest date 2026-12-02 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.552Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.555Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.555Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.555Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-03 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.555Z","severity":"info","message":"tx/per day chart: latest date 2026-12-03 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.569Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.586Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.586Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.586Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-04 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.586Z","severity":"info","message":"tx/per day chart: latest date 2026-12-04 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.609Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.621Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.621Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.621Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-05 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.621Z","severity":"info","message":"tx/per day chart: latest date 2026-12-05 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.630Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.638Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.638Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.638Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-06 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.638Z","severity":"info","message":"tx/per day chart: latest date 2026-12-06 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.666Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.684Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.684Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.684Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-07 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.684Z","severity":"info","message":"tx/per day chart: latest date 2026-12-07 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.717Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.726Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.726Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.726Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-08 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.726Z","severity":"info","message":"tx/per day chart: latest date 2026-12-08 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.740Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.747Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.747Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.747Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-09 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.747Z","severity":"info","message":"tx/per day chart: latest date 2026-12-09 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.756Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.770Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.770Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.770Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-10 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.770Z","severity":"info","message":"tx/per day chart: latest date 2026-12-10 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.792Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.796Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.796Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.796Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-11 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.796Z","severity":"info","message":"tx/per day chart: latest date 2026-12-11 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.803Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.808Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.808Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.808Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-12 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.808Z","severity":"info","message":"tx/per day chart: latest date 2026-12-12 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.818Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.823Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.823Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.823Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-13 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.823Z","severity":"info","message":"tx/per day chart: latest date 2026-12-13 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.831Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.834Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.834Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.834Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-14 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.834Z","severity":"info","message":"tx/per day chart: latest date 2026-12-14 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.844Z","severity":"info","message":"tx/per day chart: timestamp cannot be converted to min/max blocks, trying to find min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.854Z","severity":"warn","message":"tx/per day chart: failed to get min/max blocks through a fallback option}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.854Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.854Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-15 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.854Z","severity":"info","message":"tx/per day chart: latest date 2026-12-15 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.865Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.878Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.881Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.899Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.899Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.899Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-16 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.899Z","severity":"info","message":"tx/per day chart: latest date 2026-12-16 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.927Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.937Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.941Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.947Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.947Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.947Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-17 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.947Z","severity":"info","message":"tx/per day chart: latest date 2026-12-17 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.968Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.972Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.976Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.979Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.980Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.980Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-18 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.980Z","severity":"info","message":"tx/per day chart: latest date 2026-12-18 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:08.997Z","severity":"info","message":"4 completions of L1-to-L2 messages will be imported","metadata":{"fetcher":"arbitrum_bridge_l2","last_block_number":0,"first_block_number":8}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.001Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.006Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.014Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.021Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.021Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.021Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-19 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.021Z","severity":"info","message":"tx/per day chart: latest date 2026-12-19 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.046Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.051Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.057Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.062Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.062Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.062Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-20 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.062Z","severity":"info","message":"tx/per day chart: latest date 2026-12-20 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.070Z","severity":"info","message":"tx/per day chart: min/max block numbers [9, 8]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.072Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.075Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.078Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.078Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.078Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-21 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.078Z","severity":"info","message":"tx/per day chart: latest date 2026-12-21 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.091Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.097Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.101Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.107Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.107Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.107Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-22 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.107Z","severity":"info","message":"tx/per day chart: latest date 2026-12-22 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.118Z","severity":"error","message":"Failed to drop DB index 'logs_block_number_ASC__index_ASC_index': %Postgrex.Error{message: nil, postgres: %{code: :deadlock_detected, line: \"1130\", message: \"deadlock detected\", file: \"deadlock.c\", unknown: \"ERROR\", severity: \"ERROR\", hint: \"See server log for query details.\", detail: \"Process 141 waits for ShareUpdateExclusiveLock on relation 16459 of database 16384; blocked by process 129.\\nProcess 129 waits for ShareLock on virtual transaction 50/17; blocked by process 141.\", pg_code: \"40P01\", routine: \"DeadLockReport\"}, connection_id: 141, query: nil}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.123Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.132Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.133Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.135Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.135Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.135Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-23 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.135Z","severity":"info","message":"tx/per day chart: latest date 2026-12-23 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.144Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.152Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.157Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.162Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.162Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.162Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-24 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.162Z","severity":"info","message":"tx/per day chart: latest date 2026-12-24 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.169Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.173Z","severity":"info","message":"Index had to catch up.","metadata":{"fetcher":"block_catchup","last_block_number":0,"shrunk":false,"missing_block_count":9,"first_block_number":8}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.173Z","severity":"info","message":"Checking if index needs to catch up in 0ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.174Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.175Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.176Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.176Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.176Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-25 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.176Z","severity":"info","message":"tx/per day chart: latest date 2026-12-25 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.182Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.184Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.184Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.184Z","severity":"info","message":"Checking if index needs to catch up in 1000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.185Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.190Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.190Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.190Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-26 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.190Z","severity":"info","message":"tx/per day chart: latest date 2026-12-26 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.198Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.205Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.206Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.209Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.209Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.209Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-27 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.209Z","severity":"info","message":"tx/per day chart: latest date 2026-12-27 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.215Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.222Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.224Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.234Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.234Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.234Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-28 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.234Z","severity":"info","message":"tx/per day chart: latest date 2026-12-28 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.249Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.258Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.262Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.264Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.264Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.264Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-29 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.264Z","severity":"info","message":"tx/per day chart: latest date 2026-12-29 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.276Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.281Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.282Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.283Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.283Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.283Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-30 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.283Z","severity":"info","message":"tx/per day chart: latest date 2026-12-30 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.289Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.293Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.294Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.301Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.301Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.301Z","severity":"info","message":"tx/per day chart: earliest date 2026-12-31 00:00:00Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.301Z","severity":"info","message":"tx/per day chart: latest date 2026-12-31 23:59:59Z","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.311Z","severity":"info","message":"tx/per day chart: min/max block numbers [1, 0]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.313Z","severity":"info","message":"tx/per day chart: num of transactions 0","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.316Z","severity":"info","message":"tx/per day chart: total gas used ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.318Z","severity":"info","message":"tx/per day chart: total fee ","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.318Z","severity":"info","message":"tx/per day chart: collect records for transactions per day stats","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.319Z","severity":"info","message":"tx/per day chart: records collected [%{date: ~D[2026-12-31], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-30], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-29], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-28], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-27], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-26], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-25], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-24], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-23], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-22], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-21], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-20], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-19], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-18], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-17], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-16], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-15], gas_used: nil, number_of_transactions: 0, total_fee: nil}, %{date: ~D[2026-12-14], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-13], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-12], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-11], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-10], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-09], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-08], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-07], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-06], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-05], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-04], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-03], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-02], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-12-01], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-30], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-29], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-28], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-27], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-26], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-25], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-24], gas_used: 0, number_of_transactions: 0, total_fee: 0}, %{date: ~D[2026-11-23], gas_used: 0, number_of_transactions: 0, total_fee: 0}]","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.319Z","severity":"info","message":"tx/per day chart: save records","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:09.323Z","severity":"info","message":"tx/per day chart: number of inserted 40","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:10.188Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:10.188Z","severity":"info","message":"Checking if index needs to catch up in 3000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:10.509Z","severity":"info","message":"tzdata release in place is from a file last modified Thu, 16 Jan 2025 17:10:51 GMT. Release file on server was last modified Wed, 28 Oct 2026 07:16:29 GMT.","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:12.275Z","severity":"info","message":"Tzdata has updated the release from 2025a to 2026f","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:13.190Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:13.190Z","severity":"info","message":"Checking if index needs to catch up in 7000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:17.489Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:31:20.192Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:20.192Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:21.888Z","severity":"info","message":"1 completions of L1-to-L2 messages will be imported","metadata":{"block_number":10,"fetcher":"arbitrum_bridge_l2"}}
+blockscout-1  | {"time":"2027-01-01T09:31:22.329Z","severity":"info","message":"Fetching chain spec path: nil.","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:22.329Z","severity":"info","message":"Fetching precompiled config path: \"/app/config/assets/precompiles-arbitrum.json\".","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:31:27.500Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:31:30.194Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:30.194Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:37.505Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:31:40.196Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:40.196Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:47.512Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:31:50.198Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:31:50.198Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:31:52.038Z","severity":"info","message":"1 completions of L1-to-L2 messages will be imported","metadata":{"block_number":12,"fetcher":"arbitrum_bridge_l2"}}
+blockscout-1  | {"time":"2027-01-01T09:31:52.041Z","severity":"info","message":"1 completions of L1-to-L2 messages will be imported","metadata":{"block_number":13,"fetcher":"arbitrum_bridge_l2"}}
+blockscout-1  | {"time":"2027-01-01T09:31:57.518Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:00.201Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:00.201Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:07.522Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:10.203Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:10.203Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:17.526Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:20.204Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:20.205Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:27.530Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:30.207Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:30.207Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:37.535Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:40.210Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:40.210Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:47.545Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:32:50.213Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:32:50.213Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:32:57.552Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:00.215Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:00.215Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:07.557Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:07.906Z","severity":"info","message":"Deleted 0 event notifications","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:33:10.217Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:10.217Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:17.571Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:20.220Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:20.220Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:27.576Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:30.223Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:30.223Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:37.581Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:40.225Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:40.225Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:47.585Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:33:50.227Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:33:50.227Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:33:57.590Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:00.229Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:00.229Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:07.468Z","severity":"info","message":"    :alarm_handler: {:set, {:system_memory_high_watermark, []}}","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:34:07.595Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:10.231Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:10.231Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:17.599Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:20.233Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:20.233Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:27.604Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:30.235Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:30.235Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:37.609Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:40.237Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:40.237Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:47.614Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:34:50.241Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:34:50.241Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:34:57.624Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:00.244Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:00.244Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:07.630Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:07.908Z","severity":"info","message":"Deleted 0 event notifications","metadata":{}}
+blockscout-1  | {"time":"2027-01-01T09:35:10.246Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:10.246Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:17.639Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:20.249Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:20.249Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:27.644Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:30.251Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:30.251Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:37.649Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:40.253Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:40.253Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:47.654Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:35:50.255Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:35:50.255Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}
+blockscout-1  | {"time":"2027-01-01T09:35:57.659Z","severity":"info","message":"Start sanitizing of empty blocks. Batch size is 10","metadata":{"fetcher":"empty_blocks_to_refetch"}}
+blockscout-1  | {"time":"2027-01-01T09:36:00.257Z","severity":"info","message":"Index already caught up.","metadata":{"fetcher":"block_catchup","last_block_number":null,"shrunk":false,"missing_block_count":0,"first_block_number":null}}
+blockscout-1  | {"time":"2027-01-01T09:36:00.257Z","severity":"info","message":"Checking if index needs to catch up in 10000ms.","metadata":{"fetcher":"block_catchup"}}

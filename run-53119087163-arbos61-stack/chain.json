@@ -1,0 +1,74 @@
+{
+  "parentChain": "Arbitrum Sepolia (421614)",
+  "txs": {
+    "token": "0x732247699445e22418751e8cbd0c790db65492be00a525a430544ba49ab2777e",
+    "pricer": "0x4fa55ee8cbce917e2ecdc9b4295b5e70b042ac1b80a0ec79eb517e2d919991a2",
+    "createRollup": "0x848d9ec539c9b3c558173af8d571afe7fe2fb1b7553ae88f6071786c2e8ffed7",
+    "fundBatchPoster": "0x8f389d6c5559d604bfcd38a194265ec97565fa2496c96a2041326724a348cc4c",
+    "fundValidator": "0xc419987b6038c6d38a2ced9e1f997de9cb120558f6f80bafd453ccc027e498f5",
+    "depositERC20": "0x70b193cbc03d90bf8740f69a6c897c5ea03d10f862a4da89668d87591a3dc9d3",
+    "wasmModuleRoot": "0x857bdb22d20d5a2d4bcc35b16a7d9a65d6bd2e25a9760d1b062bc879402395c2",
+    "forceDelay": "0x31e8fb5792e52c14521e7942d1bc74e8ea0a637de5f81926c501f948ba427d3c",
+    "sweep batch poster": "0xdaf969ea82e65c27a8c212ee58f43b6ef22283f07ddc23b181325c99019cb347",
+    "sweep validator": "0x7b4970374a03f893d411f3e02f9d1716cd5e210c3b90efb357ce3161574c16f0"
+  },
+  "deployer": "0x453fAbBEdf86cc7CC701a077F040c71d7a045b38",
+  "deployerBalanceStart": "0.148162776122008",
+  "feeToken": "0x6da60afbf5e0a73e0206b93446a9016c28705d0c",
+  "feeTokenPricer": "0xe9b2df86c11921e4f0b594463d876e5cd51cbd59",
+  "feeTokenPricerRate": "10000 LTH per ETH (test value)",
+  "batchPoster": "0x5F989de07Fb1dfb933d4E31370aBeD0efcFf328F",
+  "validator": "0x182577276D04BBb53FB7c8Da2550F5Bd1AF55927",
+  "chainId": 21066977008,
+  "coreContracts": {
+    "rollup": "0xf2241a04Ec619f9ec79632F09Bca175b63a7Ae6E",
+    "inbox": "0xd63C210587F7590e878381474b66D779830d526e",
+    "nativeToken": "0x6Da60afBF5e0A73E0206b93446a9016C28705D0c",
+    "outbox": "0x744b9c2449f8642151c46bC89f5b6c94d0BbA842",
+    "rollupEventInbox": "0x806DE8a8DE66c62b5249e75F93D0B137DBab50F1",
+    "challengeManager": "0x5833e44a2DdDB3A47580873DD931CE1B48495Ac5",
+    "adminProxy": "0xbd1DcDDe1fBD86ee26C1c31264EDA6Ddcc2e8681",
+    "sequencerInbox": "0xc33F7982c15E3c3DCB16fA89b3629507F01b1979",
+    "bridge": "0xbA6F6bb5b9e8a047f040aEbFa2D3509e1bc115B6",
+    "upgradeExecutor": "0x450F16C7B2f15e100a0f50569020A3Aa70DDFed4",
+    "validatorWalletCreator": "0xB7FE37712e46F28C8f22Ec4bAA33A09fb8B52BD0",
+    "deployedAtBlockNumber": 343104356
+  },
+  "confirmPeriodBlocks": "10",
+  "depositArrivalSeconds": 20,
+  "tokenBridge": {
+    "parentChainContracts": {
+      "router": "0x9a676E40bAD3349273177De3e181bE05C1866c9d",
+      "standardGateway": "0x56d8caEC9fA14B0c11f9e142F5de878209A2b8e0",
+      "customGateway": "0x09589562242CbBDc491a5E3DCB02B96d1E6eCB73",
+      "wethGateway": "0x0000000000000000000000000000000000000000",
+      "weth": "0x0000000000000000000000000000000000000000",
+      "multicall": "0xce1CAd780c529e66e3aa6D952a1ED9A6447791c1"
+    },
+    "orbitChainContracts": {
+      "router": "0x1d11b320f38855f1bB3727b8F4583643372817F8",
+      "standardGateway": "0xD470d720688926c3b4A3D2E1BBCE38C675471D95",
+      "customGateway": "0xDBB19be78c33D771B562BbD8a655B647e3d465d9",
+      "wethGateway": "0x0000000000000000000000000000000000000000",
+      "weth": "0x0000000000000000000000000000000000000000",
+      "proxyAdmin": "0x2294E66CAbA92dbfB0474c9b22e2Cce13Bf6f73f",
+      "beaconProxyFactory": "0x8707DE0402fC93482de1c62f20C94D2d847C4bA0",
+      "upgradeExecutor": "0xe7e60b0C3E590EB216AbFdd0eBf9df680F95DbD9",
+      "multicall": "0x7A26b29A9f99eaf22D4c130c24a1ed12014D89E9"
+    }
+  },
+  "tokenBridgeChildRouterHasCode": true,
+  "batchCount": "3",
+  "batchesPosted": true,
+  "upgrade": {
+    "node": "nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3",
+    "arbos": 61,
+    "moduleRoot": "0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97",
+    "forceDelayHours": 12
+  },
+  "arbosUpgrade": {
+    "tx": "0x7cc9f18b57801179badbd32e3bf2a7e9c4c98218ea3b080125e730c6c376ee4a",
+    "block": 70
+  },
+  "deployerBalanceEnd": "0.147556179631376"
+}
