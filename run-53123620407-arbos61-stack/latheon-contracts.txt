@@ -1,0 +1,334 @@
+== deploy
+10:14:44 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 10000.0052923626 LTH
+10:14:44 1. Deploy
+10:14:44    PoseidonT3: 0x8caC8633D6399cDe24d58e1c42cfc55ab00830CF  (block 14, gas 253687295)
+10:14:44    WithdrawVerifier: 0x67451b65BD9F0d1486A736927f8ef29d6BE72062  (block 15, gas 51672585)
+10:14:44    DiscloseVerifier: 0xB86360CBDE78664bb1674c367391E9d79c37F294  (block 16, gas 51772601)
+10:14:44    Pool100: 0xf10AF1771450c528fee0c5435D3E4f4214073aFe  (block 17, gas 83840555)
+10:14:45    Pool50: 0x4D9b9624418e2E91a38122D53e2A12eE028194b3  (block 18, gas 83840555)
+10:14:45    Pool10: 0xc27DfC8A1CfD74D0D5645198Fb0d8B6b50292618  (block 19, gas 83710879)
+10:14:45    Pool1: 0xD01D19B9D296299619f681b842b3b61C79736F3a  (block 20, gas 83775711)
+10:14:45    Router: 0x0C3475657D4Bd198efe068dDB064725B6514FB04  (block 21, gas 84349196)
+10:14:45 2. Checks
+10:14:45    ✔ pool 100: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+10:14:45    ✔ pool 50: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+10:14:45    ✔ pool 10: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+10:14:45    ✔ pool 1: native coin, verifier, denomination, zeros(8) (Poseidon linked correctly)
+10:14:45    ✔ router: native coin
+10:14:45    ✔ router: pool 0 and denomination 100
+10:14:45    ✔ router: pool 1 and denomination 50
+10:14:45    ✔ router: pool 2 and denomination 10
+10:14:46    ✔ router: pool 3 and denomination 1
+10:14:46    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:14:46    downloading withdraw_v3/withdraw_v3.wasm
+10:14:46    downloading withdraw_v3/withdraw_v3_final.zkey
+10:14:48    ✔ withdraw verifier accepts a real withdraw_v3 proof
+10:14:48    ✔ withdraw verifier rejects the same proof for another recipient
+10:14:48    downloading disclose/disclose.wasm
+10:14:48    downloading disclose/disclose_final.zkey
+10:14:49    ✔ disclosure verifier accepts a real disclose proof
+10:14:49 3. Public deployment entry
+10:14:49 Written /latheon/out/latheon-deployments.json
+== deploy-v6
+10:14:52 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 9999.92872577060341927 LTH
+10:14:52 1. Deploy V6
+10:14:52    WithdrawVerifierV4: 0x20A9a16B3ABF7f0Ea59b64731f13cc8eB7f3eAE5  (block 23, gas 58020317)
+10:14:52    PoolV6_100: 0xd1F574afd389bd6ce7035312415635387B3456EF  (block 24, gas 94590167)
+10:14:52    PoolV6_50: 0x1287DC4fD635Fc97449d6a07eC0cFf733C34b3E7  (block 25, gas 94457548)
+10:14:52    PoolV6_10: 0x8d2F0587C148CEE3850165D82761DA4171Cb6094  (block 26, gas 94557000)
+10:14:53    PoolV6_1: 0xd174976091Ffa32Cc615d7A5be92ac4f7dC4D074  (block 27, gas 94424381)
+10:14:53    RouterV6: 0x1b547Aeed965995e5A81030b0aC3A29E96a9E56D  (block 28, gas 88948970)
+10:14:53 2. Checks
+10:14:53    ✔ pool 100: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:14:53    ✔ pool 50: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:14:53    ✔ pool 10: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:14:53    ✔ pool 1: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:14:53    ✔ router: native coin
+10:14:53    ✔ router: pool 0 and denomination 100
+10:14:53    ✔ router: pool 1 and denomination 50
+10:14:53    ✔ router: pool 2 and denomination 10
+10:14:53    ✔ router: pool 3 and denomination 1
+10:14:53    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:14:53    downloading withdraw_v4/withdraw_v4.wasm
+10:14:54    downloading withdraw_v4/withdraw_v4_final.zkey
+10:14:56    ✔ withdraw verifier V4 accepts a real withdraw_v4 proof (with a relayer and a fee)
+10:14:56    ✔ … and rejects it for another recipient
+10:14:56    ✔ … and rejects it for another relayer
+10:14:56    ✔ … and rejects it for another fee
+10:14:56 3. Public deployment entry (V6 listed first, V5 kept)
+10:14:56 Written /latheon/out/latheon-deployments.json
+== deploy-v7
+10:14:59 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 9999.87732604830341927 LTH
+10:14:59 1. Deploy V7
+10:14:59    WithdrawVerifierV5: 0x539E5371B41e457C6458ea81b579dFd78d6E525F  (block 29, gas 58318506)
+10:14:59    PoolV7_100: 0x3e46F188f1F6BfBC5e8b4A09fA290F202d1C024a  (block 30, gas 94557012)
+10:14:59    PoolV7_50: 0x2Ef9c60132910821b18c73F5775bC875adFeb557  (block 31, gas 94523857)
+10:15:00    PoolV7_10: 0x3FCDc02AA677A401AF5dFd87Fb505F70c32a5d05  (block 32, gas 94490691)
+10:15:00    PoolV7_1: 0x061E43b736AdaC343Dbb833881F1cAA7793ceCbB  (block 33, gas 94424381)
+10:15:00    RouterV7: 0xBa04023Dc8d97e145dD7CcBfF467f59BFc1906a2  (block 34, gas 88982124)
+10:15:00 2. Checks
+10:15:00    ✔ pool 100: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:15:00    ✔ pool 50: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:15:00    ✔ pool 10: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:15:00    ✔ pool 1: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:15:00    ✔ router: native coin
+10:15:00    ✔ router: pool 0 and denomination 100
+10:15:00    ✔ router: pool 1 and denomination 50
+10:15:00    ✔ router: pool 2 and denomination 10
+10:15:00    ✔ router: pool 3 and denomination 1
+10:15:00    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:15:00    downloading withdraw_v5/withdraw_v5.wasm
+10:15:01    downloading withdraw_v5/withdraw_v5_final.zkey
+10:15:02    ✔ withdraw verifier V5 accepts a real withdraw_v5 proof (with a relayer and a fee)
+10:15:03    ✔ … and rejects it for another recipient
+10:15:03    ✔ … and rejects it for another relayer
+10:15:03    ✔ … and rejects it for another fee
+10:15:03 3. Public deployment entry (V7 listed first, V5 kept)
+10:15:03 Written /latheon/out/latheon-deployments.json
+== deploy-v8
+10:15:05 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 9999.82589648680341927 LTH
+10:15:05 Guardian: TimelockController, delay 60 s, proposer and executor 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38
+10:15:05 1. Deploy V8
+10:15:05    WithdrawVerifierV6: 0x634906F5e52efF8Ace23f73aB7BB18c174F543Ba  (block 35, gas 55182992)
+10:15:05    DiscloseVerifierV2: 0xFAf7f076F06f21c84Eace085056662f9A949c285  (block 36, gas 52675425)
+10:15:05    DiscloseLinkVerifier: 0xbf60eEc21E1D943BB1a2e0fF6E006F3197Bdc9Db  (block 37, gas 58119830)
+10:15:06    TimelockV8: 0x4fB6c70AcD4e339BeA2C387773D8f5fC0122aA0D  (block 38, gas 148090220)
+10:15:06    PoolV8_100: 0x6Ff1708098c6759b6374F63Bb01Dd270386Fb5c2  (block 39, gas 116477793)
+10:15:06    PoolV8_50: 0x49694EF1977b4A201b378740557f2aa41BDC3857  (block 40, gas 116411483)
+10:15:06    PoolV8_10: 0xB4035F257793bB7323f9373Af41e5298b04A80dF  (block 41, gas 116345162)
+10:15:07    PoolV8_1: 0xd3915aE31f08549cC957EF6bD9ea9104F24aD60C  (block 42, gas 116312007)
+10:15:07    RouterV8: 0x002B880740926A37da5b6f56faDbFD79400c759d  (block 43, gas 95835495)
+10:15:07 2. Checks
+10:15:07    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:07    ✔ pool 100: the empty tree's root is known
+10:15:07    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:07    ✔ pool 50: the empty tree's root is known
+10:15:07    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:07    ✔ pool 10: the empty tree's root is known
+10:15:07    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:07    ✔ pool 1: the empty tree's root is known
+10:15:07    ✔ timelock: delay 60 s, deployer is proposer and executor, nobody holds the admin role but the timelock itself
+10:15:07    ✔ router: native coin
+10:15:07    ✔ router: pool 0 and denomination 100
+10:15:07    ✔ router: pool 1 and denomination 50
+10:15:07    ✔ router: pool 2 and denomination 10
+10:15:07    ✔ router: pool 3 and denomination 1
+10:15:07    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:15:08    ✔ pool computes extDataHash as the SDK does
+10:15:08    downloading withdraw_v6/withdraw_v6.wasm
+10:15:08    downloading withdraw_v6/withdraw_v6_final.zkey
+10:15:10    ✔ withdraw verifier V6 accepts a real withdraw_v6 proof
+10:15:10    ✔ … and rejects it for another pool (ctx of the 50 pool)
+10:15:10    ✔ … and rejects it for another recipient
+10:15:10    ✔ … and rejects it for another fee
+10:15:10    downloading disclose_v2/disclose_v2.wasm
+10:15:10    downloading disclose_v2/disclose_v2_final.zkey
+10:15:10    ✔ disclosure verifier V2 accepts a real disclose_v2 proof
+10:15:10    ✔ … and rejects it for another auditor code
+10:15:10    downloading disclose_link/disclose_link.wasm
+10:15:11    downloading disclose_link/disclose_link_final.zkey
+10:15:11    ✔ disclose_link verifier accepts a real proof; its nullifier equals the withdrawal's
+10:15:11    ✔ … and rejects it for another pool
+10:15:11 3. Public V8 entry (separate file; the demo entry is unchanged)
+10:15:11 Written /latheon/out/latheon-deployments-v8.json
+== deploy-v81
+10:15:14 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 9999.73982690090341927 LTH
+10:15:14 Guardian: the V8 TimelockController 0x4fB6c70AcD4e339BeA2C387773D8f5fC0122aA0D
+10:15:14 1. Deploy V8.1
+10:15:14    WithdrawVerifierV7: 0x3c1E793714E0af7d9BC30508fEeD3E062Ea5b260  (block 44, gas 55016991)
+10:15:14    DiscloseLinkVerifierV2: 0x93963CF193DD6a961eFEA8311b0834EE31518150  (block 45, gas 58053244)
+10:15:14    PoolV81_100: 0xb713F8b02AAA91Cb25ED551a3BC369F78E6D810d  (block 46, gas 120889271)
+10:15:14    PoolV81_50: 0xD241934Fe5c783f2E6BFA824A759fd3ad934f123  (block 47, gas 121021890)
+10:15:15    PoolV81_10: 0xa2c44449ab9D05f653ebCf5785bfad6320A80A92  (block 48, gas 121055033)
+10:15:15    PoolV81_1: 0x65Fb8101B8C8b4237A4F4655757aA782f708B792  (block 49, gas 121021878)
+10:15:15    RouterV81: 0xc061D6848e30408c51895A1f67298810aCe088Ee  (block 50, gas 95901892)
+10:15:15 2. Checks
+10:15:15    ✔ pool 100: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:15    ✔ pool 100: the empty tree's root is known
+10:15:15    ✔ pool 50: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:15    ✔ pool 50: the empty tree's root is known
+10:15:15    ✔ pool 10: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:15    ✔ pool 10: the empty tree's root is known
+10:15:15    ✔ pool 1: native coin, verifier, denomination, 20 levels, zeros(20) (Poseidon linked), guardian, payout gas 100,000, ctx, deposits open
+10:15:15    ✔ pool 1: the empty tree's root is known
+10:15:15    ✔ router: native coin
+10:15:15    ✔ router: pool 0 and denomination 100
+10:15:15    ✔ router: pool 1 and denomination 50
+10:15:15    ✔ router: pool 2 and denomination 10
+10:15:15    ✔ router: pool 3 and denomination 1
+10:15:15    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:15:16    ✔ pool computes extDataHash as the SDK does
+10:15:16    downloading withdraw_v7/withdraw_v7.wasm
+10:15:16    downloading withdraw_v7/withdraw_v7_final.zkey
+10:15:19    ✔ the V8.1 nullifier differs from the V8 formula (it depends on viewKey)
+10:15:19    ✔ withdraw verifier V7 accepts a real withdraw_v7 proof
+10:15:19    ✔ … and the V8 verifier (V6) rejects it
+10:15:19    ✔ … and rejects it for another pool (ctx of the 50 pool)
+10:15:19    ✔ … and rejects it for another recipient
+10:15:19    ✔ … and rejects it for another fee
+10:15:19    downloading disclose_link_v2/disclose_link_v2.wasm
+10:15:19    downloading disclose_link_v2/disclose_link_v2_final.zkey
+10:15:20    ✔ disclose_link_v2 verifier accepts a real proof; its nullifier equals the withdrawal's
+10:15:20    ✔ … and rejects it for another pool
+10:15:20 3. Public V8.1 entry (separate file; the demo entry is unchanged)
+10:15:20 Written /latheon/out/latheon-deployments-v81.json
+== deploy-v81-pools
+10:15:22 Chain 24646515397, deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 9999.67181667690341927 LTH
+10:15:23 1. Deploy: 5 new pools, the router over 9 pools, the pay router
+10:15:23    PoolV81_10000: 0xD63EFf571f9c89C31E8cAe966f3f2cEd105d6b51  (block 51, gas 121055057)
+10:15:23    PoolV81_5000: 0x53a11072B55761Bc5e17C5B4c150a0443A7dA6ae  (block 52, gas 121021902)
+10:15:23    PoolV81_1000: 0x5A3DA32BCc848a81A3a379620120ae06DfA7C657  (block 53, gas 120955581)
+10:15:23    PoolV81_500: 0xAe33ac9C4D5Ff55D571a0a2Ae4E6e96Db006A429  (block 54, gas 121021890)
+10:15:23    PoolV81_5: 0x358A6567F8Fd54D1d70482616dd24d0FeDD2678A  (block 55, gas 120822950)
+10:15:24    RouterV81x9: 0x1D1189D5399B24BB40858AEACDb649977b596Cf2  (block 56, gas 108582753)
+10:15:24    PayRouterV3: 0xC4bb2C8492Ee186F167603F85c0832f792B3EDa6  (block 57, gas 81150864)
+10:15:24 2. Checks
+10:15:24    ✔ pool 10000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+10:15:24    ✔ pool 5000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+10:15:24    ✔ pool 1000: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+10:15:24    ✔ pool 500: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+10:15:24    ✔ pool 100: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+10:15:24    ✔ pool 50: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+10:15:24    ✔ pool 10: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+10:15:24    ✔ pool 5: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open
+10:15:24    ✔ pool 1: verifier, denomination, 20 levels, Poseidon, guardian, ctx, deposits open (deployed before)
+10:15:24    ✔ router: 9 pools, 32 notes per deposit, 16 per withdrawMany
+10:15:24    ✔ router and pay router: pool 0 is 10000 LTH
+10:15:24    ✔ router and pay router: pool 1 is 5000 LTH
+10:15:24    ✔ router and pay router: pool 2 is 1000 LTH
+10:15:24    ✔ router and pay router: pool 3 is 500 LTH
+10:15:24    ✔ router and pay router: pool 4 is 100 LTH
+10:15:24    ✔ router and pay router: pool 5 is 50 LTH
+10:15:25    ✔ router and pay router: pool 6 is 10 LTH
+10:15:25    ✔ router and pay router: pool 7 is 5 LTH
+10:15:25    ✔ router and pay router: pool 8 is 1 LTH
+10:15:25    ✔ router: 16666 LTH splits into one note of each pool
+10:15:25    ✔ pay router: works over the new router
+10:15:25 3. Public V8.1 entry
+10:15:25 Written /latheon/out/latheon-deployments-v81.json
+== smoke-v8
+10:15:27 1. Deposit 12 LTH through the router (one note of 10, two of 1)
+10:15:27    ✔ router deposit 12 LTH (3 notes): gas 13079337 (execution 2436681, parent-chain data 10642656), fee 0.0013079337 LTH  https://explorer.localhost/tx/0x54210a06fa5779569a07f785f3870b887731a9973f948efb5a65a43cf8d5ac6f
+10:15:27    ✔ notes landed in the 10 pool and twice in the 1 pool
+10:15:27    ✔ router holds no LTH after the deposit
+10:15:27 2. One 1-LTH note withdrawn on its own, directly from the pool, to an empty address
+10:15:29    ✔ pool withdraw 1 note: gas 20298697 (execution 306417, parent-chain data 19992280), fee 0.0020298697 LTH  https://explorer.localhost/tx/0xe137da67e30760cb145bfe9222f1763588689031d19a6b429de1a4ab41195f28
+10:15:29    ✔ the empty address received exactly 1 LTH
+10:15:29 3. withdrawMany of all three notes, fee 0.1 LTH and a payment reference per note bound into the proofs
+10:15:29    ✔ recipient 0xD3c0BD0739b13e660693ed5364FA89bea967b1D6 starts with 0 LTH
+10:15:34    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+10:15:34    ✔ the same batch with one payment reference changed is refused
+10:15:34    ✔ withdrawMany would pay 2 notes and skip the one already withdrawn
+10:15:34    ✔ withdrawMany 3 notes (1 skipped) with fees: gas 45688082 (execution 630853, parent-chain data 45057229), fee 0.0045688082 LTH  https://explorer.localhost/tx/0xbd48b07ed204b021758d188606fa0dee89c64be8c4555359f98c2dc30a255dc6
+10:15:34    ✔ one NoteSkipped event, for the note withdrawn in step 2
+10:15:34    ✔ the empty address received exactly 10.8 LTH, usable as gas
+10:15:34    ✔ the relayer named in the proofs received exactly 0.2 LTH
+10:15:34 3b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+10:15:35    ✔ router deposit 999 LTH (23 notes): gas 48212845 (execution 16251720, parent-chain data 31961125), fee 0.0048212845 LTH  https://explorer.localhost/tx/0xd2bc74408d023797b6c6040992ef42ecc3cb1cdda01164c1e62fa848b6b3520f
+10:15:35 4. Invariants and disclosure
+10:15:35    ✔ router holds no LTH
+10:15:35    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:15:35    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:15:35    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:15:35    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:15:35    ✔ disclose_v2: proof for the deposited 10-LTH note verifies on chain
+10:15:36    ✔ disclose_link: proof verifies on chain and its nullifier is the one in the 10 pool's Withdrawal event (a receipt)
+10:15:36 All checks passed. Written /latheon/out/latheon-smoke-v8.json
+== smoke-v81-pools
+10:15:41 Deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 8988.58320412601666819 LTH
+10:15:41 1. Router deposit of 6 LTH
+10:15:42    ✔ router deposit 6 LTH (2 notes): gas 10869442 (execution 1827701)  https://explorer.localhost/tx/0x493d6597c83ed9dd268c4e3be8fee8455247f1cd8311b23f20488b29e675ecc0
+10:15:42 2. A QR payment: price 2 LTH from the 5 note, change 3 LTH
+10:15:42    ✔ pay router: orderRefOf() equals the reference formula
+10:15:45    ✔ the same payment with a lower price is refused
+10:15:46    ✔ QR payment 2 LTH from a 5 note: gas 27264078 (execution 2641759)  https://explorer.localhost/tx/0xcf5e05c4cdbc3e912eb17ee40bcec2e686a976df108c87425df919a917ac9497
+10:15:46    ✔ the shop received exactly 2 LTH; the pay router holds nothing
+10:15:48    ✔ withdraw one change note: gas 19171694 (execution 306054)  https://explorer.localhost/tx/0x32f1ace480e90c709ca53929a09ca9680b5a4498257e5c4395472ebc323506b1
+10:15:48    ✔ the change is real money: 1 LTH withdrawn to an empty address
+10:15:48 3. Skipped (SMOKE_BIG=no): the larger pools were NOT tested with real money
+10:15:48    ✔ the router holds nothing
+10:15:48 All checks passed. Written /latheon/out/latheon-smoke-v81-pools.json
+== smoke-v6, ArbOS 61
+10:20:17 1. Deposit 11 LTH through the router (one transaction, no wrapping, no approve)
+10:20:17    ✔ router deposit 11 LTH (2 notes): gas 11458572 (execution 1749602, parent-chain data 9708970), fee 0.0011458572 LTH  https://explorer.localhost/tx/0x7ee0f4f1efa05cb38ac1cabb73cfd28491541781fa678e9d10ccd40373f4003e
+10:20:17    ✔ notes landed in the 10 and 1 pools
+10:20:17    ✔ router holds no LTH after the deposit
+10:20:17 2. withdrawMany with real proofs to a new, empty address, relayer fee 0.1 LTH per note bound into the proofs
+10:20:17    ✔ recipient 0x5AF0a249e9198c2BA537AAb8EF915f429C23507D starts with 0 LTH
+10:20:20    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+10:20:20    ✔ withdrawMany 2 notes with fees: gas 33414644 (execution 625872, parent-chain data 32788772), fee 0.0033414644 LTH  https://explorer.localhost/tx/0x10449171ec7e06a61845c9dd2d4941f9bae5e2cfb806cafe79c9034a741cafef
+10:20:20    ✔ the empty address received exactly 10.8 LTH, usable as gas
+10:20:20    ✔ the relayer named in the proofs received exactly 0.2 LTH
+10:20:20 2b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+10:20:21    ✔ router deposit 999 LTH (23 notes): gas 48615211 (execution 16229580, parent-chain data 32385631), fee 0.0048615211 LTH  https://explorer.localhost/tx/0xc38fde959d7ab347bbd9a2e4da9e1014faf78f91482fd1739e0b7e5da5a656ca
+10:20:21 3. Invariants and disclosure
+10:20:21    ✔ router holds no LTH
+10:20:21    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:20:21    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:20:21    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:20:21    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:20:21    ✔ disclosure proof for a deposited note verifies on chain
+10:20:21 All checks passed. Written /latheon/out/latheon-smoke-v6.json
+== smoke-v7, ArbOS 61
+10:20:24 1. Deposit 11 LTH through the router (one transaction, no wrapping, no approve)
+10:20:24    ✔ router deposit 11 LTH (2 notes): gas 11458572 (execution 1749602, parent-chain data 9708970), fee 0.0011458572 LTH  https://explorer.localhost/tx/0x079c7e1b3bee4333440fbd76c58ca3fc3ffc158946dbfbb68a73495122455151
+10:20:24    ✔ notes landed in the 10 and 1 pools
+10:20:24    ✔ router holds no LTH after the deposit
+10:20:24 2. withdrawMany with real proofs to a new, empty address, relayer fee 0.1 LTH per note bound into the proofs
+10:20:24    ✔ recipient 0x20C4e242fB4Ac30f6f84f92502d1b2B15B56D06e starts with 0 LTH
+10:20:27    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+10:20:28    ✔ withdrawMany 2 notes with fees: gas 33616238 (execution 625896, parent-chain data 32990342), fee 0.0033616238 LTH  https://explorer.localhost/tx/0x955cb1cb7f4dcf6eeafa0aeb277bdfd39358861bef0cab69f821d7c40b369593
+10:20:28    ✔ the empty address received exactly 10.8 LTH, usable as gas
+10:20:28    ✔ the relayer named in the proofs received exactly 0.2 LTH
+10:20:28 2b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+10:20:28    ✔ router deposit 999 LTH (23 notes): gas 48615151 (execution 16229520, parent-chain data 32385631), fee 0.0048615151 LTH  https://explorer.localhost/tx/0xf3004b8a8c38fe33bf0c29f03a655f083a0e220eb76d9787677d9aa9b81c8e97
+10:20:28 3. Invariants and disclosure
+10:20:28    ✔ router holds no LTH
+10:20:28    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:20:28    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:20:28    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:20:28    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:20:29    ✔ disclosure proof for a deposited note verifies on chain
+10:20:29 All checks passed. Written /latheon/out/latheon-smoke-v7.json
+== smoke-v8, ArbOS 61
+10:20:31 1. Deposit 12 LTH through the router (one note of 10, two of 1)
+10:20:31    ✔ router deposit 12 LTH (3 notes): gas 13136511 (execution 2352499, parent-chain data 10784012), fee 0.0013136511 LTH  https://explorer.localhost/tx/0x2bb302ba450a34795fac5afb62a6ca291e6b098b15566b968ca148810bbd23d5
+10:20:31    ✔ notes landed in the 10 pool and twice in the 1 pool
+10:20:31    ✔ router holds no LTH after the deposit
+10:20:31 2. One 1-LTH note withdrawn on its own, directly from the pool, to an empty address
+10:20:33    ✔ pool withdraw 1 note: gas 20564234 (execution 306417, parent-chain data 20257817), fee 0.0020564234 LTH  https://explorer.localhost/tx/0x8c0a49ef346431f7203940b92a980515092b262bb2ec5df8381a1248c6c94a46
+10:20:33    ✔ the empty address received exactly 1 LTH
+10:20:33 3. withdrawMany of all three notes, fee 0.1 LTH and a payment reference per note bound into the proofs
+10:20:33    ✔ recipient 0x7414F9b756F2cdd7cf76ccF2596B4662205fAa78 starts with 0 LTH
+10:20:38    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+10:20:38    ✔ the same batch with one payment reference changed is refused
+10:20:38    ✔ withdrawMany would pay 2 notes and skip the one already withdrawn
+10:20:38    ✔ withdrawMany 3 notes (1 skipped) with fees: gas 46521696 (execution 630853, parent-chain data 45890843), fee 0.0046521696 LTH  https://explorer.localhost/tx/0x105b183badd4d8b1daebc71c57332eb24d80b257c6a7469f5b81c5e5c93cb95e
+10:20:38    ✔ one NoteSkipped event, for the note withdrawn in step 2
+10:20:38    ✔ the empty address received exactly 10.8 LTH, usable as gas
+10:20:38    ✔ the relayer named in the proofs received exactly 0.2 LTH
+10:20:38 3b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+10:20:38    ✔ router deposit 999 LTH (23 notes): gas 48560687 (execution 16175056, parent-chain data 32385631), fee 0.0048560687 LTH  https://explorer.localhost/tx/0x04bb8c4ff2864cd43813162aee665c835a83e5b02b9063e66a163f4268653c9f
+10:20:38 4. Invariants and disclosure
+10:20:38    ✔ router holds no LTH
+10:20:38    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:20:39    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:20:39    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:20:39    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:20:39    ✔ disclose_v2: proof for the deposited 10-LTH note verifies on chain
+10:20:39    ✔ disclose_link: proof verifies on chain and its nullifier is the one in the 10 pool's Withdrawal event (a receipt)
+10:20:39 All checks passed. Written /latheon/out/latheon-smoke-v8.json
+== smoke-v81-pools, ArbOS 61
+10:20:43 Deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, balance 4951.54838934832204553 LTH
+10:20:43 1. Router deposit of 6 LTH
+10:20:43    ✔ router deposit 6 LTH (2 notes): gas 11564352 (execution 1749199)  https://explorer.localhost/tx/0x6705d2a65a0cd696bbd1f8bb184c303e230ff100716ee004c713a7d6cff29d28
+10:20:43 2. A QR payment: price 2 LTH from the 5 note, change 3 LTH
+10:20:43    ✔ pay router: orderRefOf() equals the reference formula
+10:20:45    ✔ the same payment with a lower price is refused
+10:20:45    ✔ QR payment 2 LTH from a 5 note: gas 29263024 (execution 2636448)  https://explorer.localhost/tx/0x7d7754833de9e63b2961347b57f0cbaf621578c17a4c08861d28867f04ab4da6
+10:20:45    ✔ the shop received exactly 2 LTH; the pay router holds nothing
+10:20:47    ✔ withdraw one change note: gas 20785423 (execution 306054)  https://explorer.localhost/tx/0x9c0a2324c0d2b4ee62370e23715a3f8202f81a2d235b33083e5414e44160b678
+10:20:47    ✔ the change is real money: 1 LTH withdrawn to an empty address
+10:20:47 3. Skipped (SMOKE_BIG=no): the larger pools were NOT tested with real money
+10:20:47    ✔ the router holds nothing
+10:20:47 All checks passed. Written /latheon/out/latheon-smoke-v81-pools.json

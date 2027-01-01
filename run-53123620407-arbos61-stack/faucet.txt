@@ -1,0 +1,10 @@
+Faucet key created in /src/secret/faucet.key (keep it private). Address: 0xc13366E9FE833ea79175f774448836CE4d3f8BF9
+Sent 1000 LTH to the faucet 0xc13366E9FE833ea79175f774448836CE4d3f8BF9, tx 0x693c97e978b00669944031222bc59570e9b9b7c790831a22a6834e14390fee19. Its balance: 1000.0 LTH
+Faucet address: 0xc13366E9FE833ea79175f774448836CE4d3f8BF9
+Balance: 1000.0 LTH
+status: {"configured":true,"paused":false,"amount":"100.0","cooldownHours":24,"ipClaims":1,"dailyCap":"5000.0","explorer":"https://explorer.localhost","rpc":"https://rpc.localhost","chainId":24646515397,"address":"0xc13366E9FE833ea79175f774448836CE4d3f8BF9","balance":"1000.0","sentLast24h":"0.0"}
+page HTTP status: 200
+claim for 0xcad91776f1af4770c19441469b0e423b5822646f: {"to":"0xCAD91776f1Af4770C19441469b0e423b5822646F","amount":"100.0","txHash":"0x82c7b53b0821335f33b7e1bcf32017875a8b0eb097ba3dfca06df8667be8d45c","status":"confirmed","explorer":"https://explorer.localhost/tx/0x82c7b53b0821335f33b7e1bcf32017875a8b0eb097ba3dfca06df8667be8d45c"}
+balance of 0xcad91776f1af4770c19441469b0e423b5822646f: {"jsonrpc":"2.0","id":1,"result":"0x56bc75e2d63100000"}
+second claim HTTP status: 429
+faucet: {"configured":true,"paused":false,"amount":"100.0","cooldownHours":24,"ipClaims":1,"dailyCap":"5000.0","explorer":"https://explorer.localhost","rpc":"https://rpc.localhost","chainId":24646515397,"address":"0xc13366E9FE833ea79175f774448836CE4d3f8BF9","balance":"899.9996099499","sentLast24h":"100.0"}

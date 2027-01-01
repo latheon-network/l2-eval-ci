@@ -1,0 +1,392 @@
+nitro-1  | INFO [01-01|10:16:48.278] retaining ability to lookup full transaction history as archive mode is enabled
+nitro-1  | INFO [01-01|10:16:48.278] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+nitro-1  | INFO [01-01|10:16:48.278] writing crash output to file             file=/home/user/.arbitrum/latheon-testnet/nitro.log.crash
+nitro-1  | INFO [01-01|10:16:48.279] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+nitro-1  | INFO [01-01|10:16:48.279] Resources detected                       GOMAXPROCS=4
+nitro-1  | INFO [01-01|10:16:48.412] connected to l1 chain                    l1url=https://sepolia-rollup.arbitrum.io/rpc l1chainid=421,614
+nitro-1  | INFO [01-01|10:16:48.512] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+nitro-1  | INFO [01-01|10:16:48.607] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:16:48.608] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:16:48.608] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+nitro-1  | INFO [01-01|10:16:48.630] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:16:48.630] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:16:48.630] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+nitro-1  | INFO [01-01|10:16:48.653] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:16:48.653] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:16:48.653] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+nitro-1  | INFO [01-01|10:16:48.721] Opened ancient database                  database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata/ancient/chain readonly=false
+nitro-1  | INFO [01-01|10:16:48.721] Opened Era store                         datadir=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata/ancient/chain/era
+nitro-1  | INFO [01-01|10:16:48.721] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:16:48.722] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:16:48.722] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/wasm cache=2.00GiB handles=512 version=v1
+nitro-1  | WARN [01-01|10:16:48.724] Detected wasmer serialize version mismatch - removing old wasm entries detected=16 expected=17
+nitro-1  | INFO [01-01|10:16:48.724] Wasm entries successfully removed.
+nitro-1  | INFO [01-01|10:16:48.725] State scheme set to already existing     scheme=hash
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+nitro-1  | INFO [01-01|10:16:48.725] Chain ID:  24646515397 (unknown)
+nitro-1  | INFO [01-01|10:16:48.725] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] Pre-Merge hard forks (block based):
+nitro-1  | INFO [01-01|10:16:48.725]  - Homestead:                   #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Tangerine Whistle (EIP 150): #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Spurious Dragon/1 (EIP 155): #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Spurious Dragon/2 (EIP 158): #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Byzantium:                   #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Constantinople:              #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Petersburg:                  #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Istanbul:                    #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Muir Glacier:                #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - Berlin:                      #0       
+nitro-1  | INFO [01-01|10:16:48.725]  - London:                      #0       
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] Merge configured:
+nitro-1  | INFO [01-01|10:16:48.725]  - Total terminal difficulty:  <nil>
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] Post-Merge hard forks (timestamp based):
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.725] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+nitro-1  | INFO [01-01|10:16:48.725] 
+nitro-1  | INFO [01-01|10:16:48.726] Loaded most recent local block           number=68 hash=b60ce3..b2a818 age=51s
+nitro-1  | INFO [01-01|10:16:48.733] Initialized transaction indexer          range="entire chain"
+nitro-1  | INFO [01-01|10:16:48.735] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:16:48.735] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:16:48.735] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+nitro-1  | WARN [01-01|10:16:48.740] Getting file info                        dir= error="stat : no such file or directory"
+nitro-1  | WARN [01-01|10:16:48.740] Getting file info                        dir=/workspace/target/machines error="stat /workspace/target/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:16:48.740] Getting file info                        dir=/home/user/machines        error="stat /home/user/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:16:48.743] Getting file info                        dir=                           error="stat : no such file or directory"
+nitro-1  | WARN [01-01|10:16:48.744] Getting file info                        dir=/workspace/target/machines error="stat /workspace/target/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:16:48.744] Getting file info                        dir=/home/user/machines        error="stat /home/user/machines: no such file or directory"
+nitro-1  | INFO [01-01|10:16:48.840] State scheme set by user                 scheme=hash
+nitro-1  | INFO [01-01|10:16:48.840] Initialized log indexer                  firstblock=0 lastblock=68 firstmap=0 lastmap=0 headindexed=true
+nitro-1  | INFO [01-01|10:16:48.921] DA providers configured                  totalWriters=0
+nitro-1  | WARN [01-01|10:16:48.922] Cgroups V1 or V2 is unsupported, memory-free-limit feature inside block-validator is disabled
+nitro-1  | INFO [01-01|10:16:48.922] Disabling data poster storage, as parent chain appears to be an Arbitrum chain without a mempool
+nitro-1  | INFO [01-01|10:16:48.922] Disabling data poster storage, as parent chain appears to be an Arbitrum chain without a mempool
+nitro-1  | INFO [01-01|10:16:49.019] validation node started
+nitro-1  | INFO [01-01|10:16:49.019] Compiler fallback for Stylus compilation configured enabled=true
+nitro-1  | INFO [01-01|10:16:49.111] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+nitro-1  | WARN [01-01|10:16:49.111] P2P server will be useless, neither dialing nor listening
+nitro-1  | INFO [01-01|10:16:49.118] Loaded JWT secret file                   path=/home/user/.arbitrum/jwtsecret crc32=0x7dc05ab
+nitro-1  | INFO [01-01|10:16:49.118] HTTP server started                      endpoint=[::]:8449 auth=false prefix= cors=* vhosts=*
+nitro-1  | INFO [01-01|10:16:49.118] WebSocket enabled                        url=ws://127.0.0.1:8549
+nitro-1  | INFO [01-01|10:16:49.118] HTTP server started                      endpoint=127.0.0.1:8549 auth=true  prefix= cors=localhost vhosts=
+nitro-1  | INFO [01-01|10:16:49.118] New local node record                    seq=1,798,798,380,131 id=49d77660801f697f ip=127.0.0.1 udp=0 tcp=0
+nitro-1  | INFO [01-01|10:16:49.118] Started P2P networking                   self=enode://4659502f9129cb82c0c3db4482f764b057fbc5948224c64857f37b63601852c78a29b4140e6fd03eb3e1435802d815b7114dafdb54e08e4f5a7dbef5d5217ef8@127.0.0.1:0
+nitro-1  | INFO [01-01|10:16:49.376] Started log indexer
+nitro-1  | INFO [01-01|10:16:49.479] expected surplus calculation is set to use blob price but latest parent chain header has BlobGasUsed or ExcessBlobGas as nil, falling back to calldata price model
+nitro-1  | INFO [01-01|10:16:49.658] BoLD protocol is active, initializing BoLD staker
+nitro-1  | INFO [01-01|10:16:49.658] 
+nitro-1  |  _______             __        _______
+nitro-1  | /       \           /  |      /       \
+nitro-1  | $$$$$$$  |  ______  $$ |      $$$$$$$  |
+nitro-1  | $$ |__$$ | /      \ $$ |      $$ |  $$ |
+nitro-1  | $$    $$< /$$$$$$  |$$ |      $$ |  $$ |
+nitro-1  | $$$$$$$  |$$ |  $$ |$$ |      $$ |  $$ |
+nitro-1  | $$ |__$$ |$$ \__$$ |$$ |_____ $$ |__$$ |
+nitro-1  | $$    $$/ $$    $$/ $$       |$$    $$/
+nitro-1  | $$$$$$$/   $$$$$$/  $$$$$$$$/ $$$$$$$/
+nitro-1  | 
+nitro-1  | INFO [01-01|10:16:49.744] Data poster transactions confirmed       previousNonce=0 newNonce=5 previousL1Block=0 newL1Block=343,114,280
+nitro-1  | INFO [01-01|10:16:50.160] Minimum assertion period                 blocks=5
+nitro-1  | WARN [01-01|10:16:50.610] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:16:50.895] Setting up challenge manager             name=default-validator addreess=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 rollup=0x521507a2F429244c4a4D73923BaDcfd0E406b2F5
+nitro-1  | INFO [01-01|10:16:51.509] running as validator                     txSender=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 actingAsWallet=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 strategy=makenodes
+nitro-1  | INFO [01-01|10:16:51.995] block_validator: assume-valid not newer
+nitro-1  | INFO [01-01|10:16:51.996] connected to validation server           name=jit-cranelift     maxWorkers=4
+nitro-1  | INFO [01-01|10:16:51.996] BlockValidator initialized               current=c2c02d..33e14c pending=c10cd7..29dc97
+nitro-1  | INFO [01-01|10:16:51.996] validator chosen                         WasmModuleRoot=c2c02d..33e14c chosen=jit-cranelift maxWorkers=4
+nitro-1  | INFO [01-01|10:16:51.996] validator chosen                         WasmModuleRoot=c10cd7..29dc97 chosen=jit-cranelift maxWorkers=4
+nitro-1  | INFO [01-01|10:16:51.996] Starting BOLD staker
+nitro-1  | INFO [01-01|10:16:51.996] Started challenge manager                stakerAddress=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997
+nitro-1  | INFO [01-01|10:16:51.998] validated execution                      messageCount=68 globalstate="BlockHash: 0x306d1056667d6a6f2771ea24bd8f98ab9e846f68f7c22313e6a91a4963bb3e88, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 6, PosInBatch: 0" WasmRoots="[0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]"
+nitro-1  | INFO [01-01|10:16:52.261] Data poster transactions confirmed       previousNonce=0 newNonce=6 previousL1Block=0 newL1Block=343,114,290
+nitro-1  | ERROR[01-01|10:16:53.303] staker: error checking latest agreed     err="error getting latest agreed: no assertion creation logs found"
+nitro-1  | INFO [01-01|10:16:54.725] DataPoster sent transaction              nonce=6 hash=123501..961a29 feeCap=700,000,000 tipCap=50,000,000 blobFeeCap=<nil> gas=37092
+nitro-1  | INFO [01-01|10:16:55.822] Ready to post
+nitro-1  | INFO [01-01|10:16:56.562] Posting assertion for batch we agree with requiredInboxMaxCount=1 validatorName=default-validator
+nitro-1  | INFO [01-01|10:16:57.236] Sending assertion to confirmation queue  assertionHash=441077..5de65e addedBy=PostAssertion-catchup
+nitro-1  | INFO [01-01|10:16:57.236] Assertion already exists onchain, advancing chain tracking assertionHash=441077..5de65e validatorName=default-validator
+nitro-1  | INFO [01-01|10:16:57.429] Posting assertion for batch we agree with requiredInboxMaxCount=3 validatorName=default-validator
+nitro-1  | INFO [01-01|10:16:58.046] Sending assertion to confirmation queue  assertionHash=1b742a..500bbb addedBy=findCanonicalAssertionBranch
+nitro-1  | INFO [01-01|10:16:58.046] Sending assertion to confirmation queue  assertionHash=517264..94984c addedBy=findCanonicalAssertionBranch
+nitro-1  | INFO [01-01|10:16:58.106] Assertion already exists onchain, advancing chain tracking assertionHash=1b742a..500bbb validatorName=default-validator
+nitro-1  | INFO [01-01|10:16:58.298] Need to wait 3 blocks before posting next assertion. Current block number: 12454828
+nitro-1  | WARN [01-01|10:17:01.953] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:17:10.377] Need to wait 3 blocks before posting next assertion. Current block number: 12454828
+nitro-1  | WARN [01-01|10:17:13.037] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:17:15.789] Sequencer transaction ordering strategy  strategy=FIFO      blockNumber=69
+nitro-1  | INFO [01-01|10:17:15.791] Submitted transaction                    hash=0x762d48fb853ea15c3f262c325e6b3cecd15fb8da2dff14933be24422e4e62c72 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=51 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:17:22.472] Need to wait 2 blocks before posting next assertion. Current block number: 12454829
+nitro-1  | WARN [01-01|10:17:23.895] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:17:26.237] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0x0000000000000000000000000000000000000000000000000000000000000000 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:0 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0x0000000000000000000000000000000000000000000000000000000000000000}"
+nitro-1  | INFO [01-01|10:17:28.956] Assertion with hash 0x51726402 needs at least 6 blocks before being confirmable, waiting for 1m12s
+nitro-1  | INFO [01-01|10:17:29.103] Assertion with hash 0x1b742aa6 needs at least 1 blocks before being confirmable, waiting for 12s
+nitro-1  | INFO [01-01|10:17:29.988] Data poster transactions confirmed       previousNonce=6 newNonce=7 previousL1Block=343,114,298 newL1Block=343,114,440
+nitro-1  | INFO [01-01|10:17:30.580] DataPoster sent transaction              nonce=7  hash=00ead3..8bff2e feeCap=700,000,000 tipCap=50,000,000 blobFeeCap=<nil> gas=101,227
+nitro-1  | INFO [01-01|10:17:32.659] Confirmed assertion by time              assertionHash=441077..5de65e
+nitro-1  | INFO [01-01|10:17:34.566] Need to wait 1 blocks before posting next assertion. Current block number: 12454830
+nitro-1  | WARN [01-01|10:17:34.728] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:17:36.242] Submitted transaction                    hash=0x2a799b2cba485be2d16fe60002c50e65a7e7b057075588d766fb571908b2fccc from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=52 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:17:41.182] Assertion with hash 0x1b742aa6 needs at least 1 blocks before being confirmable, waiting for 12s
+nitro-1  | WARN [01-01|10:17:45.612] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:17:46.646] Posting assertion for batch we agree with requiredInboxMaxCount=6 validatorName=default-validator
+nitro-1  | INFO [01-01|10:17:46.722] DataPoster sent transaction              nonce=5  hash=54d4a2..374870 feeCap=701,180,000 tipCap=50,000,000 blobFeeCap=<nil> gas=206,973
+nitro-1  | INFO [01-01|10:17:46.722] BatchPoster: batch sent                  sequenceNumber=6 from=68 to=71 prevDelayed=16 currentDelayed=17 totalSegments=7 numBlobs=0
+nitro-1  | INFO [01-01|10:17:48.084] Data poster transactions confirmed       previousNonce=7 newNonce=8 previousL1Block=343,114,440 newL1Block=343,114,512
+nitro-1  | WARN [01-01|10:17:48.493] lack of L1 balance prevents posting transaction with desired fee cap balance=9,829,257,186,176,000 weight=1 maxMempoolWeight=1 balanceForTransaction=9,829,257,186,176,000 gasLimit=187,581 targetMaxCost=11,254,860,870,000,678 nonce=8  softConfNonce=8
+nitro-1  | INFO [01-01|10:17:48.689] DataPoster sent transaction              nonce=8  hash=09bf94..df12c6 feeCap=701,180,000 tipCap=50,000,000 blobFeeCap=<nil> gas=187,581
+nitro-1  | INFO [01-01|10:17:49.849] Successfully submitted assertion         validatorName=default-validator requiredInboxMaxCount=6 postedExecutionState="&{GlobalState:{BlockHash:0x306d1056667d6a6f2771ea24bd8f98ab9e846f68f7c22313e6a91a4963bb3e88 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:6 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xb99a63b985f59cecd68785891c6dfe30a53bf5888ea0482113bdab29d70c0167}" assertionHash=005dab..49df67
+nitro-1  | INFO [01-01|10:17:49.849] Sending assertion to confirmation queue  assertionHash=005dab..49df67 addedBy=PostAssertionBasedOnParent
+nitro-1  | INFO [01-01|10:17:50.187] Waiting for more batches to post next assertion reason="chain is catching up to the execution state: required batch not yet in the inbox tracker: batch 6 (target batch count 7)" latestStakedAssertionBatchCount=7 latestStakedAssertionBlockHash=0x306d1056
+nitro-1  | INFO [01-01|10:17:52.587] Got successful receipt from batch poster transaction txHash=54d4a2..374870 blockNumber=343,114,510 blockHash=44185c..7cc4eb
+nitro-1  | INFO [01-01|10:17:52.974] Data poster transactions confirmed       previousNonce=5 newNonce=6 previousL1Block=343,114,504 newL1Block=343,114,532
+nitro-1  | INFO [01-01|10:17:53.229] InboxTracker                             sequencerBatchCount=7 messageCount=71 l1Block=343,114,510 l1Timestamp=2027-01-01T10:17:36+0000
+nitro-1  | INFO [01-01|10:17:53.507] Delayed messages enqueued                msgnum=1 startpos=17
+nitro-1  | INFO [01-01|10:17:54.944] Data poster transactions confirmed       previousNonce=8 newNonce=9 previousL1Block=343,114,512 newL1Block=343,114,538
+nitro-1  | INFO [01-01|10:17:55.588] DataPoster sent transaction              nonce=9  hash=d4967b..7a729c feeCap=700,000,000 tipCap=50,000,000 blobFeeCap=<nil> gas=83093
+nitro-1  | INFO [01-01|10:17:55.907] Waiting for more batches to post next assertion reason="target batch count 7: chain is catching up to the execution state: state not yet validated by the block validator: waiting for batch 7 position 0, last validated batch 6 position 0" latestStakedAssertionBatchCount=7 latestStakedAssertionBlockHash=0x306d1056
+nitro-1  | INFO [01-01|10:17:56.229] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0xf89d1ca2197486b984f600165b0bc39d0747c00cd347b1bd28a0cfe05457d2a0 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:1 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xdc98b5794832e7145eff0209866e90817b291bdf10cf94e9f60321accad9368d}"
+nitro-1  | INFO [01-01|10:17:56.669] Confirmed assertion by time              assertionHash=1b742a..500bbb
+nitro-1  | INFO [01-01|10:17:56.729] Submitted transaction                    hash=0xd6f0a88696ecb21624a8fcd7371c988b639182c467350753f182986f513e2d31 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=53 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | WARN [01-01|10:18:03.734] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | WARN [01-01|10:18:14.655] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:18:17.199] Submitted transaction                    hash=0x561342bcb81b98358ca922fc734e6831649e6bf162a80b30e1d1a5900ba581eb from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=54 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:18:20.697] Assertion with hash 0x005dab1f needs at least 7 blocks before being confirmable, waiting for 1m24s
+nitro-1  | WARN [01-01|10:18:25.669] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:18:26.058] validated execution                      messageCount=71 globalstate="BlockHash: 0x030aaccf5d8050a20d09826e4acaebec3d56b7908277fcb130add8b57b930a6d, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 7, PosInBatch: 0" WasmRoots="[0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]"
+nitro-1  | INFO [01-01|10:18:26.080] Need to wait 2 blocks before posting next assertion. Current block number: 12454834
+nitro-1  | INFO [01-01|10:18:26.235] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0x4b369e87c0f38b900187cfcea06dd39468dbfea0abef13ad413d144f8487a100 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:3 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xa65394b35d672d61380c3ae062db813a47263b5c1bdbf1b399029825e1451508}"
+nitro-1  | WARN [01-01|10:18:36.494] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:18:37.668] DataPoster sent transaction              nonce=6  hash=b97532..ea4912 feeCap=701,480,000 tipCap=50,000,000 blobFeeCap=<nil> gas=206,985
+nitro-1  | INFO [01-01|10:18:37.668] BatchPoster: batch sent                  sequenceNumber=7 from=71 to=74 prevDelayed=17 currentDelayed=18 totalSegments=7 numBlobs=0
+nitro-1  | INFO [01-01|10:18:37.690] Submitted transaction                    hash=0xf4891f3612bf5e1c6270344f08c59cbd5e35a904f8cff6b61b127365229f8e85 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=55 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:18:38.162] Need to wait 2 blocks before posting next assertion. Current block number: 12454834
+nitro-1  | INFO [01-01|10:18:41.053] Assertion with hash 0x51726402 needs at least 2 blocks before being confirmable, waiting for 24s
+nitro-1  | INFO [01-01|10:18:50.243] Need to wait 1 blocks before posting next assertion. Current block number: 12454835
+nitro-1  | INFO [01-01|10:18:53.098] Got successful receipt from batch poster transaction txHash=b97532..ea4912 blockNumber=343,114,710 blockHash=a85a8d..628499
+nitro-1  | INFO [01-01|10:18:53.450] Data poster transactions confirmed       previousNonce=6 newNonce=7 previousL1Block=343,114,703 newL1Block=343,114,769
+nitro-1  | INFO [01-01|10:18:53.735] InboxTracker                             sequencerBatchCount=8 messageCount=74 l1Block=343,114,710 l1Timestamp=2027-01-01T10:18:17+0000
+nitro-1  | INFO [01-01|10:18:54.004] Delayed messages enqueued                msgnum=1 startpos=18
+nitro-1  | INFO [01-01|10:18:56.319] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0x4b369e87c0f38b900187cfcea06dd39468dbfea0abef13ad413d144f8487a100 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:3 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xa65394b35d672d61380c3ae062db813a47263b5c1bdbf1b399029825e1451508}"
+nitro-1  | INFO [01-01|10:18:57.077] validated execution                      messageCount=74 globalstate="BlockHash: 0xe4a1a5f47477aeb844b67d791ea2e4877181bfb6431cdcff1044cb24c6887674, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 8, PosInBatch: 0" WasmRoots="[0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]"
+nitro-1  | INFO [01-01|10:18:58.125] Submitted transaction                    hash=0xe679ee184678f47aac0c597fbe001cac57a12e1df43dae683a50033d7c7ec7d4 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=56 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:19:02.344] Posting assertion for batch we agree with requiredInboxMaxCount=7 validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:03.865] Data poster transactions confirmed       previousNonce=9 newNonce=10 previousL1Block=343,114,540 newL1Block=343,114,807
+nitro-1  | WARN [01-01|10:19:04.223] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | WARN [01-01|10:19:04.434] lack of L1 balance prevents posting transaction with desired fee cap balance=9,810,528,167,360,000 weight=1 maxMempoolWeight=1 balanceForTransaction=9,810,528,167,360,000 gasLimit=187,593 targetMaxCost=11,255,581,686,648,663 nonce=10 softConfNonce=10
+nitro-1  | INFO [01-01|10:19:04.614] DataPoster sent transaction              nonce=10 hash=1aa8a5..d950d8 feeCap=702,240,000 tipCap=50,000,000 blobFeeCap=<nil> gas=187,593
+nitro-1  | INFO [01-01|10:19:05.789] Successfully submitted assertion         validatorName=default-validator requiredInboxMaxCount=7 postedExecutionState="&{GlobalState:{BlockHash:0x030aaccf5d8050a20d09826e4acaebec3d56b7908277fcb130add8b57b930a6d SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:7 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0x1f6aab6b6ba758f35290f08b9cae03043f120024b417adaaa08dc3ac78158d63}" assertionHash=1e3db2..27c11e
+nitro-1  | INFO [01-01|10:19:05.789] Sending assertion to confirmation queue  assertionHash=1e3db2..27c11e addedBy=PostAssertionBasedOnParent
+nitro-1  | INFO [01-01|10:19:06.996] Data poster transactions confirmed       previousNonce=10 newNonce=11 previousL1Block=343,114,809 newL1Block=343,114,821
+nitro-1  | INFO [01-01|10:19:07.603] DataPoster sent transaction              nonce=11 hash=a93788..536bd6 feeCap=702,240,000 tipCap=50,000,000 blobFeeCap=<nil> gas=83093
+nitro-1  | INFO [01-01|10:19:08.684] Confirmed assertion by time              assertionHash=517264..94984c
+nitro-1  | WARN [01-01|10:19:15.138] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:19:16.335] DataPoster sent transaction              nonce=7  hash=7aa827..5cbc78 feeCap=703,160,000 tipCap=50,000,000 blobFeeCap=<nil> gas=206,985
+nitro-1  | INFO [01-01|10:19:16.335] BatchPoster: batch sent                  sequenceNumber=8 from=74 to=77 prevDelayed=18 currentDelayed=19 totalSegments=7 numBlobs=0
+nitro-1  | INFO [01-01|10:19:19.161] shutting down because of sigint
+nitro-1  | INFO [01-01|10:19:19.161] HTTP server stopped                      endpoint=[::]:8449
+nitro-1  | INFO [01-01|10:19:19.161] HTTP server stopped                      endpoint=127.0.0.1:8549
+nitro-1  | ERROR[01-01|10:19:19.162] Could not get latest header              err="Post \"https://sepolia-rollup.arbitrum.io/rpc\": context canceled"
+nitro-1  | ERROR[01-01|10:19:19.162] Could not confirm assertion              err="context canceled"                  assertionHash=005dab..49df67
+nitro-1  | INFO [01-01|10:19:23.908] InboxTracker                             sequencerBatchCount=9 messageCount=77 l1Block=343,114,862 l1Timestamp=2027-01-01T10:18:58+0000
+nitro-1  | INFO [01-01|10:19:29.938] Block validator: detected progressing to pending machine hash=c10cd7..29dc97
+nitro-1  | ERROR[01-01|10:19:34.000] Could not submit latest assertion        err="context canceled"                  validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:34.000] Persisted trie from memory database      nodes=0 flushnodes=0 size=0.00B flushsize=0.00B time="5.093µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime="2.713µs" livenodes=0 livesize=0.00B
+nitro-1  | INFO [01-01|10:19:34.002] Blockchain stopped
+nitro-1  | INFO [01-01|10:19:34.281] retaining ability to lookup full transaction history as archive mode is enabled
+nitro-1  | INFO [01-01|10:19:34.281] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+nitro-1  | INFO [01-01|10:19:34.281] writing crash output to file             file=/home/user/.arbitrum/latheon-testnet/nitro.log.crash
+nitro-1  | INFO [01-01|10:19:34.281] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+nitro-1  | INFO [01-01|10:19:34.281] Resources detected                       GOMAXPROCS=4
+nitro-1  | INFO [01-01|10:19:34.424] connected to l1 chain                    l1url=https://sepolia-rollup.arbitrum.io/rpc l1chainid=421,614
+nitro-1  | INFO [01-01|10:19:34.515] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+nitro-1  | INFO [01-01|10:19:34.611] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:19:34.611] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:19:34.611] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+nitro-1  | INFO [01-01|10:19:34.615] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:19:34.615] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:19:34.615] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=16.00MiB handles=16 version=v1
+nitro-1  | INFO [01-01|10:19:34.617] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:19:34.617] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:19:34.617] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata cache=2.00GiB handles=512 version=v1
+nitro-1  | INFO [01-01|10:19:34.625] Opened ancient database                  database=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata/ancient/chain readonly=false
+nitro-1  | INFO [01-01|10:19:34.625] Opened Era store                         datadir=/home/user/.arbitrum/latheon-testnet/nitro/l2chaindata/ancient/chain/era
+nitro-1  | INFO [01-01|10:19:34.625] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:19:34.625] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:19:34.625] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/wasm cache=2.00GiB handles=512 version=v1
+nitro-1  | INFO [01-01|10:19:34.631] State scheme set to already existing     scheme=hash
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.631] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+nitro-1  | INFO [01-01|10:19:34.631] Chain ID:  24646515397 (unknown)
+nitro-1  | INFO [01-01|10:19:34.631] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.631] Pre-Merge hard forks (block based):
+nitro-1  | INFO [01-01|10:19:34.631]  - Homestead:                   #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Tangerine Whistle (EIP 150): #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Spurious Dragon/1 (EIP 155): #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Spurious Dragon/2 (EIP 158): #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Byzantium:                   #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Constantinople:              #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Petersburg:                  #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Istanbul:                    #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Muir Glacier:                #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - Berlin:                      #0       
+nitro-1  | INFO [01-01|10:19:34.631]  - London:                      #0       
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.631] Merge configured:
+nitro-1  | INFO [01-01|10:19:34.631]  - Total terminal difficulty:  <nil>
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.631] Post-Merge hard forks (timestamp based):
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.631] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+nitro-1  | INFO [01-01|10:19:34.631] 
+nitro-1  | INFO [01-01|10:19:34.632] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+nitro-1  | INFO [01-01|10:19:34.632] 
+nitro-1  | INFO [01-01|10:19:34.632] Loaded most recent local block           number=76 hash=a5f5b9..928a46 age=36s
+nitro-1  | INFO [01-01|10:19:34.638] Initialized transaction indexer          range="entire chain"
+nitro-1  | INFO [01-01|10:19:34.641] Using pebble as the backing database
+nitro-1  | WARN [01-01|10:19:34.641] Pebble database uses legacy v1 format; upgrade offline with 'geth db pebble-upgrade'
+nitro-1  | INFO [01-01|10:19:34.641] Allocated cache and file handles         database=/home/user/.arbitrum/latheon-testnet/nitro/arbitrumdata cache=16.00MiB handles=16 version=v1
+nitro-1  | WARN [01-01|10:19:34.644] Getting file info                        dir= error="stat : no such file or directory"
+nitro-1  | WARN [01-01|10:19:34.644] Getting file info                        dir=/workspace/target/machines error="stat /workspace/target/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:19:34.644] Getting file info                        dir=/home/user/machines        error="stat /home/user/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:19:34.645] Getting file info                        dir=                           error="stat : no such file or directory"
+nitro-1  | WARN [01-01|10:19:34.645] Getting file info                        dir=/workspace/target/machines error="stat /workspace/target/machines: no such file or directory"
+nitro-1  | WARN [01-01|10:19:34.645] Getting file info                        dir=/home/user/machines        error="stat /home/user/machines: no such file or directory"
+nitro-1  | INFO [01-01|10:19:34.738] State scheme set by user                 scheme=hash
+nitro-1  | INFO [01-01|10:19:34.738] Initialized log indexer                  firstblock=0 lastblock=76 firstmap=0 lastmap=0 headindexed=true
+nitro-1  | INFO [01-01|10:19:34.834] DA providers configured                  totalWriters=0
+nitro-1  | WARN [01-01|10:19:34.834] Cgroups V1 or V2 is unsupported, memory-free-limit feature inside block-validator is disabled
+nitro-1  | INFO [01-01|10:19:34.834] Disabling data poster storage, as parent chain appears to be an Arbitrum chain without a mempool
+nitro-1  | INFO [01-01|10:19:34.835] Disabling data poster storage, as parent chain appears to be an Arbitrum chain without a mempool
+nitro-1  | INFO [01-01|10:19:34.928] validation node started
+nitro-1  | INFO [01-01|10:19:34.929] Compiler fallback for Stylus compilation configured enabled=true
+nitro-1  | INFO [01-01|10:19:35.018] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+nitro-1  | WARN [01-01|10:19:35.019] P2P server will be useless, neither dialing nor listening
+nitro-1  | INFO [01-01|10:19:35.025] Loaded JWT secret file                   path=/home/user/.arbitrum/jwtsecret crc32=0x7dc05ab
+nitro-1  | INFO [01-01|10:19:35.025] HTTP server started                      endpoint=[::]:8449 auth=false prefix= cors=* vhosts=*
+nitro-1  | INFO [01-01|10:19:35.025] WebSocket enabled                        url=ws://127.0.0.1:8549
+nitro-1  | INFO [01-01|10:19:35.025] HTTP server started                      endpoint=127.0.0.1:8549 auth=true  prefix= cors=localhost vhosts=
+nitro-1  | INFO [01-01|10:19:35.025] New local node record                    seq=1,798,798,380,132 id=49d77660801f697f ip=127.0.0.1 udp=0 tcp=0
+nitro-1  | INFO [01-01|10:19:35.025] Started P2P networking                   self=enode://4659502f9129cb82c0c3db4482f764b057fbc5948224c64857f37b63601852c78a29b4140e6fd03eb3e1435802d815b7114dafdb54e08e4f5a7dbef5d5217ef8@127.0.0.1:0
+nitro-1  | INFO [01-01|10:19:35.275] Started log indexer
+nitro-1  | INFO [01-01|10:19:35.366] expected surplus calculation is set to use blob price but latest parent chain header has BlobGasUsed or ExcessBlobGas as nil, falling back to calldata price model
+nitro-1  | INFO [01-01|10:19:35.550] BoLD protocol is active, initializing BoLD staker
+nitro-1  | INFO [01-01|10:19:35.550] 
+nitro-1  |  _______             __        _______
+nitro-1  | /       \           /  |      /       \
+nitro-1  | $$$$$$$  |  ______  $$ |      $$$$$$$  |
+nitro-1  | $$ |__$$ | /      \ $$ |      $$ |  $$ |
+nitro-1  | $$    $$< /$$$$$$  |$$ |      $$ |  $$ |
+nitro-1  | $$$$$$$  |$$ |  $$ |$$ |      $$ |  $$ |
+nitro-1  | $$ |__$$ |$$ \__$$ |$$ |_____ $$ |__$$ |
+nitro-1  | $$    $$/ $$    $$/ $$       |$$    $$/
+nitro-1  | $$$$$$$/   $$$$$$/  $$$$$$$$/ $$$$$$$/
+nitro-1  | 
+nitro-1  | INFO [01-01|10:19:35.641] Data poster transactions confirmed       previousNonce=0 newNonce=8 previousL1Block=0 newL1Block=343,114,933
+nitro-1  | INFO [01-01|10:19:36.098] Minimum assertion period                 blocks=5
+nitro-1  | INFO [01-01|10:19:36.555] Delayed messages enqueued                msgnum=1 startpos=19
+nitro-1  | INFO [01-01|10:19:36.928] Setting up challenge manager             name=default-validator addreess=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 rollup=0x521507a2F429244c4a4D73923BaDcfd0E406b2F5
+nitro-1  | INFO [01-01|10:19:37.566] running as validator                     txSender=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 actingAsWallet=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997 strategy=makenodes
+nitro-1  | INFO [01-01|10:19:37.942] block_validator: assume-valid not newer
+nitro-1  | INFO [01-01|10:19:37.943] connected to validation server           name=jit-cranelift     maxWorkers=4
+nitro-1  | INFO [01-01|10:19:37.943] BlockValidator initialized               current=c10cd7..29dc97 pending=c10cd7..29dc97
+nitro-1  | INFO [01-01|10:19:37.943] validator chosen                         WasmModuleRoot=c10cd7..29dc97 chosen=jit-cranelift maxWorkers=4
+nitro-1  | INFO [01-01|10:19:37.943] Starting BOLD staker
+nitro-1  | INFO [01-01|10:19:37.944] Started challenge manager                stakerAddress=0x5BBfb6BceAD427867A2C1fEdCb1036134d89B997
+nitro-1  | INFO [01-01|10:19:37.944] validated execution                      messageCount=74 globalstate="BlockHash: 0xe4a1a5f47477aeb844b67d791ea2e4877181bfb6431cdcff1044cb24c6887674, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 8, PosInBatch: 0" WasmRoots="[0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]"
+nitro-1  | INFO [01-01|10:19:38.220] Data poster transactions confirmed       previousNonce=0 newNonce=12 previousL1Block=0 newL1Block=343,114,944
+nitro-1  | INFO [01-01|10:19:38.681] Ready to post
+nitro-1  | ERROR[01-01|10:19:39.267] staker: error checking latest agreed     err="error getting latest agreed: no assertion creation logs found"
+nitro-1  | INFO [01-01|10:19:39.422] Posting assertion for batch we agree with requiredInboxMaxCount=6 validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:40.064] Sending assertion to confirmation queue  assertionHash=005dab..49df67 addedBy=PostAssertion-catchup
+nitro-1  | INFO [01-01|10:19:40.065] Assertion already exists onchain, advancing chain tracking assertionHash=005dab..49df67 validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:40.245] Posting assertion for batch we agree with requiredInboxMaxCount=7 validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:40.524] Sending assertion to confirmation queue  assertionHash=1e3db2..27c11e addedBy=findCanonicalAssertionBranch
+nitro-1  | INFO [01-01|10:19:40.899] Assertion already exists onchain, advancing chain tracking assertionHash=1e3db2..27c11e validatorName=default-validator
+nitro-1  | INFO [01-01|10:19:41.078] Need to wait 2 blocks before posting next assertion. Current block number: 12454839
+nitro-1  | ERROR[01-01|10:19:44.204] Could not check for edge confirmed by osp err="429 Too Many Requests: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":429,\"message\":\"Too Many Requests\"}}\n"
+nitro-1  | ERROR[01-01|10:19:44.384] Could not check for edge added           err="429 Too Many Requests: {\"jsonrpc\":\"2.0\",\"error\":{\"code\":429,\"message\":\"Too Many Requests\"}}\n"
+nitro-1  | WARN [01-01|10:19:47.038] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:19:53.169] Need to wait 2 blocks before posting next assertion. Current block number: 12454839
+nitro-1  | INFO [01-01|10:19:54.858] Sequencer transaction ordering strategy  strategy=FIFO      blockNumber=78
+nitro-1  | INFO [01-01|10:19:54.863] Submitted transaction                    hash=0x175aeb83d49ac6ebbe7d9e987fd3131c7c8ef79d3ffaef6a7a55cc495b2cb473 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=57 recipient=0x0000000000000000000000000000000000000070 value=0
+nitro-1  | INFO [01-01|10:19:55.112] Submitted transaction                    hash=0x443afb589924c76c322eefbd6087affe5490fc5c9605c342a9eb2999173c855b from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=58 recipient=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 value=0
+nitro-1  | INFO [01-01|10:19:57.961] validated execution                      messageCount=75 globalstate="BlockHash: 0x04852fabfdca5b22f593831e8cf62e38e6a46c735782771390e88b330939288e, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 8, PosInBatch: 1" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | WARN [01-01|10:19:58.127] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:19:58.963] validated execution                      messageCount=77 globalstate="BlockHash: 0xa5f5b9c62a588e6bf3b5053018e0700d06ad734682ec56d60a54165e2b928a46, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 9, PosInBatch: 0" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:20:05.258] Posting assertion for batch we agree with requiredInboxMaxCount=8 validatorName=default-validator
+nitro-1  | WARN [01-01|10:20:07.351] lack of L1 balance prevents posting transaction with desired fee cap balance=9,791,795,513,552,000 weight=1 maxMempoolWeight=1 balanceForTransaction=9,791,795,513,552,000 gasLimit=187,581 targetMaxCost=11,254,861,498,959,771 nonce=12 softConfNonce=12
+nitro-1  | INFO [01-01|10:20:07.536] DataPoster sent transaction              nonce=12 hash=a26fc1..a46500 feeCap=703,900,000 tipCap=50,000,000 blobFeeCap=<nil> gas=187,581
+nitro-1  | WARN [01-01|10:20:09.037] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:20:09.140] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0xb3f53ec0d1df7b93117f07b77175fc949bf22c6a4e39c868e0530038442c3191 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:4 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xf1bd84cbff0d57d292072892ca85f15b53a7a29ca0f059d2f5c4f5f65375036e}"
+nitro-1  | INFO [01-01|10:20:09.719] Successfully submitted assertion         validatorName=default-validator requiredInboxMaxCount=8 postedExecutionState="&{GlobalState:{BlockHash:0xe4a1a5f47477aeb844b67d791ea2e4877181bfb6431cdcff1044cb24c6887674 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:8 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xef89c5653c572dfe1878cd5f079497849fbc43220dc4d9fa6f1bd5f35dad2e6f}" assertionHash=985b6f..10c207
+nitro-1  | INFO [01-01|10:20:09.719] Sending assertion to confirmation queue  assertionHash=985b6f..10c207 addedBy=PostAssertionBasedOnParent
+nitro-1  | INFO [01-01|10:20:11.440] Assertion with hash 0x1e3db2c1 needs at least 5 blocks before being confirmable, waiting for 1m0s
+nitro-1  | INFO [01-01|10:20:12.911] Data poster transactions confirmed       previousNonce=12 newNonce=13 previousL1Block=343,115,058 newL1Block=343,115,081
+nitro-1  | INFO [01-01|10:20:13.567] DataPoster sent transaction              nonce=13 hash=9cc194..7864ef feeCap=701,960,000 tipCap=50,000,000 blobFeeCap=<nil> gas=83093
+nitro-1  | INFO [01-01|10:20:14.657] Confirmed assertion by time              assertionHash=005dab..49df67
+nitro-1  | INFO [01-01|10:20:17.377] Submitted transaction                    hash=0x7ee0f4f1efa05cb38ac1cabb73cfd28491541781fa678e9d10ccd40373f4003e from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=59 recipient=0x1b547Aeed965995e5A81030b0aC3A29E96a9E56D value=11,000,000,000,000,000,000
+nitro-1  | WARN [01-01|10:20:19.943] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | WARN [01-01|10:20:20.651] Served eth_call                          conn=172.18.0.1:51818 reqid=114 duration=2.526613ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+nitro-1  | INFO [01-01|10:20:20.758] Submitted transaction                    hash=0x10449171ec7e06a61845c9dd2d4941f9bae5e2cfb806cafe79c9034a741cafef from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=60 recipient=0x1b547Aeed965995e5A81030b0aC3A29E96a9E56D value=0
+nitro-1  | INFO [01-01|10:20:21.346] Submitted transaction                    hash=0xc38fde959d7ab347bbd9a2e4da9e1014faf78f91482fd1739e0b7e5da5a656ca from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=61 recipient=0x1b547Aeed965995e5A81030b0aC3A29E96a9E56D value=999,000,000,000,000,000,000
+nitro-1  | INFO [01-01|10:20:24.596] Submitted transaction                    hash=0x079c7e1b3bee4333440fbd76c58ca3fc3ffc158946dbfbb68a73495122455151 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=62 recipient=0xBa04023Dc8d97e145dD7CcBfF467f59BFc1906a2 value=11,000,000,000,000,000,000
+nitro-1  | WARN [01-01|10:20:27.883] Served eth_call                          conn=172.18.0.1:47952 reqid=114 duration=2.174378ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+nitro-1  | INFO [01-01|10:20:27.988] Submitted transaction                    hash=0x955cb1cb7f4dcf6eeafa0aeb277bdfd39358861bef0cab69f821d7c40b369593 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=63 recipient=0xBa04023Dc8d97e145dD7CcBfF467f59BFc1906a2 value=0
+nitro-1  | INFO [01-01|10:20:28.551] Submitted transaction                    hash=0xf3004b8a8c38fe33bf0c29f03a655f083a0e220eb76d9787677d9aa9b81c8e97 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=64 recipient=0xBa04023Dc8d97e145dD7CcBfF467f59BFc1906a2 value=999,000,000,000,000,000,000
+nitro-1  | WARN [01-01|10:20:30.848] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:20:31.807] Submitted transaction                    hash=0x2bb302ba450a34795fac5afb62a6ca291e6b098b15566b968ca148810bbd23d5 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=65 recipient=0x002B880740926A37da5b6f56faDbFD79400c759d value=12,000,000,000,000,000,000
+nitro-1  | INFO [01-01|10:20:32.054] DataPoster sent transaction              nonce=8  hash=82a918..334ad8 feeCap=702,720,000 tipCap=50,000,000 blobFeeCap=<nil> gas=267,772
+nitro-1  | INFO [01-01|10:20:32.054] BatchPoster: batch sent                  sequenceNumber=9 from=77 to=86 prevDelayed=19 currentDelayed=20 totalSegments=20 numBlobs=0
+nitro-1  | INFO [01-01|10:20:33.761] Submitted transaction                    hash=0x8c0a49ef346431f7203940b92a980515092b262bb2ec5df8381a1248c6c94a46 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=66 recipient=0xd3915aE31f08549cC957EF6bD9ea9104F24aD60C value=0
+nitro-1  | INFO [01-01|10:20:37.091] Need to wait 3 blocks before posting next assertion. Current block number: 12454843
+nitro-1  | WARN [01-01|10:20:38.158] Served eth_call                          conn=172.18.0.1:36862 reqid=231 duration=2.135149ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+nitro-1  | WARN [01-01|10:20:38.176] Served eth_call                          conn=172.18.0.1:36862 reqid=233 duration=2.2962ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+nitro-1  | INFO [01-01|10:20:38.303] Submitted transaction                    hash=0x105b183badd4d8b1daebc71c57332eb24d80b257c6a7469f5b81c5e5c93cb95e from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=67 recipient=0x002B880740926A37da5b6f56faDbFD79400c759d value=0
+nitro-1  | INFO [01-01|10:20:38.582] Got successful receipt from batch poster transaction txHash=82a918..334ad8 blockNumber=343,115,160 blockHash=dd2369..ce93d8
+nitro-1  | INFO [01-01|10:20:38.870] Submitted transaction                    hash=0x04bb8c4ff2864cd43813162aee665c835a83e5b02b9063e66a163f4268653c9f from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=68 recipient=0x002B880740926A37da5b6f56faDbFD79400c759d value=999,000,000,000,000,000,000
+nitro-1  | INFO [01-01|10:20:38.937] Data poster transactions confirmed       previousNonce=8  newNonce=9  previousL1Block=343,115,155 newL1Block=343,115,183
+nitro-1  | INFO [01-01|10:20:39.136] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0x306d1056667d6a6f2771ea24bd8f98ab9e846f68f7c22313e6a91a4963bb3e88 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:6 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xb99a63b985f59cecd68785891c6dfe30a53bf5888ea0482113bdab29d70c0167}"
+nitro-1  | INFO [01-01|10:20:39.218] InboxTracker                             sequencerBatchCount=10 messageCount=86 l1Block=343,115,160 l1Timestamp=2027-01-01T10:20:28+0000
+nitro-1  | INFO [01-01|10:20:39.486] Delayed messages enqueued                msgnum=1 startpos=20
+nitro-1  | INFO [01-01|10:20:40.663] Assertion with hash 0x985b6f19 needs at least 8 blocks before being confirmable, waiting for 1m36s
+nitro-1  | INFO [01-01|10:20:41.989] validated execution                      messageCount=81 globalstate="BlockHash: 0x385f3a3c1b48a51eabf1bbe4e498d944be3ed7aa2fa6748ee2a04c4498b2ea73, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 9, PosInBatch: 4" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:20:42.989] validated execution                      messageCount=82 globalstate="BlockHash: 0x7e6fc45c806b3b458531f515e1f1664cbd9c9ae2bbba4590dd65b59ece818aa3, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 9, PosInBatch: 5" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:20:43.497] Submitted transaction                    hash=0x6705d2a65a0cd696bbd1f8bb184c303e230ff100716ee004c713a7d6cff29d28 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=69 recipient=0x1D1189D5399B24BB40858AEACDb649977b596Cf2 value=6,000,000,000,000,000,000
+nitro-1  | INFO [01-01|10:20:43.990] validated execution                      messageCount=85 globalstate="BlockHash: 0x0b09533d9742bf5172df411d32d9a371f65c213235f038af4d9767b88059b2c1, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 9, PosInBatch: 8" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:20:44.991] validated execution                      messageCount=86 globalstate="BlockHash: 0xe2f19d9be5ea800b315d5301824487a0303eb2fdddaa88aea0dfd481d6946520, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 10, PosInBatch: 0" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | WARN [01-01|10:20:45.587] Served eth_call                          conn=172.18.0.1:56006 reqid=70 duration=2.430575ms err="execution reverted: Invalid proof" errdata="\"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d496e76616c69642070726f6f6600000000000000000000000000000000000000\""
+nitro-1  | INFO [01-01|10:20:45.742] Submitted transaction                    hash=0x7d7754833de9e63b2961347b57f0cbaf621578c17a4c08861d28867f04ab4da6 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=70 recipient=0xC4bb2C8492Ee186F167603F85c0832f792B3EDa6 value=0
+nitro-1  | INFO [01-01|10:20:47.339] Submitted transaction                    hash=0x9c0a2324c0d2b4ee62370e23715a3f8202f81a2d235b33083e5414e44160b678 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=71 recipient=0x65Fb8101B8C8b4237A4F4655757aA782f708B792 value=0
+nitro-1  | INFO [01-01|10:20:49.178] Need to wait 2 blocks before posting next assertion. Current block number: 12454844
+nitro-1  | WARN [01-01|10:20:49.815] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:20:50.725] Submitted transaction                    hash=0x595218c9b86e6ecaa9b997af41c2a230d186f56c8ce3bd488f1c4b8debec209c from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=72 recipient=0x3F37B633AF8D13A0a385C87E84235C4252672eAb value=50,000,000,000,000,000,000
+nitro-1  | WARN [01-01|10:21:00.736] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:21:01.271] Need to wait 1 blocks before posting next assertion. Current block number: 12454845
+nitro-1  | INFO [01-01|10:21:09.139] Latest confirmed assertion               assertionAfterState="&{GlobalState:{BlockHash:0x306d1056667d6a6f2771ea24bd8f98ab9e846f68f7c22313e6a91a4963bb3e88 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:6 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xb99a63b985f59cecd68785891c6dfe30a53bf5888ea0482113bdab29d70c0167}"
+nitro-1  | INFO [01-01|10:21:11.530] Assertion with hash 0x1e3db2c1 needs at least 1 blocks before being confirmable, waiting for 12s
+nitro-1  | WARN [01-01|10:21:11.644] error getting max time variation on L1 bound block; falling back on latest block err="no contract code at given address"
+nitro-1  | INFO [01-01|10:21:12.853] DataPoster sent transaction              nonce=9  hash=e51e8a..bd6cba feeCap=701,680,000 tipCap=50,000,000 blobFeeCap=<nil> gas=272,908
+nitro-1  | INFO [01-01|10:21:12.853] BatchPoster: batch sent                  sequenceNumber=10 from=86 to=95 prevDelayed=20 currentDelayed=21 totalSegments=18 numBlobs=0
+nitro-1  | INFO [01-01|10:21:13.362] Posting assertion for batch we agree with requiredInboxMaxCount=9 validatorName=default-validator
+nitro-1  | INFO [01-01|10:21:14.923] Data poster transactions confirmed       previousNonce=13 newNonce=14 previousL1Block=343,115,081 newL1Block=343,115,323
+nitro-1  | WARN [01-01|10:21:15.376] lack of L1 balance prevents posting transaction with desired fee cap balance=9,773,052,890,788,000 weight=1 maxMempoolWeight=1 balanceForTransaction=9,773,052,890,788,000 gasLimit=187,605 targetMaxCost=11,256,301,068,973,290 nonce=14 softConfNonce=14
+nitro-1  | INFO [01-01|10:21:15.560] DataPoster sent transaction              nonce=14 hash=b8628f..f09057 feeCap=701,680,000 tipCap=50,000,000 blobFeeCap=<nil> gas=187,605
+nitro-1  | INFO [01-01|10:21:16.743] Successfully submitted assertion         validatorName=default-validator requiredInboxMaxCount=9 postedExecutionState="&{GlobalState:{BlockHash:0xa5f5b9c62a588e6bf3b5053018e0700d06ad734682ec56d60a54165e2b928a46 SendRoot:0x0000000000000000000000000000000000000000000000000000000000000000 Batch:9 PosInBatch:0} MachineStatus:1 EndHistoryRoot:0xda5ad8fb49cccbc9b2caa7fbb06452aaee54c7c69ec4aa80710be07f2da4de57}" assertionHash=89f019..f352fb
+nitro-1  | INFO [01-01|10:21:16.744] Sending assertion to confirmation queue  assertionHash=89f019..f352fb addedBy=PostAssertionBasedOnParent
+nitro-1  | INFO [01-01|10:21:17.108] Waiting for more batches to post next assertion reason="chain is catching up to the execution state: required batch not yet in the inbox tracker: batch 10 (target batch count 11)" latestStakedAssertionBatchCount=11 latestStakedAssertionBlockHash=0xa5f5b9c6
+nitro-1  | INFO [01-01|10:21:23.938] Got successful receipt from batch poster transaction txHash=e51e8a..bd6cba blockNumber=343,115,319 blockHash=4b2253..301787
+nitro-1  | INFO [01-01|10:21:24.293] Data poster transactions confirmed       previousNonce=9  newNonce=10 previousL1Block=343,115,314 newL1Block=343,115,357
+nitro-1  | INFO [01-01|10:21:24.576] InboxTracker                             sequencerBatchCount=11 messageCount=95 l1Block=343,115,319 l1Timestamp=2027-01-01T10:20:50+0000
+nitro-1  | INFO [01-01|10:21:24.843] Delayed messages enqueued                msgnum=1 startpos=21
+nitro-1  | INFO [01-01|10:21:25.528] Data poster transactions confirmed       previousNonce=14 newNonce=15 previousL1Block=343,115,323 newL1Block=343,115,363
+nitro-1  | INFO [01-01|10:21:26.171] DataPoster sent transaction              nonce=15 hash=661c7d..443666 feeCap=701,580,000 tipCap=50,000,000 blobFeeCap=<nil> gas=83081
+nitro-1  | INFO [01-01|10:21:27.263] Confirmed assertion by time              assertionHash=1e3db2..27c11e
+nitro-1  | INFO [01-01|10:21:28.013] validated execution                      messageCount=89 globalstate="BlockHash: 0xc6782e69706b8ce67c19fefc5170e2c1c85fb2e02b1a6a9aebad0c2db2bfbe15, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 10, PosInBatch: 3" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:21:29.014] validated execution                      messageCount=95 globalstate="BlockHash: 0x2b581493b17d87f160620cdfa0f9e43af831934fd5326f6b38b16b7b3ac5ea12, SendRoot: 0x0000000000000000000000000000000000000000000000000000000000000000, Batch: 11, PosInBatch: 0" WasmRoots=[0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97]
+nitro-1  | INFO [01-01|10:21:30.205] Submitted transaction                    hash=0x4904ef31d27f61a4ec2e539e4cc417038dde0d8b651e6fcc058003c4639eb2e6 from=0x453fAbBEdf86cc7CC701a077F040c71d7a045b38 nonce=73 recipient=0x0000000000000000000000000000000000000064 value=10,000,000,000,000,000,000

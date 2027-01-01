@@ -1,0 +1,1186 @@
+10:11:08 deployer 0x453fAbBEdf86cc7CC701a077F040c71d7a045b38, 0.147556179631376 ETH on Arbitrum Sepolia
+10:11:09 deploy test LTH: 0x5e84df6c56710f465e24251c8ac0e29b8e75d8622d2bb3465e226b5501aa548c (gas 681267)
+10:11:10 deploy fee token pricer: 0x854da7d64dd110a0e1a24ad42930859652c56886c8878e08a3c9f7d52f8a0ec4 (gas 115773)
+10:11:10 confirm period 10 parent-chain blocks, minimum assertion period 5
+10:11:10 createRollup: chainId 24646515397, stake token 0x980B62Da83eFf3D4576C647993b0c1D7faf17c73
+Approving custom fee token allowance for RollupCreator...
+Tokens approved in https://sepolia.arbiscan.io/tx/0x8fc599c66d5866570a243d3daa22e09a8a78c7f76b13e33d4311eebd3da22032
+Approval transaction hash is 0x8fc599c66d5866570a243d3daa22e09a8a78c7f76b13e33d4311eebd3da22032
+Deploying the Rollup...
+Deployed in https://sepolia.arbiscan.io/tx/0xdc3213238f1c7860c1f7325b0d131eed2a7b6872fcf666ba65231cc689aa3f1c
+Deployment transaction hash is 0xdc3213238f1c7860c1f7325b0d131eed2a7b6872fcf666ba65231cc689aa3f1c
+10:11:16 fund batch poster: 0x7f1c3b76b51333e9c5c59c7a161cc648e7e4ac2cc3b14c87efac47082f652fd2 (gas 21000)
+10:11:18 fund validator: 0x49716cba5e92d6fd816ff4844d39cdf9e9a9f22ef938e314d5da3a449502361a (gas 21000)
+10:11:18 deployed: chainId 24646515397, rollup 0x521507a2F429244c4a4D73923BaDcfd0E406b2F5
+ parent-rpc Pulling 
+ frontend Pulling 
+ blockscout Pulling 
+ caddy Pulling 
+ db Pulling 
+ caddy Warning pull access denied for latheon-caddy, repository does not exist or may require 'docker login': denied: requested access to the resource is denied
+ 95e67d9a68c4 Pulling fs layer 
+ 7d197462993f Pulling fs layer 
+ 94de3baf1e1d Pulling fs layer 
+ 3383318ae9c4 Pulling fs layer 
+ 1e12a0b73871 Pulling fs layer 
+ 1782b809e72d Pulling fs layer 
+ 0f1f6d062cef Pulling fs layer 
+ a7fa6ac99ccd Pulling fs layer 
+ b9658c7bf477 Pulling fs layer 
+ c70626a1460f Pulling fs layer 
+ 216fad743633 Pulling fs layer 
+ 090254e1d214 Pulling fs layer 
+ 1e12a0b73871 Waiting 
+ 2189c7097eed Pulling fs layer 
+ 1782b809e72d Waiting 
+ 0f1f6d062cef Waiting 
+ a7fa6ac99ccd Waiting 
+ b9658c7bf477 Waiting 
+ c70626a1460f Waiting 
+ 216fad743633 Waiting 
+ 090254e1d214 Waiting 
+ 2189c7097eed Waiting 
+ 3383318ae9c4 Waiting 
+ da9db072f522 Pulling fs layer 
+ 2c683692384c Pulling fs layer 
+ e7428cb4ffb3 Pulling fs layer 
+ d9f81725f57f Pulling fs layer 
+ da9db072f522 Waiting 
+ b03056ebff83 Pulling fs layer 
+ 2c683692384c Waiting 
+ e7428cb4ffb3 Waiting 
+ 8e9e3b57a6f8 Pulling fs layer 
+ ab11a86873bb Pulling fs layer 
+ d9f81725f57f Waiting 
+ b03056ebff83 Waiting 
+ ba579299f0ed Pulling fs layer 
+ 8e9e3b57a6f8 Waiting 
+ 4a8c88224bca Pulling fs layer 
+ ab11a86873bb Waiting 
+ d4771702e9bc Pulling fs layer 
+ ba579299f0ed Waiting 
+ c286788b1154 Pulling fs layer 
+ 4a8c88224bca Waiting 
+ 8b563b436ead Pulling fs layer 
+ d4771702e9bc Waiting 
+ 4bc83f3e5dc9 Pulling fs layer 
+ c286788b1154 Waiting 
+ 8b563b436ead Waiting 
+ cf68152c1ed0 Pulling fs layer 
+ 4bc83f3e5dc9 Waiting 
+ aa0f6a2fc9c3 Pulling fs layer 
+ cf68152c1ed0 Waiting 
+ 942029b1f9a6 Pulling fs layer 
+ aa0f6a2fc9c3 Waiting 
+ 87a83fe1fb36 Pulling fs layer 
+ 44e511ce4372 Pulling fs layer 
+ 29cfa4ad1a90 Pulling fs layer 
+ ab20dd0a41f7 Pulling fs layer 
+ c91fd6fe66ea Pulling fs layer 
+ 76ef08183498 Pulling fs layer 
+ e3919e9a688b Pulling fs layer 
+ 62f5606097d4 Pulling fs layer 
+ af0f02fb9d8f Pulling fs layer 
+ 8b70e7652357 Pulling fs layer 
+ befe7d28b4f3 Pulling fs layer 
+ a6932d028e92 Pulling fs layer 
+ 63dbed0f58a3 Pulling fs layer 
+ 593d6f0764e1 Pulling fs layer 
+ 79e0e2fb78cf Pulling fs layer 
+ a64fd0148359 Pulling fs layer 
+ 942029b1f9a6 Waiting 
+ 87a83fe1fb36 Waiting 
+ c91fd6fe66ea Waiting 
+ 44e511ce4372 Waiting 
+ 76ef08183498 Waiting 
+ e3919e9a688b Waiting 
+ af0f02fb9d8f Waiting 
+ 62f5606097d4 Waiting 
+ 29cfa4ad1a90 Waiting 
+ 8b70e7652357 Waiting 
+ befe7d28b4f3 Waiting 
+ 593d6f0764e1 Waiting 
+ a6932d028e92 Waiting 
+ ab20dd0a41f7 Waiting 
+ 63dbed0f58a3 Waiting 
+ 79e0e2fb78cf Waiting 
+ f18232174bc9 Pulling fs layer 
+ b487408ae695 Pulling fs layer 
+ c9e8483cce3b Pulling fs layer 
+ ca74b0cf239b Pulling fs layer 
+ c113fc2c4e57 Pulling fs layer 
+ b2b1abb29fe3 Pulling fs layer 
+ 34b12840e40e Pulling fs layer 
+ d766970fd2f8 Pulling fs layer 
+ 587cce5b87fa Pulling fs layer 
+ 3656c179a843 Pulling fs layer 
+ 535e82574867 Pulling fs layer 
+ f18232174bc9 Waiting 
+ b487408ae695 Waiting 
+ c9e8483cce3b Waiting 
+ ca74b0cf239b Waiting 
+ 587cce5b87fa Waiting 
+ c113fc2c4e57 Waiting 
+ b2b1abb29fe3 Waiting 
+ 3656c179a843 Waiting 
+ 535e82574867 Waiting 
+ 34b12840e40e Waiting 
+ d766970fd2f8 Waiting 
+ a5789fc40e82 Already exists 
+ 990a9c434e5e Already exists 
+ 7d197462993f Downloading [==================================================>]   1.33kB/1.33kB
+ 7d197462993f Verifying Checksum 
+ 7d197462993f Download complete 
+ 39dc083afc39 Already exists 
+ bf7a4185f015 Already exists 
+ 2780920e5dbf Already exists 
+ 7c12895b777b Already exists 
+ 3214acf345c0 Already exists 
+ 94de3baf1e1d Downloading [>                                                  ]  64.94kB/6.443MB
+ 52630fc75a18 Already exists 
+ dd64bf2dd177 Already exists 
+ b839dfae01f6 Already exists 
+ dcaa5a89b0cc Already exists 
+ 069d1e267530 Pulling fs layer 
+ 28bc87bc4f88 Pulling fs layer 
+ 0cfc4fdc24ab Pulling fs layer 
+ 3eb9c5954450 Pulling fs layer 
+ 3e811d8458d8 Pulling fs layer 
+ 0af49b8ea5b8 Pulling fs layer 
+ 069d1e267530 Waiting 
+ 3eb9c5954450 Waiting 
+ 28bc87bc4f88 Waiting 
+ 3e811d8458d8 Waiting 
+ 0cfc4fdc24ab Waiting 
+ 0af49b8ea5b8 Waiting 
+ 95e67d9a68c4 Downloading [>                                                  ]  310.7kB/29.93MB
+ 94de3baf1e1d Verifying Checksum 
+ 94de3baf1e1d Download complete 
+ 95e67d9a68c4 Verifying Checksum 
+ 95e67d9a68c4 Download complete 
+ 95e67d9a68c4 Extracting [>                                                  ]  327.7kB/29.93MB
+ 3383318ae9c4 Downloading [>                                                  ]  15.79kB/1.262MB
+ 3383318ae9c4 Verifying Checksum 
+ 3383318ae9c4 Download complete 
+ 95e67d9a68c4 Extracting [============>                                      ]  7.209MB/29.93MB
+ 1e12a0b73871 Downloading [>                                                  ]  97.71kB/8.208MB
+ 1782b809e72d Downloading [>                                                  ]  15.79kB/1.312MB
+ 1e12a0b73871 Verifying Checksum 
+ 1e12a0b73871 Download complete 
+ 1782b809e72d Verifying Checksum 
+ 1782b809e72d Download complete 
+ 95e67d9a68c4 Extracting [===================>                               ]   11.8MB/29.93MB
+ 0f1f6d062cef Downloading [==================================================>]     116B/116B
+ 0f1f6d062cef Download complete 
+ 95e67d9a68c4 Extracting [=================================>                 ]  19.99MB/29.93MB
+ a7fa6ac99ccd Downloading [==================================================>]  3.142kB/3.142kB
+ a7fa6ac99ccd Verifying Checksum 
+ a7fa6ac99ccd Download complete 
+ b9658c7bf477 Downloading [>                                                  ]  540.7kB/120.3MB
+ c70626a1460f Downloading [================>                                  ]    3.5kB/10.45kB
+ c70626a1460f Downloading [==================================================>]  10.45kB/10.45kB
+ c70626a1460f Verifying Checksum 
+ c70626a1460f Download complete 
+ 95e67d9a68c4 Extracting [===========================================>       ]  26.21MB/29.93MB
+ b9658c7bf477 Downloading [=============>                                     ]  32.32MB/120.3MB
+ 216fad743633 Downloading [==================================================>]     168B/168B
+ 216fad743633 Download complete 
+ 95e67d9a68c4 Extracting [================================================>  ]  28.84MB/29.93MB
+ b9658c7bf477 Downloading [==============================>                    ]  72.17MB/120.3MB
+ 090254e1d214 Downloading [============================>                      ]  3.501kB/6.171kB
+ 090254e1d214 Downloading [==================================================>]  6.171kB/6.171kB
+ 090254e1d214 Verifying Checksum 
+ 090254e1d214 Download complete 
+ b9658c7bf477 Downloading [==============================================>    ]  110.9MB/120.3MB
+ 95e67d9a68c4 Extracting [================================================>  ]  29.16MB/29.93MB
+ b9658c7bf477 Verifying Checksum 
+ b9658c7bf477 Download complete 
+ 2189c7097eed Downloading [==================================================>]     186B/186B
+ 2189c7097eed Verifying Checksum 
+ 2189c7097eed Download complete 
+ 95e67d9a68c4 Extracting [==================================================>]  29.93MB/29.93MB
+ 95e67d9a68c4 Pull complete 
+ 7d197462993f Extracting [==================================================>]   1.33kB/1.33kB
+ 7d197462993f Extracting [==================================================>]   1.33kB/1.33kB
+ e7428cb4ffb3 Downloading [>                                                  ]  14.46kB/1.386MB
+ e7428cb4ffb3 Verifying Checksum 
+ e7428cb4ffb3 Download complete 
+ da9db072f522 Downloading [>                                                  ]   36.9kB/3.624MB
+ 2c683692384c Downloading [>                                                  ]  507.9kB/49.24MB
+ 7d197462993f Pull complete 
+ 94de3baf1e1d Extracting [>                                                  ]  65.54kB/6.443MB
+ da9db072f522 Downloading [===>                                               ]  245.8kB/3.624MB
+ 2c683692384c Downloading [=======>                                           ]   7.55MB/49.24MB
+ 94de3baf1e1d Extracting [==================================================>]  6.443MB/6.443MB
+ 94de3baf1e1d Pull complete 
+ 3383318ae9c4 Extracting [=>                                                 ]  32.77kB/1.262MB
+ da9db072f522 Downloading [==============>                                    ]  1.021MB/3.624MB
+ 3383318ae9c4 Extracting [==================================================>]  1.262MB/1.262MB
+ 3383318ae9c4 Extracting [==================================================>]  1.262MB/1.262MB
+ 3383318ae9c4 Pull complete 
+ 1e12a0b73871 Extracting [>                                                  ]   98.3kB/8.208MB
+ 2c683692384c Downloading [==========>                                        ]  10.58MB/49.24MB
+ d9f81725f57f Downloading [==================================================>]     444B/444B
+ d9f81725f57f Verifying Checksum 
+ d9f81725f57f Download complete 
+ da9db072f522 Downloading [==================================================>]  3.624MB/3.624MB
+ da9db072f522 Verifying Checksum 
+ da9db072f522 Download complete 
+ da9db072f522 Extracting [>                                                  ]  65.54kB/3.624MB
+ 1e12a0b73871 Extracting [=========================>                         ]  4.129MB/8.208MB
+ 2c683692384c Downloading [================>                                  ]   16.1MB/49.24MB
+ da9db072f522 Extracting [==================================================>]  3.624MB/3.624MB
+ da9db072f522 Pull complete 
+ 1e12a0b73871 Extracting [=====================================>             ]  6.193MB/8.208MB
+ 1e12a0b73871 Extracting [==================================================>]  8.208MB/8.208MB
+ 2c683692384c Downloading [=====================>                             ]   21.1MB/49.24MB
+ 1e12a0b73871 Pull complete 
+ 1782b809e72d Extracting [=>                                                 ]  32.77kB/1.312MB
+ 1782b809e72d Extracting [==================================================>]  1.312MB/1.312MB
+ 1782b809e72d Pull complete 
+ 0f1f6d062cef Extracting [==================================================>]     116B/116B
+ 0f1f6d062cef Extracting [==================================================>]     116B/116B
+ 0f1f6d062cef Pull complete 
+ a7fa6ac99ccd Extracting [==================================================>]  3.142kB/3.142kB
+ a7fa6ac99ccd Extracting [==================================================>]  3.142kB/3.142kB
+ a7fa6ac99ccd Pull complete 
+ 8e9e3b57a6f8 Downloading [==================================================>]      92B/92B
+ 8e9e3b57a6f8 Verifying Checksum 
+ 8e9e3b57a6f8 Download complete 
+ 2c683692384c Downloading [============================>                      ]  27.61MB/49.24MB
+ b9658c7bf477 Extracting [>                                                  ]  557.1kB/120.3MB
+ b03056ebff83 Downloading [>                                                  ]  81.92kB/6.656MB
+ 2c683692384c Downloading [================================>                  ]   31.6MB/49.24MB
+ b9658c7bf477 Extracting [===>                                               ]  7.242MB/120.3MB
+ b03056ebff83 Downloading [==================================================>]  6.656MB/6.656MB
+ b03056ebff83 Verifying Checksum 
+ b03056ebff83 Download complete 
+ b9658c7bf477 Extracting [====>                                              ]  11.14MB/120.3MB
+ 2c683692384c Downloading [==========================================>        ]  42.07MB/49.24MB
+ 2c683692384c Verifying Checksum 
+ 2c683692384c Download complete 
+ 2c683692384c Extracting [>                                                  ]  524.3kB/49.24MB
+ ab11a86873bb Downloading [==================================================>]     461B/461B
+ ab11a86873bb Verifying Checksum 
+ ab11a86873bb Download complete 
+ b9658c7bf477 Extracting [======>                                            ]  16.15MB/120.3MB
+ 2c683692384c Extracting [=======>                                           ]   7.34MB/49.24MB
+ b9658c7bf477 Extracting [========>                                          ]  20.61MB/120.3MB
+ ba579299f0ed Downloading [==================================================>]     991B/991B
+ ba579299f0ed Verifying Checksum 
+ ba579299f0ed Download complete 
+ 2c683692384c Extracting [==============>                                    ]  14.68MB/49.24MB
+ b9658c7bf477 Extracting [=========>                                         ]  23.95MB/120.3MB
+ 4a8c88224bca Downloading [==================================================>]     113B/113B
+ 4a8c88224bca Verifying Checksum 
+ 4a8c88224bca Download complete 
+ 2c683692384c Extracting [======================>                            ]  22.02MB/49.24MB
+ d4771702e9bc Downloading [==================================================>]     121B/121B
+ d4771702e9bc Download complete 
+ b9658c7bf477 Extracting [===========>                                       ]  27.85MB/120.3MB
+ 2c683692384c Extracting [==============================>                    ]  29.88MB/49.24MB
+ c286788b1154 Downloading [==================================================>]     976B/976B
+ c286788b1154 Verifying Checksum 
+ c286788b1154 Download complete 
+ b9658c7bf477 Extracting [==============>                                    ]  34.54MB/120.3MB
+ 2c683692384c Extracting [======================================>            ]  38.27MB/49.24MB
+ b9658c7bf477 Extracting [=================>                                 ]  42.34MB/120.3MB
+ 4bc83f3e5dc9 Downloading [========================>                          ]  1.378kB/2.828kB
+ 4bc83f3e5dc9 Downloading [==================================================>]  2.828kB/2.828kB
+ 4bc83f3e5dc9 Verifying Checksum 
+ 4bc83f3e5dc9 Download complete 
+ 2c683692384c Extracting [=============================================>     ]  44.56MB/49.24MB
+ 8b563b436ead Downloading [>                                                  ]  16.38kB/1.519MB
+ b9658c7bf477 Extracting [====================>                              ]  49.58MB/120.3MB
+ 8b563b436ead Verifying Checksum 
+ 8b563b436ead Download complete 
+ cf68152c1ed0 Downloading [===>                                               ]  1.378kB/21.36kB
+ cf68152c1ed0 Downloading [==================================================>]  21.36kB/21.36kB
+ cf68152c1ed0 Download complete 
+ 2c683692384c Extracting [==============================================>    ]  46.14MB/49.24MB
+ b9658c7bf477 Extracting [=======================>                           ]  56.82MB/120.3MB
+ b9658c7bf477 Extracting [=========================>                         ]  61.28MB/120.3MB
+ aa0f6a2fc9c3 Downloading [======>                                            ]  1.378kB/11.3kB
+ aa0f6a2fc9c3 Downloading [==================================================>]   11.3kB/11.3kB
+ aa0f6a2fc9c3 Verifying Checksum 
+ aa0f6a2fc9c3 Download complete 
+ 2c683692384c Extracting [===============================================>   ]  47.19MB/49.24MB
+ b9658c7bf477 Extracting [============================>                      ]  67.96MB/120.3MB
+ 942029b1f9a6 Downloading [======>                                            ]  1.378kB/10.29kB
+ 942029b1f9a6 Downloading [==================================================>]  10.29kB/10.29kB
+ 942029b1f9a6 Verifying Checksum 
+ 942029b1f9a6 Download complete 
+ 87a83fe1fb36 Downloading [==================================================>]     989B/989B
+ 87a83fe1fb36 Verifying Checksum 
+ 87a83fe1fb36 Download complete 
+ b9658c7bf477 Extracting [===============================>                   ]  76.87MB/120.3MB
+ 2c683692384c Extracting [================================================>  ]  47.71MB/49.24MB
+ b9658c7bf477 Extracting [==================================>                ]  84.12MB/120.3MB
+ 44e511ce4372 Downloading [==================================================>]     320B/320B
+ 44e511ce4372 Download complete 
+ 2c683692384c Extracting [=================================================> ]  48.76MB/49.24MB
+ b9658c7bf477 Extracting [======================================>            ]  91.91MB/120.3MB
+ 29cfa4ad1a90 Downloading [==================================================>]     703B/703B
+ 29cfa4ad1a90 Verifying Checksum 
+ 29cfa4ad1a90 Download complete 
+ b9658c7bf477 Extracting [========================================>          ]   98.6MB/120.3MB
+ 2c683692384c Extracting [==================================================>]  49.24MB/49.24MB
+ ab20dd0a41f7 Downloading [============================================>      ]  1.378kB/1.562kB
+ ab20dd0a41f7 Downloading [==================================================>]  1.562kB/1.562kB
+ ab20dd0a41f7 Verifying Checksum 
+ ab20dd0a41f7 Download complete 
+ b9658c7bf477 Extracting [==========================================>        ]  101.9MB/120.3MB
+ c91fd6fe66ea Downloading [==================================================>]  1.171kB/1.171kB
+ c91fd6fe66ea Verifying Checksum 
+ c91fd6fe66ea Download complete 
+ b9658c7bf477 Extracting [============================================>      ]  106.4MB/120.3MB
+ 76ef08183498 Downloading [==================================================>]     470B/470B
+ 76ef08183498 Verifying Checksum 
+ 76ef08183498 Download complete 
+ b9658c7bf477 Extracting [=============================================>     ]  110.3MB/120.3MB
+ e3919e9a688b Downloading [>                                                  ]    213kB/20.45MB
+ b9658c7bf477 Extracting [===============================================>   ]  114.2MB/120.3MB
+ 62f5606097d4 Downloading [>                                                  ]    213kB/20.45MB
+ e3919e9a688b Downloading [================>                                  ]  6.612MB/20.45MB
+ 62f5606097d4 Downloading [================>                                  ]  6.806MB/20.45MB
+ b9658c7bf477 Extracting [================================================>  ]  116.4MB/120.3MB
+ af0f02fb9d8f Downloading [>                                                  ]  16.54kB/1.519MB
+ af0f02fb9d8f Verifying Checksum 
+ af0f02fb9d8f Download complete 
+ e3919e9a688b Downloading [==========================>                        ]  10.65MB/20.45MB
+ e3919e9a688b Downloading [=========================================>         ]  16.99MB/20.45MB
+ 62f5606097d4 Downloading [=========================>                         ]  10.62MB/20.45MB
+ b9658c7bf477 Extracting [=================================================> ]  118.7MB/120.3MB
+ e3919e9a688b Verifying Checksum 
+ e3919e9a688b Download complete 
+ 62f5606097d4 Downloading [==========================>                        ]  11.03MB/20.45MB
+ b9658c7bf477 Extracting [=================================================> ]  119.8MB/120.3MB
+ 8b70e7652357 Downloading [==================================================>]     180B/180B
+ 8b70e7652357 Download complete 
+ b9658c7bf477 Extracting [==================================================>]  120.3MB/120.3MB
+ 62f5606097d4 Downloading [==============================>                    ]  12.51MB/20.45MB
+ 62f5606097d4 Downloading [===========================================>       ]   17.8MB/20.45MB
+ 62f5606097d4 Verifying Checksum 
+ 62f5606097d4 Download complete 
+ 2c683692384c Pull complete 
+ e7428cb4ffb3 Extracting [=>                                                 ]  32.77kB/1.386MB
+ b9658c7bf477 Pull complete 
+ c70626a1460f Extracting [==================================================>]  10.45kB/10.45kB
+ c70626a1460f Extracting [==================================================>]  10.45kB/10.45kB
+ c70626a1460f Pull complete 
+ 216fad743633 Extracting [==================================================>]     168B/168B
+ 216fad743633 Extracting [==================================================>]     168B/168B
+ befe7d28b4f3 Downloading [>                                                  ]  2.756kB/222.9kB
+ 216fad743633 Pull complete 
+ 090254e1d214 Extracting [==================================================>]  6.171kB/6.171kB
+ 090254e1d214 Extracting [==================================================>]  6.171kB/6.171kB
+ e7428cb4ffb3 Extracting [==================================================>]  1.386MB/1.386MB
+ 090254e1d214 Pull complete 
+ befe7d28b4f3 Download complete 
+ 2189c7097eed Extracting [==================================================>]     186B/186B
+ e7428cb4ffb3 Pull complete 
+ a6932d028e92 Downloading [==========================================>        ]  1.378kB/1.633kB
+ a6932d028e92 Downloading [==================================================>]  1.633kB/1.633kB
+ a6932d028e92 Verifying Checksum 
+ a6932d028e92 Download complete 
+ 2189c7097eed Extracting [==================================================>]     186B/186B
+ d9f81725f57f Extracting [==================================================>]     444B/444B
+ d9f81725f57f Extracting [==================================================>]     444B/444B
+ 2189c7097eed Pull complete 
+ d9f81725f57f Pull complete 
+ b03056ebff83 Extracting [>                                                  ]   98.3kB/6.656MB
+ db Pulled 
+ b03056ebff83 Extracting [=======================================>           ]   5.21MB/6.656MB
+ b03056ebff83 Extracting [==================================================>]  6.656MB/6.656MB
+ b03056ebff83 Extracting [==================================================>]  6.656MB/6.656MB
+ b03056ebff83 Pull complete 
+ 8e9e3b57a6f8 Extracting [==================================================>]      92B/92B
+ 8e9e3b57a6f8 Extracting [==================================================>]      92B/92B
+ 8e9e3b57a6f8 Pull complete 
+ ab11a86873bb Extracting [==================================================>]     461B/461B
+ ab11a86873bb Extracting [==================================================>]     461B/461B
+ ab11a86873bb Pull complete 
+ ba579299f0ed Extracting [==================================================>]     991B/991B
+ ba579299f0ed Extracting [==================================================>]     991B/991B
+ ba579299f0ed Pull complete 
+ 4a8c88224bca Extracting [==================================================>]     113B/113B
+ 4a8c88224bca Extracting [==================================================>]     113B/113B
+ 4a8c88224bca Pull complete 
+ d4771702e9bc Extracting [==================================================>]     121B/121B
+ d4771702e9bc Extracting [==================================================>]     121B/121B
+ d4771702e9bc Pull complete 
+ c286788b1154 Extracting [==================================================>]     976B/976B
+ c286788b1154 Extracting [==================================================>]     976B/976B
+ c286788b1154 Pull complete 
+ 8b563b436ead Extracting [=>                                                 ]  32.77kB/1.519MB
+ 63dbed0f58a3 Downloading [==================================================>]     210B/210B
+ 63dbed0f58a3 Download complete 
+ 8b563b436ead Extracting [==================================================>]  1.519MB/1.519MB
+ 8b563b436ead Pull complete 
+ 4bc83f3e5dc9 Extracting [==================================================>]  2.828kB/2.828kB
+ 4bc83f3e5dc9 Extracting [==================================================>]  2.828kB/2.828kB
+ 4bc83f3e5dc9 Pull complete 
+ cf68152c1ed0 Extracting [==================================================>]  21.36kB/21.36kB
+ cf68152c1ed0 Extracting [==================================================>]  21.36kB/21.36kB
+ cf68152c1ed0 Pull complete 
+ aa0f6a2fc9c3 Extracting [==================================================>]   11.3kB/11.3kB
+ aa0f6a2fc9c3 Extracting [==================================================>]   11.3kB/11.3kB
+ aa0f6a2fc9c3 Pull complete 
+ 942029b1f9a6 Extracting [==================================================>]  10.29kB/10.29kB
+ 942029b1f9a6 Extracting [==================================================>]  10.29kB/10.29kB
+ 942029b1f9a6 Pull complete 
+ 87a83fe1fb36 Extracting [==================================================>]     989B/989B
+ 87a83fe1fb36 Extracting [==================================================>]     989B/989B
+ 87a83fe1fb36 Pull complete 
+ 44e511ce4372 Extracting [==================================================>]     320B/320B
+ 44e511ce4372 Extracting [==================================================>]     320B/320B
+ 44e511ce4372 Pull complete 
+ 29cfa4ad1a90 Extracting [==================================================>]     703B/703B
+ 29cfa4ad1a90 Extracting [==================================================>]     703B/703B
+ 29cfa4ad1a90 Pull complete 
+ ab20dd0a41f7 Extracting [==================================================>]  1.562kB/1.562kB
+ ab20dd0a41f7 Extracting [==================================================>]  1.562kB/1.562kB
+ ab20dd0a41f7 Pull complete 
+ c91fd6fe66ea Extracting [==================================================>]  1.171kB/1.171kB
+ c91fd6fe66ea Extracting [==================================================>]  1.171kB/1.171kB
+ c91fd6fe66ea Pull complete 
+ 76ef08183498 Extracting [==================================================>]     470B/470B
+ 76ef08183498 Extracting [==================================================>]     470B/470B
+ 76ef08183498 Pull complete 
+ e3919e9a688b Extracting [>                                                  ]  229.4kB/20.45MB
+ 593d6f0764e1 Downloading [===>                                               ]  1.378kB/18.15kB
+ 593d6f0764e1 Downloading [==================================================>]  18.15kB/18.15kB
+ 593d6f0764e1 Verifying Checksum 
+ 593d6f0764e1 Download complete 
+ 79e0e2fb78cf Downloading [>                                                  ]    518kB/51.65MB
+ e3919e9a688b Extracting [=====================>                             ]  8.946MB/20.45MB
+ 79e0e2fb78cf Downloading [========>                                          ]  8.371MB/51.65MB
+ e3919e9a688b Extracting [======================================>            ]  15.83MB/20.45MB
+ f18232174bc9 Downloading [>                                                  ]   36.9kB/3.642MB
+ 79e0e2fb78cf Downloading [==========>                                        ]  11.01MB/51.65MB
+ a64fd0148359 Downloading [>                                                  ]  147.5kB/14.1MB
+ f18232174bc9 Downloading [====>                                              ]  327.7kB/3.642MB
+ 79e0e2fb78cf Downloading [================>                                  ]  16.78MB/51.65MB
+ e3919e9a688b Extracting [========================================>          ]  16.52MB/20.45MB
+ a64fd0148359 Downloading [===========================>                       ]  7.797MB/14.1MB
+ f18232174bc9 Downloading [==================>                                ]  1.348MB/3.642MB
+ e3919e9a688b Extracting [==========================================>        ]   17.2MB/20.45MB
+ a64fd0148359 Downloading [=====================================>             ]   10.6MB/14.1MB
+ f18232174bc9 Downloading [==================================================>]  3.642MB/3.642MB
+ f18232174bc9 Verifying Checksum 
+ f18232174bc9 Download complete 
+ f18232174bc9 Extracting [>                                                  ]  65.54kB/3.642MB
+ 79e0e2fb78cf Downloading [====================>                              ]   21.5MB/51.65MB
+ a64fd0148359 Verifying Checksum 
+ a64fd0148359 Download complete 
+ e3919e9a688b Extracting [==========================================>        ]  17.43MB/20.45MB
+ f18232174bc9 Extracting [==================================================>]  3.642MB/3.642MB
+ f18232174bc9 Extracting [==================================================>]  3.642MB/3.642MB
+ f18232174bc9 Pull complete 
+ 79e0e2fb78cf Downloading [============================>                      ]  29.36MB/51.65MB
+ e3919e9a688b Extracting [=============================================>     ]  18.58MB/20.45MB
+ e3919e9a688b Extracting [===============================================>   ]   19.5MB/20.45MB
+ b487408ae695 Downloading [>                                                  ]  24.65kB/2.389MB
+ 79e0e2fb78cf Downloading [==============================>                    ]  31.99MB/51.65MB
+ e3919e9a688b Extracting [==================================================>]  20.45MB/20.45MB
+ b487408ae695 Verifying Checksum 
+ b487408ae695 Download complete 
+ b487408ae695 Extracting [>                                                  ]  32.77kB/2.389MB
+ c9e8483cce3b Downloading [>                                                  ]  344.1kB/33.28MB
+ e3919e9a688b Pull complete 
+ 79e0e2fb78cf Downloading [================================>                  ]  33.55MB/51.65MB
+ b487408ae695 Extracting [==================================================>]  2.389MB/2.389MB
+ b487408ae695 Extracting [==================================================>]  2.389MB/2.389MB
+ 62f5606097d4 Extracting [>                                                  ]  229.4kB/20.45MB
+ b487408ae695 Pull complete 
+ c9e8483cce3b Downloading [============>                                      ]  8.225MB/33.28MB
+ 79e0e2fb78cf Downloading [=====================================>             ]  38.76MB/51.65MB
+ 62f5606097d4 Extracting [====================>                              ]  8.258MB/20.45MB
+ c9e8483cce3b Downloading [===============>                                   ]  10.63MB/33.28MB
+ 62f5606097d4 Extracting [======================================>            ]   15.6MB/20.45MB
+ 79e0e2fb78cf Downloading [=========================================>         ]  42.41MB/51.65MB
+ ca74b0cf239b Downloading [>                                                  ]  65.54kB/5.868MB
+ c9e8483cce3b Downloading [=======================>                           ]  15.77MB/33.28MB
+ 79e0e2fb78cf Downloading [===============================================>   ]  48.69MB/51.65MB
+ ca74b0cf239b Downloading [====>                                              ]  544.8kB/5.868MB
+ c9e8483cce3b Downloading [==============================>                    ]  20.58MB/33.28MB
+ 79e0e2fb78cf Download complete 
+ ca74b0cf239b Verifying Checksum 
+ 62f5606097d4 Extracting [========================================>          ]  16.52MB/20.45MB
+ c9e8483cce3b Downloading [===============================>                   ]  21.27MB/33.28MB
+ 62f5606097d4 Extracting [=========================================>         ]  16.97MB/20.45MB
+ c113fc2c4e57 Downloading [==================================================>]      93B/93B
+ c113fc2c4e57 Verifying Checksum 
+ c113fc2c4e57 Download complete 
+ 62f5606097d4 Extracting [==========================================>        ]  17.43MB/20.45MB
+ c9e8483cce3b Downloading [===============================================>   ]  31.51MB/33.28MB
+ c9e8483cce3b Download complete 
+ c9e8483cce3b Extracting [>                                                  ]  360.4kB/33.28MB
+ b2b1abb29fe3 Downloading [>                                                  ]  28.79kB/2.805MB
+ b2b1abb29fe3 Verifying Checksum 
+ b2b1abb29fe3 Download complete 
+ c9e8483cce3b Extracting [========>                                          ]  5.407MB/33.28MB
+ 62f5606097d4 Extracting [=============================================>     ]  18.58MB/20.45MB
+ c9e8483cce3b Extracting [==================>                                ]  12.26MB/33.28MB
+ 62f5606097d4 Extracting [===============================================>   ]  19.27MB/20.45MB
+ d766970fd2f8 Downloading [==================>                                ]  1.378kB/3.682kB
+ d766970fd2f8 Downloading [==================================================>]  3.682kB/3.682kB
+ d766970fd2f8 Verifying Checksum 
+ d766970fd2f8 Download complete 
+ c9e8483cce3b Extracting [===========================>                       ]  18.02MB/33.28MB
+ 34b12840e40e Downloading [>                                                  ]  534.3kB/148MB
+ 62f5606097d4 Extracting [================================================>  ]  19.73MB/20.45MB
+ 62f5606097d4 Extracting [==================================================>]  20.45MB/20.45MB
+ 587cce5b87fa Downloading [==================>                                ]  1.378kB/3.711kB
+ 587cce5b87fa Downloading [==================================================>]  3.711kB/3.711kB
+ 587cce5b87fa Verifying Checksum 
+ 587cce5b87fa Download complete 
+ c9e8483cce3b Extracting [==================================>                ]  23.07MB/33.28MB
+ 34b12840e40e Downloading [==>                                                ]  7.466MB/148MB
+ c9e8483cce3b Extracting [===============================================>   ]  31.36MB/33.28MB
+ c9e8483cce3b Extracting [==================================================>]  33.28MB/33.28MB
+ 34b12840e40e Downloading [===>                                               ]  10.67MB/148MB
+ 62f5606097d4 Pull complete 
+ c9e8483cce3b Pull complete 
+ af0f02fb9d8f Extracting [=>                                                 ]  32.77kB/1.519MB
+ ca74b0cf239b Extracting [>                                                  ]  65.54kB/5.868MB
+ 3656c179a843 Downloading [=====>                                             ]  1.378kB/12.4kB
+ 3656c179a843 Verifying Checksum 
+ 3656c179a843 Download complete 
+ af0f02fb9d8f Extracting [==================================================>]  1.519MB/1.519MB
+ af0f02fb9d8f Pull complete 
+ 8b70e7652357 Extracting [==================================================>]     180B/180B
+ 8b70e7652357 Extracting [==================================================>]     180B/180B
+ 8b70e7652357 Pull complete 
+ befe7d28b4f3 Extracting [=======>                                           ]  32.77kB/222.9kB
+ befe7d28b4f3 Extracting [==================================================>]  222.9kB/222.9kB
+ ca74b0cf239b Extracting [======================================>            ]  4.522MB/5.868MB
+ 535e82574867 Downloading [==================================================>]     131B/131B
+ 535e82574867 Verifying Checksum 
+ 535e82574867 Download complete 
+ 34b12840e40e Downloading [=====>                                             ]  17.12MB/148MB
+ befe7d28b4f3 Extracting [==================================================>]  222.9kB/222.9kB
+ ca74b0cf239b Extracting [==================================================>]  5.868MB/5.868MB
+ befe7d28b4f3 Pull complete 
+ ca74b0cf239b Pull complete 
+ c113fc2c4e57 Extracting [==================================================>]      93B/93B
+ c113fc2c4e57 Extracting [==================================================>]      93B/93B
+ a6932d028e92 Extracting [==================================================>]  1.633kB/1.633kB
+ a6932d028e92 Extracting [==================================================>]  1.633kB/1.633kB
+ c113fc2c4e57 Pull complete 
+ b2b1abb29fe3 Extracting [>                                                  ]  32.77kB/2.805MB
+ a6932d028e92 Pull complete 
+ 63dbed0f58a3 Extracting [==================================================>]     210B/210B
+ 63dbed0f58a3 Extracting [==================================================>]     210B/210B
+ 63dbed0f58a3 Pull complete 
+ 593d6f0764e1 Extracting [==================================================>]  18.15kB/18.15kB
+ 593d6f0764e1 Extracting [==================================================>]  18.15kB/18.15kB
+ 593d6f0764e1 Pull complete 
+ 79e0e2fb78cf Extracting [>                                                  ]  524.3kB/51.65MB
+ b2b1abb29fe3 Extracting [==================================================>]  2.805MB/2.805MB
+ b2b1abb29fe3 Pull complete 
+ 069d1e267530 Downloading [======>                                            ]  16.38kB/131.9kB
+ 069d1e267530 Downloading [==================================================>]  131.9kB/131.9kB
+ 069d1e267530 Verifying Checksum 
+ 069d1e267530 Extracting [============>                                      ]  32.77kB/131.9kB
+ 069d1e267530 Extracting [==================================================>]  131.9kB/131.9kB
+ 34b12840e40e Downloading [=======>                                           ]  21.39MB/148MB
+ 069d1e267530 Pull complete 
+ 79e0e2fb78cf Extracting [===>                                               ]  3.146MB/51.65MB
+ 34b12840e40e Downloading [=========>                                         ]  27.26MB/148MB
+ 28bc87bc4f88 Downloading [>                                                  ]  229.4kB/22.69MB
+ 79e0e2fb78cf Extracting [=====>                                             ]  5.243MB/51.65MB
+ 34b12840e40e Downloading [==========>                                        ]  31.54MB/148MB
+ 28bc87bc4f88 Downloading [=======================>                           ]  10.71MB/22.69MB
+ 0cfc4fdc24ab Downloading [>                                                  ]  229.4kB/22.69MB
+ 34b12840e40e Downloading [============>                                      ]  37.91MB/148MB
+ 28bc87bc4f88 Downloading [==============================================>    ]  21.21MB/22.69MB
+ 28bc87bc4f88 Verifying Checksum 
+ 28bc87bc4f88 Download complete 
+ 0cfc4fdc24ab Downloading [===============>                                   ]  7.193MB/22.69MB
+ 28bc87bc4f88 Extracting [>                                                  ]  229.4kB/22.69MB
+ 28bc87bc4f88 Extracting [===============>                                   ]  7.111MB/22.69MB
+ 34b12840e40e Downloading [==============>                                    ]  42.19MB/148MB
+ 79e0e2fb78cf Extracting [======>                                            ]  6.816MB/51.65MB
+ 0cfc4fdc24ab Downloading [=======================>                           ]  10.65MB/22.69MB
+ 28bc87bc4f88 Extracting [=============================>                     ]   13.3MB/22.69MB
+ 34b12840e40e Downloading [================>                                  ]  48.59MB/148MB
+ 28bc87bc4f88 Extracting [===========================================>       ]  19.73MB/22.69MB
+ 3eb9c5954450 Downloading [==================================================>]     126B/126B
+ 3eb9c5954450 Download complete 
+ 0cfc4fdc24ab Downloading [==============================================>    ]  21.07MB/22.69MB
+ 0cfc4fdc24ab Verifying Checksum 
+ 0cfc4fdc24ab Download complete 
+ 28bc87bc4f88 Extracting [==================================================>]  22.69MB/22.69MB
+ 28bc87bc4f88 Pull complete 
+ 0cfc4fdc24ab Extracting [>                                                  ]  229.4kB/22.69MB
+ 34b12840e40e Downloading [=================>                                 ]  52.85MB/148MB
+ 79e0e2fb78cf Extracting [=======>                                           ]   7.34MB/51.65MB
+ 0cfc4fdc24ab Extracting [===============>                                   ]  7.111MB/22.69MB
+ 34b12840e40e Downloading [====================>                              ]  59.24MB/148MB
+ 79e0e2fb78cf Extracting [=======>                                           ]  7.864MB/51.65MB
+ 0cfc4fdc24ab Extracting [============================>                      ]  13.07MB/22.69MB
+ 3e811d8458d8 Downloading [>                                                  ]  2.756kB/155.1kB
+ 3e811d8458d8 Downloading [==================================================>]  155.1kB/155.1kB
+ 3e811d8458d8 Verifying Checksum 
+ 3e811d8458d8 Download complete 
+ 0cfc4fdc24ab Extracting [=============================================>     ]  20.64MB/22.69MB
+ 34b12840e40e Downloading [=====================>                             ]     63MB/148MB
+ 0cfc4fdc24ab Extracting [==================================================>]  22.69MB/22.69MB
+ 0af49b8ea5b8 Downloading [>                                                  ]  49.15kB/4.804MB
+ 0af49b8ea5b8 Verifying Checksum 
+ 0af49b8ea5b8 Download complete 
+ 79e0e2fb78cf Extracting [========>                                          ]  8.389MB/51.65MB
+ 34b12840e40e Downloading [========================>                          ]  71.55MB/148MB
+ 79e0e2fb78cf Extracting [=================>                                 ]  17.83MB/51.65MB
+ 0cfc4fdc24ab Pull complete 
+ 3eb9c5954450 Extracting [==================================================>]     126B/126B
+ 3eb9c5954450 Extracting [==================================================>]     126B/126B
+ 3eb9c5954450 Pull complete 
+ 3e811d8458d8 Extracting [==========>                                        ]  32.77kB/155.1kB
+ 3e811d8458d8 Extracting [==================================================>]  155.1kB/155.1kB
+ 3e811d8458d8 Pull complete 
+ 0af49b8ea5b8 Extracting [>                                                  ]  65.54kB/4.804MB
+ 34b12840e40e Downloading [========================>                          ]   73.7MB/148MB
+ 79e0e2fb78cf Extracting [======================>                            ]  23.59MB/51.65MB
+ 0af49b8ea5b8 Extracting [==================================================>]  4.804MB/4.804MB
+ 0af49b8ea5b8 Pull complete 
+ parent-rpc Pulled 
+ 34b12840e40e Downloading [===========================>                       ]  80.69MB/148MB
+ 79e0e2fb78cf Extracting [==============================>                    ]  31.98MB/51.65MB
+ 34b12840e40e Downloading [============================>                      ]   83.9MB/148MB
+ 34b12840e40e Downloading [==============================>                    ]  89.75MB/148MB
+ 79e0e2fb78cf Extracting [===============================>                   ]  33.03MB/51.65MB
+ 34b12840e40e Downloading [===============================>                   ]  94.58MB/148MB
+ 79e0e2fb78cf Extracting [================================>                  ]  33.55MB/51.65MB
+ 34b12840e40e Downloading [===================================>               ]  104.2MB/148MB
+ 79e0e2fb78cf Extracting [================================>                  ]  34.08MB/51.65MB
+ 34b12840e40e Downloading [===================================>               ]  105.3MB/148MB
+ 79e0e2fb78cf Extracting [==================================>                ]  35.13MB/51.65MB
+ 34b12840e40e Downloading [=====================================>             ]  111.2MB/148MB
+ 79e0e2fb78cf Extracting [===================================>               ]  36.18MB/51.65MB
+ 34b12840e40e Downloading [======================================>            ]  115.5MB/148MB
+ 34b12840e40e Downloading [=======================================>           ]  117.6MB/148MB
+ 79e0e2fb78cf Extracting [===================================>               ]   36.7MB/51.65MB
+ 34b12840e40e Downloading [=========================================>         ]  121.8MB/148MB
+ 79e0e2fb78cf Extracting [====================================>              ]  37.22MB/51.65MB
+ 34b12840e40e Downloading [==========================================>        ]  126.1MB/148MB
+ 34b12840e40e Downloading [============================================>      ]  131.4MB/148MB
+ 79e0e2fb78cf Extracting [=====================================>             ]  38.27MB/51.65MB
+ 79e0e2fb78cf Extracting [=====================================>             ]   38.8MB/51.65MB
+ 34b12840e40e Downloading [==============================================>    ]  136.8MB/148MB
+ 79e0e2fb78cf Extracting [======================================>            ]  39.32MB/51.65MB
+ 34b12840e40e Downloading [==============================================>    ]  138.4MB/148MB
+ 79e0e2fb78cf Extracting [======================================>            ]  39.85MB/51.65MB
+ 34b12840e40e Downloading [================================================>  ]  144.3MB/148MB
+ 34b12840e40e Downloading [=================================================> ]  146.9MB/148MB
+ 34b12840e40e Verifying Checksum 
+ 34b12840e40e Download complete 
+ 34b12840e40e Extracting [>                                                  ]  557.1kB/148MB
+ 79e0e2fb78cf Extracting [=======================================>           ]  40.37MB/51.65MB
+ 34b12840e40e Extracting [=>                                                 ]  3.342MB/148MB
+ 34b12840e40e Extracting [=>                                                 ]  5.014MB/148MB
+ 79e0e2fb78cf Extracting [=======================================>           ]  40.89MB/51.65MB
+ 34b12840e40e Extracting [==>                                                ]  7.242MB/148MB
+ 34b12840e40e Extracting [===>                                               ]   9.47MB/148MB
+ 79e0e2fb78cf Extracting [========================================>          ]  41.42MB/51.65MB
+ 34b12840e40e Extracting [===>                                               ]  10.58MB/148MB
+ 79e0e2fb78cf Extracting [========================================>          ]  41.94MB/51.65MB
+ 34b12840e40e Extracting [=====>                                             ]  15.04MB/148MB
+ 79e0e2fb78cf Extracting [=========================================>         ]  42.47MB/51.65MB
+ 34b12840e40e Extracting [=======>                                           ]  22.28MB/148MB
+ 79e0e2fb78cf Extracting [============================================>      ]  45.61MB/51.65MB
+ 34b12840e40e Extracting [==========>                                        ]  30.64MB/148MB
+ 34b12840e40e Extracting [============>                                      ]  38.44MB/148MB
+ 79e0e2fb78cf Extracting [=============================================>     ]  47.19MB/51.65MB
+ 34b12840e40e Extracting [===============>                                   ]  46.24MB/148MB
+ 79e0e2fb78cf Extracting [==============================================>    ]  48.23MB/51.65MB
+ 34b12840e40e Extracting [==================>                                ]  54.03MB/148MB
+ 34b12840e40e Extracting [=====================>                             ]  62.95MB/148MB
+ 79e0e2fb78cf Extracting [===============================================>   ]  49.28MB/51.65MB
+ 34b12840e40e Extracting [========================>                          ]  71.86MB/148MB
+ 34b12840e40e Extracting [===========================>                       ]  81.89MB/148MB
+ 79e0e2fb78cf Extracting [================================================>  ]  49.81MB/51.65MB
+ 34b12840e40e Extracting [==============================>                    ]  90.24MB/148MB
+ 34b12840e40e Extracting [=================================>                 ]   98.6MB/148MB
+ 34b12840e40e Extracting [====================================>              ]    107MB/148MB
+ 79e0e2fb78cf Extracting [================================================>  ]  50.33MB/51.65MB
+ 79e0e2fb78cf Extracting [==================================================>]  51.65MB/51.65MB
+ 34b12840e40e Extracting [=======================================>           ]  118.1MB/148MB
+ 34b12840e40e Extracting [=========================================>         ]  122.6MB/148MB
+ 34b12840e40e Extracting [==========================================>        ]  126.5MB/148MB
+ 34b12840e40e Extracting [===========================================>       ]  127.6MB/148MB
+ 34b12840e40e Extracting [===========================================>       ]  128.1MB/148MB
+ 34b12840e40e Extracting [============================================>      ]  130.4MB/148MB
+ 34b12840e40e Extracting [============================================>      ]  132.6MB/148MB
+ 34b12840e40e Extracting [=============================================>     ]  134.3MB/148MB
+ 34b12840e40e Extracting [==============================================>    ]  137.6MB/148MB
+ 34b12840e40e Extracting [==============================================>    ]  138.7MB/148MB
+ 34b12840e40e Extracting [================================================>  ]  143.7MB/148MB
+ 34b12840e40e Extracting [==================================================>]    148MB/148MB
+ 79e0e2fb78cf Pull complete 
+ 34b12840e40e Pull complete 
+ d766970fd2f8 Extracting [==================================================>]  3.682kB/3.682kB
+ d766970fd2f8 Extracting [==================================================>]  3.682kB/3.682kB
+ a64fd0148359 Extracting [>                                                  ]  163.8kB/14.1MB
+ d766970fd2f8 Pull complete 
+ 587cce5b87fa Extracting [==================================================>]  3.711kB/3.711kB
+ 587cce5b87fa Extracting [==================================================>]  3.711kB/3.711kB
+ 587cce5b87fa Pull complete 
+ 3656c179a843 Extracting [==================================================>]   12.4kB/12.4kB
+ 3656c179a843 Extracting [==================================================>]   12.4kB/12.4kB
+ 3656c179a843 Pull complete 
+ 535e82574867 Extracting [==================================================>]     131B/131B
+ 535e82574867 Extracting [==================================================>]     131B/131B
+ 535e82574867 Pull complete 
+ blockscout Pulled 
+ a64fd0148359 Extracting [==========>                                        ]  2.949MB/14.1MB
+ a64fd0148359 Extracting [===========================>                       ]  7.864MB/14.1MB
+ a64fd0148359 Extracting [==============================================>    ]  13.11MB/14.1MB
+ a64fd0148359 Extracting [==================================================>]   14.1MB/14.1MB
+ a64fd0148359 Pull complete 
+ frontend Pulled 
+#1 [internal] load local bake definitions
+#1 reading from stdin 478B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/caddy:2.11.7
+#3 ...
+
+#4 [auth] library/caddy:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/caddy:2.11.7-builder
+#5 DONE 0.8s
+
+#3 [internal] load metadata for docker.io/library/caddy:2.11.7
+#3 DONE 0.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/caddy:2.11.7@sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e
+#7 resolve docker.io/library/caddy:2.11.7@sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e done
+#7 sha256:7c06d09d8244ac3f2b828928ae98e963b8aa14f589c241dfb3dda22f4b561f7f 0B / 2.78MB 0.1s
+#7 sha256:eae0290468fa31ca7860f0f322daa31dbb7a20e958e8fb52d421f803ce600284 0B / 7.50kB 0.1s
+#7 sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e 9.63kB / 9.63kB done
+#7 sha256:04913b1da43339a40ad1ea87827d70a576ac5aa6cf674c6e24fdca675887533a 1.92kB / 1.92kB done
+#7 sha256:3067cc4e02c091399edbd5d65f85a3ff4d511574aecadb47f280c3761e68852e 6.96kB / 6.96kB done
+#7 sha256:5e9b4a97f6395abf54a5c584be133078deb2295e280dd0b9e77638874d07b637 0B / 3.85MB 0.1s
+#7 sha256:7c06d09d8244ac3f2b828928ae98e963b8aa14f589c241dfb3dda22f4b561f7f 2.78MB / 2.78MB 0.2s done
+#7 sha256:eae0290468fa31ca7860f0f322daa31dbb7a20e958e8fb52d421f803ce600284 7.50kB / 7.50kB 0.1s done
+#7 sha256:5e9b4a97f6395abf54a5c584be133078deb2295e280dd0b9e77638874d07b637 3.85MB / 3.85MB 0.1s done
+#7 extracting sha256:5e9b4a97f6395abf54a5c584be133078deb2295e280dd0b9e77638874d07b637
+#7 sha256:45f0829a46db8dfb4f966e36792d8d95c7d26b4226af572a4992b9ec42a14e82 0B / 18.23MB 0.2s
+#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0B / 32B 0.2s
+#7 extracting sha256:5e9b4a97f6395abf54a5c584be133078deb2295e280dd0b9e77638874d07b637 0.1s done
+#7 sha256:45f0829a46db8dfb4f966e36792d8d95c7d26b4226af572a4992b9ec42a14e82 18.23MB / 18.23MB 0.3s done
+#7 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.2s done
+#7 extracting sha256:7c06d09d8244ac3f2b828928ae98e963b8aa14f589c241dfb3dda22f4b561f7f 0.1s done
+#7 extracting sha256:eae0290468fa31ca7860f0f322daa31dbb7a20e958e8fb52d421f803ce600284 done
+#7 extracting sha256:45f0829a46db8dfb4f966e36792d8d95c7d26b4226af572a4992b9ec42a14e82
+#7 extracting sha256:45f0829a46db8dfb4f966e36792d8d95c7d26b4226af572a4992b9ec42a14e82 0.3s done
+#7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#7 DONE 0.7s
+
+#8 [build 1/2] FROM docker.io/library/caddy:2.11.7-builder@sha256:c4cd20eaa0b69112fd5d4f721ffc9671687e1d5d0b155c8620cf7546dbef94c0
+#8 resolve docker.io/library/caddy:2.11.7-builder@sha256:c4cd20eaa0b69112fd5d4f721ffc9671687e1d5d0b155c8620cf7546dbef94c0 done
+#8 sha256:420db7c0f6927c7e8140c666628915fb4a9141282fc5c344716ebf3879fe8f9b 2.69kB / 2.69kB done
+#8 sha256:fcfe02f38379df7922c32f133c4bca78cf62c42b7cd351335f562d067224063b 5.38kB / 5.38kB done
+#8 sha256:c4cd20eaa0b69112fd5d4f721ffc9671687e1d5d0b155c8620cf7546dbef94c0 9.77kB / 9.77kB done
+#8 sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788 3.85MB / 3.85MB 0.3s done
+#8 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.2s done
+#8 extracting sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788 0.1s done
+#8 sha256:c012d78a862fe59ae6789c91f982ea68a882c9c44bbde97013914458dcdd9c4c 244.47kB / 244.47kB 0.3s done
+#8 sha256:82e0bb27ae78502103ed383ed33346f88a83943fb7bd93977850d5890ee8fb3b 71.15MB / 71.15MB 0.5s done
+#8 sha256:c8e3100880d834be60a9562375f4c5018b2cb26d64591bd0060aa3a80b935f43 126B / 126B 0.4s done
+#8 sha256:99e43f36a074c019e33c82e90ad7b199cc4ce4f9cb09ae7ebb97d756fe0d7a51 6.63MB / 6.63MB 0.4s done
+#8 sha256:359eb85c26c1538dcdc3e3675261ba25045a619e508f0996a092747918047c91 2.01MB / 2.01MB 0.4s done
+#8 sha256:03f9ebd1ca982fd85afa19edefa0cde9e7e87089a4c8bd8160bfa420e8be7437 401B / 401B 0.5s done
+#8 extracting sha256:c012d78a862fe59ae6789c91f982ea68a882c9c44bbde97013914458dcdd9c4c 0.0s done
+#8 extracting sha256:82e0bb27ae78502103ed383ed33346f88a83943fb7bd93977850d5890ee8fb3b 0.3s
+#8 extracting sha256:82e0bb27ae78502103ed383ed33346f88a83943fb7bd93977850d5890ee8fb3b 3.7s done
+#8 extracting sha256:c8e3100880d834be60a9562375f4c5018b2cb26d64591bd0060aa3a80b935f43
+#8 extracting sha256:c8e3100880d834be60a9562375f4c5018b2cb26d64591bd0060aa3a80b935f43 done
+#8 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#8 extracting sha256:99e43f36a074c019e33c82e90ad7b199cc4ce4f9cb09ae7ebb97d756fe0d7a51 0.1s done
+#8 extracting sha256:359eb85c26c1538dcdc3e3675261ba25045a619e508f0996a092747918047c91
+#8 extracting sha256:359eb85c26c1538dcdc3e3675261ba25045a619e508f0996a092747918047c91 0.0s done
+#8 extracting sha256:03f9ebd1ca982fd85afa19edefa0cde9e7e87089a4c8bd8160bfa420e8be7437 done
+#8 DONE 5.0s
+
+#9 [build 2/2] RUN xcaddy build --with github.com/mholt/caddy-ratelimit@5625512f24f6f59d6f64fb3aafe5eecff0b286db
+#9 0.107 2027/01/01 10:11:41 [INFO] absolute output file path: /usr/bin/caddy
+#9 0.107 2027/01/01 10:11:41 [INFO] Temporary folder: /tmp/buildenv_2027-01-01-1011.220914714
+#9 0.107 2027/01/01 10:11:41 [INFO] Writing main module: /tmp/buildenv_2027-01-01-1011.220914714/main.go
+#9 0.107 package main
+#9 0.107 
+#9 0.107 import (
+#9 0.107 	_ "time/tzdata"
+#9 0.107 
+#9 0.107 	caddycmd "github.com/caddyserver/caddy/v2/cmd"
+#9 0.107 
+#9 0.107 	// plug in Caddy modules here
+#9 0.107 	_ "github.com/caddyserver/caddy/v2/modules/standard"
+#9 0.107 	_ "github.com/mholt/caddy-ratelimit"
+#9 0.107 )
+#9 0.107 
+#9 0.107 func main() {
+#9 0.107 	caddycmd.Main()
+#9 0.107 }
+#9 0.107 2027/01/01 10:11:41 [INFO] Initializing Go module
+#9 0.107 2027/01/01 10:11:41 [INFO] exec (timeout=0s): /usr/local/go/bin/go mod init caddy 
+#9 0.111 go: creating new go.mod: module caddy
+#9 0.112 go: to add module requirements and sums:
+#9 0.112 	go mod tidy
+#9 0.112 2027/01/01 10:11:41 [INFO] Pinning versions
+#9 0.112 2027/01/01 10:11:41 [INFO] exec (timeout=0s): /usr/local/go/bin/go get -v github.com/caddyserver/caddy/v2@v2.11.7 
+#9 0.171 go: downloading github.com/caddyserver/caddy/v2 v2.11.7
+#9 0.712 go: downloading github.com/caddyserver/certmagic v0.25.6
+#9 0.712 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#9 0.713 go: downloading github.com/google/uuid v1.6.0
+#9 0.713 go: downloading github.com/prometheus/client_golang v1.24.1
+#9 0.781 go: downloading github.com/cespare/xxhash v1.1.0
+#9 0.799 go: downloading github.com/quic-go/quic-go v0.63.0
+#9 0.840 go: downloading go.uber.org/zap v1.28.0
+#9 0.931 go: downloading go.uber.org/zap/exp v0.3.0
+#9 0.952 go: downloading golang.org/x/sys v0.48.0
+#9 0.952 go: downloading golang.org/x/term v0.46.0
+#9 0.994 go: downloading golang.org/x/time v0.16.0
+#9 1.105 go: downloading github.com/caddyserver/zerossl v0.1.6
+#9 1.106 go: downloading github.com/klauspost/cpuid/v2 v2.4.0
+#9 1.150 go: downloading github.com/libdns/libdns v1.1.1
+#9 1.168 go: downloading github.com/mholt/acmez/v3 v3.1.7
+#9 1.181 go: downloading github.com/miekg/dns v1.1.73
+#9 1.201 go: downloading github.com/zeebo/blake3 v0.2.4
+#9 1.222 go: downloading golang.org/x/crypto v0.57.0
+#9 1.222 go: downloading golang.org/x/net v0.59.0
+#9 1.266 go: downloading github.com/beorn7/perks v1.0.1
+#9 1.283 go: downloading github.com/prometheus/client_model v0.6.3
+#9 1.317 go: downloading github.com/prometheus/common v0.71.0
+#9 1.407 go: downloading github.com/prometheus/procfs v0.22.0
+#9 1.407 go: downloading google.golang.org/protobuf v1.36.12
+#9 1.472 go: downloading go.uber.org/multierr v1.11.0
+#9 1.524 go: downloading github.com/quic-go/qpack v0.6.0
+#9 1.672 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#9 1.672 go: downloading golang.org/x/text v0.42.0
+#9 2.678 go: added github.com/beorn7/perks v1.0.1
+#9 2.678 go: added github.com/caddyserver/caddy/v2 v2.11.7
+#9 2.678 go: added github.com/caddyserver/certmagic v0.25.6
+#9 2.678 go: added github.com/caddyserver/zerossl v0.1.6
+#9 2.678 go: added github.com/cespare/xxhash/v2 v2.3.0
+#9 2.678 go: added github.com/google/uuid v1.6.0
+#9 2.678 go: added github.com/klauspost/cpuid/v2 v2.4.0
+#9 2.678 go: added github.com/libdns/libdns v1.1.1
+#9 2.678 go: added github.com/mholt/acmez/v3 v3.1.7
+#9 2.678 go: added github.com/miekg/dns v1.1.73
+#9 2.678 go: added github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#9 2.678 go: added github.com/prometheus/client_golang v1.24.1
+#9 2.678 go: added github.com/prometheus/client_model v0.6.3
+#9 2.678 go: added github.com/prometheus/common v0.71.0
+#9 2.678 go: added github.com/prometheus/procfs v0.22.0
+#9 2.678 go: added github.com/quic-go/qpack v0.6.0
+#9 2.678 go: added github.com/quic-go/quic-go v0.63.0
+#9 2.678 go: added github.com/zeebo/blake3 v0.2.4
+#9 2.678 go: added go.uber.org/multierr v1.11.0
+#9 2.678 go: added go.uber.org/zap v1.28.0
+#9 2.678 go: added go.uber.org/zap/exp v0.3.0
+#9 2.678 go: added golang.org/x/crypto v0.57.0
+#9 2.678 go: added golang.org/x/net v0.59.0
+#9 2.678 go: added golang.org/x/sys v0.48.0
+#9 2.678 go: added golang.org/x/term v0.46.0
+#9 2.678 go: added golang.org/x/text v0.42.0
+#9 2.678 go: added golang.org/x/time v0.16.0
+#9 2.678 go: added google.golang.org/protobuf v1.36.12
+#9 2.680 2027/01/01 10:11:43 [INFO] exec (timeout=0s): /usr/local/go/bin/go get -v github.com/mholt/caddy-ratelimit@5625512f24f6f59d6f64fb3aafe5eecff0b286db github.com/caddyserver/caddy/v2@v2.11.7 
+#9 2.999 go: downloading github.com/mholt/caddy-ratelimit v0.1.1-0.20260612195517-5625512f24f6
+#9 3.089 go: downloading github.com/dustin/go-humanize v1.1.0
+#9 3.090 go: downloading cel.dev/cel-go v0.32.0
+#9 3.250 go: downloading github.com/dunglas/go-urlpattern v1.0.0
+#9 3.250 go: downloading github.com/dunglas/httpsfv v1.1.1
+#9 3.250 go: downloading go.opentelemetry.io/contrib/bridges/prometheus v0.71.0
+#9 3.250 go: downloading github.com/spf13/cobra v1.10.2
+#9 3.304 go: downloading go.opentelemetry.io/contrib/exporters/autoexport v0.71.0
+#9 3.317 go: downloading go.opentelemetry.io/otel/sdk/metric v1.46.0
+#9 3.318 go: downloading go.opentelemetry.io/otel/sdk v1.46.0
+#9 3.319 go: downloading go.opentelemetry.io/otel v1.46.0
+#9 3.382 go: downloading github.com/smallstep/certificates v0.30.2
+#9 3.548 go: downloading github.com/smallstep/truststore v0.13.0
+#9 3.596 go: downloading go.step.sm/crypto v0.91.0
+#9 3.738 go: downloading github.com/cloudflare/circl v1.6.5
+#9 3.742 go: downloading github.com/tailscale/tscert v0.0.0-20251216020129-aea342f6d747
+#9 3.744 go: downloading cel.dev/expr v0.25.3
+#9 3.791 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260921155816-b14227669459
+#9 3.812 go: downloading github.com/antlr4-go/antlr/v4 v4.13.1
+#9 3.859 go: downloading github.com/KimMachineGun/automemlimit v1.0.0
+#9 3.873 go: downloading github.com/aryann/difflib v0.0.0-20210328193216-ff5ff6dc229b
+#9 3.916 go: downloading github.com/spf13/pflag v1.0.10
+#9 3.923 go: downloading go.uber.org/automaxprocs v1.6.0
+#9 3.976 go: downloading golang.org/x/crypto/x509roots/fallback v0.0.0-20260929172509-b39ff6d641ec
+#9 3.981 go: downloading github.com/inconshreveable/mousetrap v1.1.0
+#9 4.030 go: downloading github.com/nlnwa/whatwg-url v0.6.2
+#9 4.086 go: downloading golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba
+#9 4.086 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.22.0
+#9 4.140 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.22.0
+#9 4.182 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.46.0
+#9 4.212 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.46.0
+#9 4.212 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.46.0
+#9 4.216 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.46.0
+#9 4.228 go: downloading go.opentelemetry.io/otel/exporters/prometheus v0.68.0
+#9 4.248 go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.46.0
+#9 4.259 go: downloading go.opentelemetry.io/otel/exporters/stdout/stdoutlog v0.22.0
+#9 4.283 go: downloading go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.46.0
+#9 4.285 go: downloading go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.46.0
+#9 4.285 go: downloading go.opentelemetry.io/otel/sdk/log v0.22.0
+#9 4.303 go: downloading github.com/pkg/errors v0.9.1
+#9 4.318 go: downloading github.com/smallstep/cli-utils v0.12.2
+#9 4.327 go: downloading github.com/smallstep/linkedca v0.26.0
+#9 4.348 go: downloading github.com/smallstep/nosql v0.8.0
+#9 4.380 go: downloading google.golang.org/grpc v1.83.2
+#9 4.401 go: downloading howett.net/plist v1.0.1
+#9 4.403 go: downloading go.opentelemetry.io/otel/metric v1.46.0
+#9 4.455 go: downloading github.com/slackhq/nebula v1.11.2
+#9 4.461 go: downloading go.yaml.in/yaml/v3 v3.0.5
+#9 4.536 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459
+#9 4.574 go: downloading github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58
+#9 4.607 go: downloading github.com/cpuguy83/go-md2man/v2 v2.0.7
+#9 4.619 go: downloading github.com/go-logr/logr v1.4.4
+#9 4.653 go: downloading go.opentelemetry.io/otel/trace v1.46.0
+#9 4.674 go: downloading github.com/bits-and-blooms/bitset v1.25.0
+#9 4.698 go: downloading go.opentelemetry.io/proto/otlp v1.11.0
+#9 4.748 go: downloading github.com/prometheus/otlptranslator v1.0.0
+#9 4.749 go: downloading go.opentelemetry.io/otel/log v0.22.0
+#9 4.749 go: downloading github.com/ccoveille/go-safecast/v2 v2.0.1
+#9 4.760 go: downloading github.com/smallstep/pkcs7 v0.2.3
+#9 4.788 go: downloading github.com/smallstep/scep v0.0.0-20260331191114-261f960a40d1
+#9 4.801 go: downloading github.com/Masterminds/sprig/v3 v3.3.0
+#9 4.817 go: downloading google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2
+#9 4.840 go: downloading github.com/urfave/cli v1.22.17
+#9 4.840 go: downloading github.com/go-jose/go-jose/v3 v3.0.5
+#9 4.900 go: downloading github.com/chzyer/readline v1.5.1
+#9 4.902 go: downloading github.com/manifoldco/promptui v0.9.0
+#9 4.903 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#9 4.903 go: downloading github.com/go-logr/stdr v1.2.2
+#9 4.954 go: downloading filippo.io/edwards25519 v1.2.0
+#9 4.959 go: downloading google.golang.org/api v0.298.0
+#9 4.959 go: downloading github.com/coreos/go-oidc/v3 v3.21.0
+#9 5.009 go: downloading github.com/rs/xid v1.6.0
+#9 5.010 go: downloading github.com/mitchellh/go-ps v1.0.0
+#9 5.011 go: downloading github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55
+#9 5.060 go: downloading github.com/russross/blackfriday/v2 v2.1.0
+#9 5.065 go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+#9 5.079 go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0
+#9 5.124 go: downloading dario.cat/mergo v1.0.2
+#9 5.181 go: downloading github.com/Masterminds/goutils v1.1.1
+#9 5.229 go: downloading github.com/Masterminds/semver/v3 v3.5.0
+#9 5.280 go: downloading github.com/huandu/xstrings v1.6.1
+#9 5.315 go: downloading github.com/mitchellh/copystructure v1.2.0
+#9 5.316 go: downloading github.com/shopspring/decimal v1.4.0
+#9 5.329 go: downloading github.com/spf13/cast v1.10.0
+#9 5.364 go: downloading github.com/dgraph-io/badger v1.6.2
+#9 5.382 go: downloading github.com/dgraph-io/badger/v2 v2.2007.4
+#9 5.440 go: downloading go.etcd.io/bbolt v1.5.0
+#9 5.456 go: downloading github.com/go-sql-driver/mysql v1.10.1
+#9 5.512 go: downloading github.com/jackc/pgx/v5 v5.11.0
+#9 5.514 go: downloading github.com/go-jose/go-jose/v4 v4.1.5
+#9 5.580 go: downloading golang.org/x/oauth2 v0.37.0
+#9 5.635 go: downloading filippo.io/bigmod v0.1.0
+#9 5.638 go: downloading github.com/mitchellh/reflectwalk v1.0.2
+#9 5.641 go: downloading github.com/dgraph-io/ristretto v0.2.0
+#9 5.684 go: downloading github.com/golang/protobuf v1.5.4
+#9 5.715 go: downloading github.com/dgryski/go-farm v0.0.0-20240924180020-3414d57e47da
+#9 5.716 go: downloading github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
+#9 5.753 go: downloading github.com/AndreasBriese/bbloom v0.0.0-20190825152654-46b345b51c96
+#9 5.762 go: downloading github.com/golang/snappy v1.0.0
+#9 5.775 go: downloading github.com/klauspost/compress v1.20.1
+#9 5.797 go: downloading github.com/jackc/pgpassfile v1.0.0
+#9 5.813 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#9 5.842 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#9 5.860 go: downloading github.com/shurcooL/sanitized_anchor_name v1.0.0
+#9 5.892 go: downloading github.com/mattn/go-colorable v0.1.15
+#9 5.906 go: downloading golang.org/x/sync v0.23.0
+#9 5.938 go: downloading github.com/mattn/go-isatty v0.0.24
+#9 8.111 go: downloading github.com/googleapis/gax-go/v2 v2.25.0
+#9 8.167 go: downloading cloud.google.com/go/auth v0.23.3
+#9 8.167 go: downloading cloud.google.com/go/auth/oauth2adapt v0.2.8
+#9 8.247 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.71.0
+#9 8.248 go: downloading cloud.google.com/go/compute/metadata v0.9.1
+#9 8.248 go: downloading github.com/google/s2a-go v0.1.10
+#9 8.249 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.22
+#9 8.303 go: downloading github.com/felixge/httpsnoop v1.1.0
+#9 11.52 go: added github.com/mholt/caddy-ratelimit v0.1.1-0.20260612195517-5625512f24f6
+#9 11.53 2027/01/01 10:11:52 [INFO] exec (timeout=0s): /usr/local/go/bin/go get -v  
+#9 11.56 go: downloading github.com/go-chi/chi/v5 v5.3.2
+#9 11.56 go: downloading github.com/DeRuina/timberjack v1.4.8
+#9 11.57 go: downloading github.com/pires/go-proxyproto v0.15.0
+#9 11.57 go: downloading github.com/BurntSushi/toml v1.6.0
+#9 11.75 go: downloading github.com/alecthomas/chroma/v2 v2.27.0
+#9 11.75 go: downloading github.com/yuin/goldmark v1.8.6
+#9 11.78 go: downloading github.com/yuin/goldmark-highlighting/v2 v2.0.0-20230729083705-37449abec8cc
+#9 11.84 go: downloading gopkg.in/yaml.v3 v3.0.1
+#9 11.84 go: downloading go.opentelemetry.io/contrib/propagators/autoprop v0.71.0
+#9 11.87 go: downloading github.com/fxamacker/cbor/v2 v2.9.4
+#9 11.88 go: downloading github.com/google/go-tpm v0.9.8
+#9 11.90 go: downloading github.com/smallstep/go-attestation v0.4.4-0.20260814222900-a849f4e2cd68
+#9 11.94 go: downloading go.opentelemetry.io/contrib/propagators/aws v1.46.0
+#9 11.98 go: downloading go.opentelemetry.io/contrib/propagators/b3 v1.46.0
+#9 11.99 go: downloading go.opentelemetry.io/contrib/propagators/jaeger v1.46.0
+#9 11.99 go: downloading go.opentelemetry.io/contrib/propagators/ot v1.46.0
+#9 11.99 go: downloading github.com/x448/float16 v0.8.4
+#9 12.02 go: downloading github.com/sirupsen/logrus v1.10.2
+#9 12.03 go: downloading github.com/google/go-tspi v0.3.0
+#9 12.13 go: downloading github.com/dlclark/regexp2/v2 v2.8.0
+#9 12.13 go: downloading github.com/google/certificate-transparency-go v1.3.3
+#9 12.32 go: downloading github.com/dlclark/regexp2 v1.11.5
+#9 13.54 2027/01/01 10:11:54 [INFO] Build environment ready
+#9 13.54 2027/01/01 10:11:54 [INFO] Building Caddy
+#9 13.54 2027/01/01 10:11:54 [INFO] exec (timeout=0s): /usr/local/go/bin/go mod tidy -e 
+#9 13.58 go: downloading github.com/stretchr/testify v1.12.1
+#9 13.58 go: downloading go.uber.org/goleak v1.3.0
+#9 13.58 go: downloading github.com/kylelemons/godebug v1.1.0
+#9 13.75 go: downloading github.com/google/go-cmp v0.7.0
+#9 13.75 go: downloading github.com/quic-go/go-ossfuzz-seeds v0.1.0
+#9 13.75 go: downloading go.uber.org/mock v0.6.0
+#9 13.76 go: downloading go.opentelemetry.io/otel/metric/x v0.68.0
+#9 13.81 go: downloading go.yaml.in/yaml/v2 v2.4.4
+#9 13.82 go: downloading code.pfad.fr/check v1.1.0
+#9 13.82 go: downloading github.com/letsencrypt/pebble/v2 v2.10.1
+#9 13.88 go: downloading github.com/zeebo/assert v1.1.0
+#9 13.89 go: downloading github.com/smallstep/assert v0.0.0-20200723003110-82e2b9b3b262
+#9 13.89 go: downloading github.com/fortytw2/leaktest v1.3.0
+#9 13.89 go: downloading github.com/prashantv/gostub v1.1.0
+#9 13.94 go: downloading go.opentelemetry.io/otel/sdk/log/logtest v0.22.0
+#9 13.94 go: downloading github.com/letsencrypt/challtestsrv v1.4.2
+#9 13.94 go: downloading github.com/alecthomas/assert/v2 v2.11.0
+#9 13.94 go: downloading gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c
+#9 13.97 go: downloading github.com/google/go-tpm-tools v0.4.9
+#9 13.99 go: downloading github.com/peterbourgon/diskv/v3 v3.0.1
+#9 14.00 go: downloading github.com/schollz/jsonstore v1.1.0
+#9 14.00 go: downloading github.com/frankban/quicktest v1.14.6
+#9 14.05 go: downloading github.com/alecthomas/repr v0.5.2
+#9 14.05 go: downloading github.com/aws/aws-sdk-go-v2/config v1.33.4
+#9 14.06 go: downloading github.com/aws/aws-sdk-go-v2/service/kms v1.60.0
+#9 14.11 go: downloading github.com/aws/aws-sdk-go-v2 v1.47.0
+#9 14.19 go: downloading cloud.google.com/go/kms v1.33.0
+#9 14.22 go: downloading github.com/chzyer/test v1.0.0
+#9 14.22 go: downloading github.com/hexops/gotextdiff v1.0.3
+#9 14.27 go: downloading cloud.google.com/go v0.123.0
+#9 14.27 go: downloading github.com/kr/pretty v0.3.1
+#9 14.27 go: downloading github.com/zeebo/pcg v1.0.1
+#9 14.32 go: downloading github.com/google/btree v1.1.3
+#9 14.33 go: downloading github.com/aws/aws-sdk-go-v2/credentials v1.20.4
+#9 14.37 go: downloading github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.0
+#9 14.37 go: downloading github.com/aws/aws-sdk-go-v2/service/signin v1.10.0
+#9 14.37 go: downloading github.com/aws/aws-sdk-go-v2/service/sso v1.38.0
+#9 14.37 go: downloading github.com/aws/aws-sdk-go-v2/service/ssooidc v1.43.0
+#9 14.41 go: downloading github.com/aws/aws-sdk-go-v2/service/sts v1.50.0
+#9 14.42 go: downloading github.com/aws/smithy-go v1.28.1
+#9 14.53 go: downloading github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.3
+#9 14.53 go: downloading github.com/chzyer/logex v1.2.1
+#9 14.53 go: downloading github.com/kr/text v0.2.0
+#9 14.53 go: downloading github.com/rogpeppe/go-internal v1.16.0
+#9 14.55 go: downloading cloud.google.com/go/iam v1.12.0
+#9 14.61 go: downloading cloud.google.com/go/longrunning v1.2.0
+#9 14.64 go: downloading google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d
+#9 14.67 go: downloading github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.3
+#9 14.67 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.3
+#9 14.67 go: downloading github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.19
+#9 14.71 go: downloading github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.3
+#9 14.72 go: downloading gonum.org/v1/gonum v0.17.0
+#9 14.74 go: downloading github.com/OneOfOne/xxhash v1.2.2
+#9 14.76 go: downloading github.com/spaolacci/murmur3 v1.1.0
+#9 15.16 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.70.0
+#9 15.27 2027/01/01 10:11:56 [INFO] exec (timeout=0s): /usr/local/go/bin/go build -o /usr/bin/caddy -ldflags -w -s -trimpath -tags nobadger,nomysql,nopgx 
+#9 75.03 2027/01/01 10:12:56 [INFO] Build complete: ./caddy
+#9 75.03 2027/01/01 10:12:56 [INFO] Skipping cleanup as requested; leaving folder intact: /tmp/buildenv_2027-01-01-1011.220914714
+#9 75.03 2027/01/01 10:12:56 [INFO] Setting capabilities (requires admin privileges): [setcap cap_net_bind_service=+ep ./caddy]
+#9 75.03 
+#9 75.03 ././caddy version
+#9 75.05 v2.11.7 h1:yj0Y4fYZGPkSvibBJ1sTWE33xC0fxztVyXEW5iIdUT4=
+#9 DONE 76.0s
+
+#10 [stage-1 2/2] COPY --from=build /usr/bin/caddy /usr/bin/caddy
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.6s done
+#11 writing image sha256:00d2a0fb4f7a92c9e8626a5bfa61adbaa76f43a7640265ab297f389853da49fd done
+#11 naming to docker.io/library/latheon-caddy:2.11.7-ratelimit done
+#11 DONE 0.6s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ caddy  Built
+ Network latheon-testnet_default  Creating
+ Network latheon-testnet_default  Created
+ Volume "latheon-testnet_caddy-config"  Creating
+ Volume "latheon-testnet_caddy-config"  Created
+ Volume "latheon-testnet_nitro-data"  Creating
+ Volume "latheon-testnet_nitro-data"  Created
+ Volume "latheon-testnet_blockscout-db"  Creating
+ Volume "latheon-testnet_blockscout-db"  Created
+ Volume "latheon-testnet_caddy-data"  Creating
+ Volume "latheon-testnet_caddy-data"  Created
+ Container latheon-testnet-db-1  Creating
+ Container latheon-testnet-parent-rpc-1  Creating
+ Container latheon-testnet-parent-rpc-1  Created
+ Container latheon-testnet-db-1  Created
+ Container latheon-testnet-nitro-1  Creating
+ Container latheon-testnet-nitro-1  Created
+ Container latheon-testnet-relayer-1  Creating
+ Container latheon-testnet-faucet-1  Creating
+ Container latheon-testnet-bot-1  Creating
+ Container latheon-testnet-blockscout-1  Creating
+ Container latheon-testnet-bot-1  Created
+ Container latheon-testnet-faucet-1  Created
+ Container latheon-testnet-blockscout-1  Created
+ Container latheon-testnet-quests-1  Creating
+ Container latheon-testnet-frontend-1  Creating
+ Container latheon-testnet-relayer-1  Created
+ Container latheon-testnet-quests-1  Created
+ Container latheon-testnet-frontend-1  Created
+ Container latheon-testnet-caddy-1  Creating
+ Container latheon-testnet-caddy-1  Created
+ Container latheon-testnet-db-1  Starting
+ Container latheon-testnet-parent-rpc-1  Starting
+ Container latheon-testnet-db-1  Started
+ Container latheon-testnet-parent-rpc-1  Started
+ Container latheon-testnet-nitro-1  Starting
+ Container latheon-testnet-nitro-1  Started
+ Container latheon-testnet-db-1  Waiting
+ Container latheon-testnet-bot-1  Starting
+ Container latheon-testnet-relayer-1  Starting
+ Container latheon-testnet-faucet-1  Starting
+ Container latheon-testnet-faucet-1  Started
+ Container latheon-testnet-bot-1  Started
+ Container latheon-testnet-relayer-1  Started
+ Container latheon-testnet-db-1  Healthy
+ Container latheon-testnet-blockscout-1  Starting
+ Container latheon-testnet-blockscout-1  Started
+ Container latheon-testnet-frontend-1  Starting
+ Container latheon-testnet-quests-1  Starting
+ Container latheon-testnet-quests-1  Started
+ Container latheon-testnet-frontend-1  Started
+ Container latheon-testnet-caddy-1  Starting
+ Container latheon-testnet-caddy-1  Started
+== waiting for the L3 RPC (the node first waits for parent-chain finality of the deployment: up to ~1 hour, once)
+L3 RPC is up
+10:13:21 L3 block 9
+10:13:23 approve inbox for test LTH: 0x0a3ccd8f4f88f3b68364a9793d26d3cebe4b000fc3ffc8a2ca071e269239ea56 (gas 46418)
+10:13:24 depositERC20 into L3: 0xdc57e7dd94902ca98ceeb93a4962404f6dbb2b4f74da3bfae432f772a2a6a95c (gas 118896)
+10:13:34 deposit arrived on L3 after 10s: balance 10000.0000923626 LTH
+Tokens approved in https://sepolia.arbiscan.io/tx/0xec184b1d585add9fd504efb21c58aead816c9ef6dddb7da46f68db71f9a13933
+Deploying the TokenBridge...
+10:14:05 createTokenBridge reported: Transaction with hash "0xaf401ea79e6afd3460e2fc5f9e9ebc1e004134f7493588da17d898c232278d53" could not be found.; looking up the deployment instead
+10:14:26 token bridge: L3 router 0xd112740Cc512725C807c0be1319DCbde2257F985, code present: true
+10:14:33 sequencer inbox batchCount 3
+10:14:33 batchCount 3 (batch poster is posting to Arbitrum Sepolia)
+Done. Public facts: chain/out/chain.json. Keep chain/secret/ private and backed up.
+10:22:03 swept 0.019824954938826 ETH from the batch poster back to the deployer: 0x24f48fbf88eb5f14839c5ab86783cfcfe85ec1c95f9c283bce47caad434f7b4b
+10:22:05 swept 0.009742303232396 ETH from the validator back to the deployer: 0xe63cb7c2043ec5fac13ec5906f4ef057088231cf27f29c89c86b97308d3b7a14
