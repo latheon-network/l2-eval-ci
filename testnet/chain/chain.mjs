@@ -8,6 +8,10 @@
 //   node chain.mjs withdraw withdraw test LTH from the L3 back to Arbitrum Sepolia and execute it there once the
 //                           validator's assertion is confirmed (re-runnable: picks up a pending withdrawal)
 //   node chain.mjs validator show the validator's balance and the rollup's latest confirmed assertion
+//   node chain.mjs upgrade-info     node version, ArbOS version, module root of the rollup, force-inclusion delay; sends nothing
+//   node chain.mjs wasm-root        sets the rollup's module root for ArbOS 61 (consensus-v61), through the chain's UpgradeExecutor
+//   node chain.mjs arbos            ArbOS 51 -> 61 at once. CANNOT BE UNDONE: refuses unless node and module root are ready and CONFIRM=61
+//   node chain.mjs delay            force-inclusion delay of FORCE_DELAY_HOURS (default 12) instead of the SDK's 96 hours
 //   node chain.mjs sweep    return the batch poster's and validator's leftover ETH to the deployer (rehearsal only)
 //
 // Env: DEPLOYER_KEY (funded on Arbitrum Sepolia, never printed), PARENT_RPC (recommended: a dedicated RPC),
@@ -24,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  createPublicClient, createWalletClient, http, parseEther, formatEther, parseAbi, defineChain,
+  createPublicClient, createWalletClient, http, parseEther, formatEther, parseAbi, defineChain, encodeFunctionData,
 } from 'viem';
 import { privateKeyToAccount, generatePrivateKey } from 'viem/accounts';
 import { arbitrumSepolia } from 'viem/chains';
@@ -380,7 +384,51 @@ async function sweep() {
   save(pubPath, pub);
 }
 
+// ---- the upgrade to ArbOS 61 (rehearsed: rehearsal/arbos61/README.md). Order: new node image, wasm-root, arbos, delay.
+const ROOT_V61 = '0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97';   // consensus-v61, from Nitro's Dockerfile and docs.arbitrum.io
+const upAbi = parseAbi(['function wasmModuleRoot() view returns (bytes32)', 'function setWasmModuleRoot(bytes32)', 'function maxTimeVariation() view returns (uint256,uint256,uint256,uint256)',
+  'function setMaxTimeVariation((uint256 delayBlocks,uint256 futureBlocks,uint256 delaySeconds,uint256 futureSeconds))', 'function executeCall(address target, bytes data) payable',
+  'function arbOSVersion() view returns (uint256)', 'function scheduleArbOSUpgrade(uint64 newVersion, uint64 timestamp)']);
+async function upgradeState() {
+  const st = load(statePath, {}), l3 = l3Client(st.chainId); await waitL3(l3);
+  const [client, arbos, root, time] = await Promise.all([l3.request({ method: 'web3_clientVersion' }), l3.readContract({ address: '0x0000000000000000000000000000000000000064', abi: upAbi, functionName: 'arbOSVersion' }),
+    parent.readContract({ address: st.core.rollup, abi: upAbi, functionName: 'wasmModuleRoot' }), parent.readContract({ address: st.core.sequencerInbox, abi: upAbi, functionName: 'maxTimeVariation' })]);
+  const v = /v(\d+)\.(\d+)\.(\d+)/.exec(client) || [], node = (Number(v[1]) * 1e6 + Number(v[2]) * 1e3 + Number(v[3])) || 0;
+  return { st, l3, client, arbos: Number(arbos) - 55, root, time, nodeReady: node >= 3011003 };   // ArbSys counts from 55
+}
+async function upgradeInfo() {
+  const u = await upgradeState();
+  log(`node ${u.client}${u.nodeReady ? '' : ' (ArbOS 61 needs v3.11.3 or newer)'}`); log(`ArbOS ${u.arbos}, block ${await u.l3.getBlockNumber()}`); log(`module root ${u.root}${u.root === ROOT_V61 ? ' (consensus-v61)' : ''}`);
+  log(`force-inclusion delay ${Number(u.time[2]) / 3600} h and ${u.time[0]} parent (L1) blocks, future ${u.time[3]} s and ${u.time[1]} blocks`);
+  const pub = load(pubPath, {}); pub.upgrade = { node: u.client, arbos: u.arbos, moduleRoot: u.root, forceDelayHours: Number(u.time[2]) / 3600 }; save(pubPath, pub);
+}
+/** The rollup contracts belong to the UpgradeExecutor; the deployer may call through it. Tried first without sending. */
+async function executor(label, st, target, functionName, args) {
+  const call = { address: st.core.upgradeExecutor, abi: upAbi, functionName: 'executeCall', args: [target, encodeFunctionData({ abi: upAbi, functionName, args })], account: deployer };
+  await parent.simulateContract(call); return send(label, parentWallet.writeContract(call));
+}
+async function wasmRoot() {
+  const u = await upgradeState(); if (u.root === ROOT_V61) return log('the module root is consensus-v61 already');
+  if (!u.nodeReady) throw new Error(`node ${u.client}: replace the node image first, an older node has no machine for the new root and its validator would stop`);
+  log(`module root now: ${u.root} (the way back: the same call with this value, possible until ArbOS 61)`); const st = u.st; st.moduleRootBefore ??= u.root; save(statePath, st);
+  const pub = load(pubPath, {}), rc = await executor('setWasmModuleRoot', st, st.core.rollup, 'setWasmModuleRoot', [ROOT_V61]); pub.txs = { ...pub.txs, wasmModuleRoot: rc.transactionHash }; save(pubPath, pub); await upgradeInfo();
+}
+async function arbos() {
+  const u = await upgradeState(); if (u.arbos === 61) return log('the chain runs ArbOS 61 already');
+  if (u.arbos !== 51) throw new Error(`the chain runs ArbOS ${u.arbos}; this step was rehearsed from 51 only`); if (!u.nodeReady) throw new Error('replace the node image first'); if (u.root !== ROOT_V61) throw new Error('run wasm-root first: without it the validator cannot confirm a single block after the upgrade');
+  if (process.env.CONFIRM !== '61') throw new Error('an ArbOS upgrade cannot be undone. Everything is ready; run it with CONFIRM=61');
+  const w = createWalletClient({ account: deployer, chain: u.l3.chain, transport: http(L3_RPC) }), hash = await w.writeContract({ address: '0x0000000000000000000000000000000000000070', abi: upAbi, functionName: 'scheduleArbOSUpgrade', args: [61n, 0n] }), rc = await u.l3.waitForTransactionReceipt({ hash });
+  if (rc.status !== 'success') throw new Error('scheduleArbOSUpgrade reverted: ' + hash); await u.l3.waitForTransactionReceipt({ hash: await w.sendTransaction({ to: deployer.address, value: 0n }) });   // the new version starts with the next block
+  const now = await upgradeState(); log(`ArbOS ${now.arbos} since block ${rc.blockNumber + 1n}, ${hash}`); const pub = load(pubPath, {}); pub.arbosUpgrade = { tx: hash, block: Number(rc.blockNumber) }; save(pubPath, pub); if (now.arbos !== 61) process.exitCode = 1; await upgradeInfo();
+}
+async function delay() {
+  const hours = Number(process.env.FORCE_DELAY_HOURS || 12); if (!(hours >= 6 && hours <= 96)) throw new Error('FORCE_DELAY_HOURS must be between 6 and 96');
+  const u = await upgradeState(), seconds = BigInt(hours * 3600), blocks = seconds / 12n;   // block.number on Arbitrum Sepolia is Ethereum Sepolia's, one in 12 s
+  if (u.time[2] === seconds && u.time[0] === blocks) return log(`the delay is ${hours} h already`);
+  const rc = await executor('setMaxTimeVariation', u.st, u.st.core.sequencerInbox, 'setMaxTimeVariation', [{ delayBlocks: blocks, futureBlocks: u.time[1], delaySeconds: seconds, futureSeconds: u.time[3] }]); const pub = load(pubPath, {}); pub.txs = { ...pub.txs, forceDelay: rc.transactionHash }; save(pubPath, pub); await upgradeInfo();
+}
+
 const cmd = process.argv[2];
-const fn = { deploy, fund, bridge, batches, withdraw, validator, sweep }[cmd];
-if (!fn) { console.error('usage: node chain.mjs deploy|fund|bridge|batches|withdraw|validator|sweep'); process.exit(2); }
-fn().then(() => process.exit(process.exitCode || 0)).catch((e) => { console.error(e?.shortMessage || e?.message || e); process.exit(1); });
+const fn = { deploy, fund, bridge, batches, withdraw, validator, sweep, 'upgrade-info': upgradeInfo, 'wasm-root': wasmRoot, arbos, delay }[cmd];
+if (!fn) { console.error('usage: node chain.mjs deploy|fund|bridge|batches|withdraw|validator|upgrade-info|wasm-root|arbos|delay|sweep'); process.exit(2); }
+fn().then(() => process.exit(process.exitCode || 0)).catch((e) => { console.error((process.env.DEBUG_CHAIN && e) || e?.shortMessage || e?.message || e); process.exit(1); });
