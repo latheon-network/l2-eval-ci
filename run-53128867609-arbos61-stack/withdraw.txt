@@ -1,0 +1,11 @@
+11:11:40 validator 0x53e7B2a0bc71820dBB3091AAfbD030348ab31e89: 0.009773164255772 ETH, 0 WETH in the wallet (the bond, once posted, sits in the rollup), allowed by the rollup: true
+11:11:40 rollup 0xA748bbeE894533425880718cb41E8DF5A79ff9aD: confirm period 10 parent-chain blocks, latest confirmed assertion 0x51fc450943799ddfe7ace216e36ce0175efd31135dc43a9f13b98d598d3b224f
+11:11:47 L3 withdrawal of 10 LTH sent: 0x5ba121c8f795fce5a8feb049665199a824f5b6c46bdc5d47107743f0e4ce6100
+11:11:48 waiting for the assertion to be posted and confirmed (0 min since the withdrawal)
+11:12:49 waiting for the assertion to be posted and confirmed (1 min since the withdrawal)
+11:13:51 waiting for the assertion to be posted and confirmed (2 min since the withdrawal)
+11:14:52 waiting for the assertion to be posted and confirmed (3 min since the withdrawal)
+11:15:53 waiting for the assertion to be posted and confirmed (4 min since the withdrawal)
+11:16:57 executed on Arbitrum Sepolia: 0x5644fcf023e3bf5fb2e0e5f9ffaa9bfcd479cf044c88d59eefbf8048d2193597; the deployer received 10 test LTH
+11:17:02 validator 0x53e7B2a0bc71820dBB3091AAfbD030348ab31e89: 0.009704172567448 ETH, 0 WETH in the wallet (the bond, once posted, sits in the rollup), allowed by the rollup: true
+11:17:02 rollup 0xA748bbeE894533425880718cb41E8DF5A79ff9aD: confirm period 10 parent-chain blocks, latest confirmed assertion 0xe8cac825e7447d0c031e0d203cd2d80a345ab7efeeff22cad6700aa10161ce2f

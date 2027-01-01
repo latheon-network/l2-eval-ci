@@ -1,0 +1,6 @@
+Relayer key created in /src/secret/relayer.key (keep it private). Address: 0x17e898644d5566884Dd665d12Aa041C641678B1c
+Sent 50 LTH to the relayer, tx 0xd289404229d6090af37b535ae55c18991ecc73f4aeebab3705c4f5e42aaf074d. Relayer balance: 50.0 LTH
+relayer: {"address":"0x17e898644d5566884Dd665d12Aa041C641678B1c","balance":"50.0","enabled":true,"perIpHour":10,"dailyCap":500,"relayedLast24h":0,"maxNotesPerRequest":16,"failPerIpHour":20,"maxQueue":30,"chainFailsLast24h":0,"fee":"0","minFeeV6":"0.0","v6":true,"v8":true,"contractRecipients":"V8 only","delay":{"enabled":true,"minSeconds":60,"maxSeconds":86400,"waiting":0,"maxWaiting":200},"shopDeposits":{"enabled":true,"perRequest":20,"perIpHour":300,"dailyCap":1000,"waiting":0},"pay":{"enabled":true,"perIpHour":120,"dailyCap":2000,"last24h":0},"guest":{"enabled":false},"yourIp":"172.18.0.1","exempt":false}
+PASS 6 LTH through the relayer to an address that never had a coin   [0x47449bed1464293beabccbd7db1e0e6b8c89194c330553651173ef5f9c086de3]
+PASS the sender on chain is the relayer, not the owner
+PASS nothing is left under the key

@@ -1,0 +1,52 @@
+11:05:35 node nitro/v3.11.2-3599aca/linux-amd64/go1.25.11 (ArbOS 61 needs v3.11.3 or newer)
+11:05:35 ArbOS 51, block 13
+11:05:35 module root 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+11:05:35 the validator proves with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c, the next assertion with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+11:05:35 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+the node answered again after 46 s, image download included
+11:07:24 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+11:07:24 ArbOS 51, block 68
+11:07:24 module root 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+11:07:24 the validator proves with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c, the next assertion with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+11:07:24 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+== module root
+11:07:31 module root now: 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c (the way back: the same call with this value, possible until ArbOS 61)
+11:07:33 setWasmModuleRoot: 0xde4d5f118c1e94417c2cf2d2ad515332791eaeff5af23545d0040fb94ee733f6 (gas 74976)
+11:07:34 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+11:07:34 ArbOS 51, block 68
+11:07:34 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+11:07:34 the validator proves with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c, the next assertion with 0xc2c02df561d4afaf9a1d6785f70098ec3874765c638e3cb6dbe8d3c83333e14c
+11:07:34 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+== too early, must be refused
+the node validates with root c2c02d, not with consensus-v61 (c10cd7). First: ./chain-cmd.sh wait-root, then docker compose restart nitro, then wait a minute
+== two assertions
+11:07:40 two assertions to go
+11:08:21 one more assertion to go: the latest one records consensus-v61 for the next
+11:09:43 ready after 2 min: assertion 0xbfdacb72711e28832b382a1ded3ff27667b0072033b857a658c3907d2fbf4dae was proven with consensus-v61
+11:09:43 now restart the node, so that it takes the new root at once: docker compose restart nitro
+11:09:43 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+11:09:43 ArbOS 51, block 76
+11:09:43 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+11:09:43 the validator proves with consensus-v61, the next assertion with consensus-v61
+11:09:43 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+== restart
+ Container latheon-testnet-nitro-1  Restarting
+ Container latheon-testnet-nitro-1  Started
+nitro-1  | INFO [01-01|11:07:20.974] BlockValidator initialized               current=c2c02d..33e14c pending=c10cd7..29dc97
+nitro-1  | INFO [01-01|11:09:59.691] BlockValidator initialized               current=c10cd7..29dc97 pending=c10cd7..29dc97
+== ArbOS 61
+11:10:12 ArbOS 61 since block 79, 0x2fae7e3029d13165ae5771f5da1c034a7d49ee7bec0156df9c956c77e15307d2
+11:10:13 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+11:10:13 ArbOS 61, block 79
+11:10:13 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+11:10:13 the validator proves with consensus-v61, the next assertion with consensus-v61
+11:10:13 force-inclusion delay 96 h and 28800 parent (L1) blocks, future 3600 s and 300 blocks
+== delay
+11:10:22 setMaxTimeVariation: 0x6b93ce7e620fa80032055453e71ee675ac0c73b75eaa5f8ceca3cf65953b336a (gas 71839)
+11:10:23 node nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+11:10:23 ArbOS 61, block 79
+11:10:23 module root 0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97 (consensus-v61)
+11:10:23 the validator proves with consensus-v61, the next assertion with consensus-v61
+11:10:23 force-inclusion delay 12 h and 3600 parent (L1) blocks, future 3600 s and 300 blocks
+batches sent by this node: 4, then 5
+nitro-1  | INFO [01-01|11:12:33.787] validated execution                      messageCount=99 globalstate="BlockHash: 0x98c53758a8d44ccb4729f0d5a3e69658ffb0bb1d1f09dd99fc069f9574761123, SendRoot: 0xe9
