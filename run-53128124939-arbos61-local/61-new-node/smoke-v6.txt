@@ -1,0 +1,20 @@
+10:56:25 1. Deposit 11 LTH through the router (one transaction, no wrapping, no approve)
+10:56:26    ✔ router deposit 11 LTH (2 notes): gas 1661010 (execution 1661010, parent-chain data 0), fee 0.0000166101 LTH  https://explorer.testnet.latheon.xyz/tx/0x86a8c999335cd2d563efc3372bd73b2559e68ef4b502087cabfcbe563f375b08
+10:56:26    ✔ notes landed in the 10 and 1 pools
+10:56:26    ✔ router holds no LTH after the deposit
+10:56:26 2. withdrawMany with real proofs to a new, empty address, relayer fee 0.1 LTH per note bound into the proofs
+10:56:26    ✔ recipient 0x93eC39EC873E4615C74B52B771fE1eD0D19961E8 starts with 0 LTH
+10:56:28    ✔ the same batch naming another relayer is refused (the fee recipient is in the proofs)
+10:56:29    ✔ withdrawMany 2 notes with fees: gas 625836 (execution 625836, parent-chain data 0), fee 0.00000625836 LTH  https://explorer.testnet.latheon.xyz/tx/0x28321353bf2e66bbe051f03406178c2a4466a60ca848050c23e10e966e06d368
+10:56:29    ✔ the empty address received exactly 10.8 LTH, usable as gas
+10:56:29    ✔ the relayer named in the proofs received exactly 0.2 LTH
+10:56:29 2b. A large router deposit: 999 LTH = 23 notes (gas on the real chain)
+10:56:29    ✔ router deposit 999 LTH (23 notes): gas 16136483 (execution 16136483, parent-chain data 0), fee 0.00016136483 LTH  https://explorer.testnet.latheon.xyz/tx/0x7dc85a1465ff88e2d340dc2886c589a5f0c790eaa5d84be9a77c7174435ab2a5
+10:56:29 3. Invariants and disclosure
+10:56:29    ✔ router holds no LTH
+10:56:29    ✔ pool 100: holds at least denomination × (deposits − withdrawals)
+10:56:29    ✔ pool 50: holds at least denomination × (deposits − withdrawals)
+10:56:29    ✔ pool 10: holds at least denomination × (deposits − withdrawals)
+10:56:29    ✔ pool 1: holds at least denomination × (deposits − withdrawals)
+10:56:30    ✔ disclosure proof for a deposited note verifies on chain
+10:56:30 All checks passed. Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-smoke-v6.json

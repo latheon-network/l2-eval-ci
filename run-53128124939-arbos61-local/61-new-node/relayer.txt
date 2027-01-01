@@ -1,0 +1,7 @@
+Relayer key created in /home/runner/work/l2-eval-ci/l2-eval-ci/out/secret/relayer.key (keep it private). Address: 0xe5E40c737675585572F9e6Bf41f64A05908698E7
+Sent 50 LTH to the relayer, tx 0x31b082a1782ccde43a36cb6a7143cbd5b551f87e3c18945ae3b9a2f047fbf3ab. Relayer balance: 50.0 LTH
+2027-01-01T10:56:59.028Z relayer 0xe5E40c737675585572F9e6Bf41f64A05908698E7 listening; pools 12, routers 3; V8 pools 13, V8 routers 2
+2027-01-01T10:57:03.502Z relayed withdrawMany 0x15545ab84e62f021d44f55dd197cb23225b57aad4fbeb106564b53458d579e79 gas 579522
+PASS 6 LTH through the relayer to an address that never had a coin   [0x15545ab84e62f021d44f55dd197cb23225b57aad4fbeb106564b53458d579e79]
+PASS the sender on chain is the relayer, not the owner
+PASS nothing is left under the key

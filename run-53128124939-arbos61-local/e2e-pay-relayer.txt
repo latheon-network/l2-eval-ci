@@ -1,0 +1,65 @@
+Local Nitro dev chain http://127.0.0.1:8547, chain id 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E
+{"step":"deploy post-quantum verifier","gasUsed":3340188,"gasUsedForL1":0,"l2":3340188,"calldataBytes":15216,"status":"0x1","codeBytes":15202}
+{"step":"deploy WithdrawVerifierV7","gasUsed":411210,"gasUsedForL1":0,"l2":411210,"calldataBytes":1688,"status":"0x1"}
+{"step":"deploy PoseidonT3","gasUsed":3695103,"gasUsedForL1":0,"l2":3695103,"calldataBytes":16917,"status":"0x1"}
+{"step":"deploy hybrid registry","gasUsed":1554586,"gasUsedForL1":0,"l2":1554586,"calldataBytes":6252,"status":"0x1","codeBytes":6118}
+{"step":"deploy hybrid pool 100","gasUsed":5342283,"gasUsedForL1":0,"l2":5342283,"calldataBytes":23856,"status":"0x1","codeBytes":23736}
+{"step":"deploy hybrid pool 50","gasUsed":5342283,"gasUsedForL1":0,"l2":5342283,"calldataBytes":23856,"status":"0x1","codeBytes":23736}
+{"step":"deploy hybrid pool 10","gasUsed":5342267,"gasUsedForL1":0,"l2":5342267,"calldataBytes":23855,"status":"0x1","codeBytes":23736}
+{"step":"deploy hybrid pool 1","gasUsed":5342267,"gasUsedForL1":0,"l2":5342267,"calldataBytes":23855,"status":"0x1","codeBytes":23736}
+{"step":"deploy payment contract","gasUsed":1943900,"gasUsedForL1":0,"l2":1943900,"calldataBytes":8341,"status":"0x1","codeBytes":8226}
+ok   payment contract: four pools
+
+1. order and payment
+  relayer: paid 0xcfbe9f679954051fd0a76d2d1d39176303226a23a1401a1cd96bcfd5bc08b8a6
+{"step":"pay 37 of 50 through the relayer","status":200,"state":"paid","ms":672,"transactions":1,"bodyBytes":121183,"proofMs":2170}
+ok   paid in one transaction
+ok   the shop sees all its notes, the buyer its change
+
+2. refusals
+{"step":"the same order from another wallet","status":422,"ms":46,"transactions":0,"bodyBytes":118619,"proofMs":1754,"error":"This order is already paid."}
+ok   refused, nothing sent
+{"step":"a damaged STARK proof","status":422,"ms":48,"transactions":0,"bodyBytes":121624,"error":"A proof is not valid: invalid proof."}
+ok   a damaged STARK proof is refused, nothing sent  A proof is not valid: invalid proof.
+{"step":"a damaged classic proof","status":422,"ms":14,"transactions":0,"bodyBytes":121624,"error":"A proof is not valid: invalid classic proof."}
+ok   a damaged classic proof is refused, nothing sent  A proof is not valid: invalid classic proof.
+  relayer: paid 0x0117d643f876af76ac10fff00b02dbbe145c8320440a360364126d1636622b34
+{"step":"pay 50 of 50, no change","status":200,"state":"paid","ms":153,"transactions":1,"bodyBytes":121624,"proofMs":1718}
+ok   the undamaged one is paid
+
+3. refund
+  relayer: paid 0x25b6d6e78744451a7ce497c78f8832b46862936e756a4c3d173d9c40911254e8
+{"step":"refund 20, 2 notes in","status":200,"state":"paid","ms":245,"transactions":1,"bodyBytes":242615,"proofMs":3400}
+ok   20 come back from the shop's notes
+
+4. two transactions
+  relayer: paid 0x1dc739970a1710d20377fb54f7d6942a215d57845050986e9a4796766e5f9415
+  relayer: completed 0x124255ba2440454c4170ec5f8fae48a53d6fc8eba299a24646054c98932ab68c
+{"step":"pay 50 into 41 outputs","status":200,"state":"paid","ms":1620,"transactions":2,"bodyBytes":125807,"proofMs":1696}
+ok   41 outputs in two transactions, the contract keeps nothing
+
+5. joining small notes
+ok   the plan joins 14 notes into one of 50  [51,14,[1]]
+  relayer: paid 0x575dcd71ab9c2f699e941f328fc5e3e60d99b1fe5bfbda59e3f670a4422329bb
+{"step":"join 14 notes into one of 50","status":200,"state":"paid","ms":613,"transactions":1,"bodyBytes":1671400,"proofMs":23697}
+{"step":"gas of joining 14 notes","gasUsed":2991068,"gasUsedForL1":0}
+ok   joined in one transaction, the note is in its pool, the contract keeps nothing
+  relayer: paid 0x5f52fc288e73ccf2c33421f8ab6e28d160fdfea3432b5fee52e6807ca4c83d53
+{"step":"pay 50 with the joined note","status":200,"state":"paid","ms":187,"transactions":1,"bodyBytes":120600,"proofMs":1726}
+ok   the joined note can be spent at once
+
+6. a challenge, a restart, settlement
+{"step":"challenge (missing proof)","gasUsed":175129,"gasUsedForL1":0,"l2":175129,"calldataBytes":260,"status":"0x1"}
+ok   anyone finds the proofs at the relayer and they are valid
+  relayer: defend batch 4 of pool 1: 0x1ea1fa0a2af9a13885ddf2c8e4bd54839c809ff7a228272f00becd24e23ac63d
+ok   after a restart the relayer defends the challenged claim  defend
+  relayer: finalize batch 1 of pool 1: 0x9c3f28e3e5e7158f569b191f17b56df1eb9683c7d9721d2acf8ef3e43d239144
+  relayer: finalize batch 2 of pool 1: 0x1f3066a7f93f2d965ef4f796ebac4bf28f091cbdbe9f0cc5fb6473db1a565dc6
+  relayer: finalize batch 3 of pool 1: 0x77ed755a734ce2e0d6b4712881fcd14a444c8e0f1f9820c7e8038f22690432b8
+  relayer: finalize batch 4 of pool 1: 0xfcb8ef30423692d8fd283e6420d6a2be4349a700b3e6084506d71265dafdc6dd
+  relayer: finalize batch 1 of pool 2: 0x2631d23e2a3383445a583ac9a1f51844a6d7232595f3f4554227b8b04e47bf3a
+  relayer: finalize batch 2 of pool 2: 0x5c0193ecd5334db1f93c23e1ccb6867c66fafb74a5c31c30a322c2fe3b9a4a99
+  relayer: finalize batch 1 of pool 3: 0xfb9c2158000c17d1799b85b96fe84603e9ea19be7da17244af91d0db097590b2
+ok   after the window everything fronted is back in the vaults  {"done":["finalize","finalize","finalize","finalize","finalize","finalize","finalize"],"diff":["0","200","60","10"]}
+ok   nothing is left to do, the settled proofs are gone
+16 checks passed, 0 failed

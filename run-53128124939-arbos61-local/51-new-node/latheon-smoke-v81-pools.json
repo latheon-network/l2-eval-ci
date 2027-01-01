@@ -1,0 +1,45 @@
+{
+ "chainId": 60531373273,
+ "started": "2027-01-01T10:55:55.386Z",
+ "steps": {
+  "router deposit 6 LTH (2 notes)": {
+   "tx": "0x7503b5082d3290f215e93dfb09ace5f4e672f8827b3b97630d49e9c8c1310b9f",
+   "block": 101,
+   "gasUsed": "1749199",
+   "gasUsedExecution": "1749199"
+  },
+  "pay router: orderRefOf() equals the reference formula": true,
+  "the same payment with a lower price is refused": true,
+  "QR payment 2 LTH from a 5 note": {
+   "tx": "0x1b28109aa8c3c1fd673b6d3f2ce3f3e5ca029b54dfdb9009946d0f70225250d1",
+   "block": 102,
+   "gasUsed": "2636460",
+   "gasUsedExecution": "2636460"
+  },
+  "the shop received exactly 2 LTH; the pay router holds nothing": true,
+  "withdraw one change note": {
+   "tx": "0x85947a0dc9d95294229ba56d3f4a28bc52307f0cd4cd098311b3daec4130fa5b",
+   "block": 103,
+   "gasUsed": "306054",
+   "gasUsedExecution": "306054"
+  },
+  "the change is real money: 1 LTH withdrawn to an empty address": true,
+  "router deposit 16666 LTH (9 notes)": {
+   "tx": "0x17cbe5fa966e92e9dcd3f1a84663885df05e8857eb3f65643b7282ff56843267",
+   "block": 104,
+   "gasUsed": "7654478",
+   "gasUsedExecution": "7654478"
+  },
+  "withdrawMany would pay all 9 notes": true,
+  "withdrawMany 9 notes": {
+   "tx": "0xcc552d3c0112edc478fe0728d16acf3cc7b5eb15d1c61c8dbf49fea7eb2e6c51",
+   "block": 105,
+   "gasUsed": "2382343",
+   "gasUsedExecution": "2382343"
+  },
+  "all 16666 LTH came back to the deployer": true,
+  "the router holds nothing": true
+ },
+ "big": true,
+ "finished": "2027-01-01T10:56:11.065Z"
+}

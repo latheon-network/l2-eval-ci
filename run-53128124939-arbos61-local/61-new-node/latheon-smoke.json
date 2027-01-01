@@ -1,0 +1,35 @@
+{
+ "chainId": 60531373273,
+ "started": "2027-01-01T10:54:02.024Z",
+ "steps": {
+  "router deposit 11 LTH (2 notes)": {
+   "tx": "0xca675855fe7ed6b8311e802552d5458c703041334ce3f12dd040252cbbe085cf",
+   "block": 11,
+   "gasUsed": "815774",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "815774",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00000815774"
+  },
+  "notes landed in the 10 and 1 pools": true,
+  "router holds no LTH after the deposit": true,
+  "recipient 0xE2D2458d2A191a1D51A18B321E605e91E4bc87b1 starts with 0 LTH": true,
+  "withdrawMany 2 notes": {
+   "tx": "0xa3bd401daa7df85310dfa6f2e992e24f98e64f549764e8e8aac9d400d9c8eb9c",
+   "block": 12,
+   "gasUsed": "554450",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "554450",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.0000055445"
+  },
+  "the empty address received exactly 11 LTH, usable as gas": true,
+  "router holds no LTH": true,
+  "pool 100: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 50: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 10: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 1: holds at least denomination × (deposits − withdrawals)": true,
+  "disclosure proof for a deposited note verifies on chain": true
+ },
+ "finished": "2027-01-01T10:54:04.519Z"
+}
