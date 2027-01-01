@@ -1,0 +1,2 @@
+
+ERROR: run deploy.js first (the network entry and the PoseidonT3 library are needed)

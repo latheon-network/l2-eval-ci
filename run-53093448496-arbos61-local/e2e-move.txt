@@ -1,0 +1,15 @@
+file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38
+        const e = new Error(`${method}: ${j.error.message}`);
+                  ^
+
+Error: eth_sendRawTransaction: intrinsic gas too low
+    at Object.request (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/src/index.js:38:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async send (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-move.mjs:24:68)
+    at async stylus (file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-move.mjs:30:13)
+    at async file:///home/runner/work/l2-eval-ci/l2-eval-ci/Latheon/pq/sdk/test/e2e-move.mjs:34:44 {
+  data: undefined,
+  reason: null
+}
+
+Node.js v22.24.0

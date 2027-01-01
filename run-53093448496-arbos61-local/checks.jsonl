@@ -1,0 +1,44 @@
+{"phase":"51-old-node","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.11.2-3599aca/linux-amd64/go1.25.11, block 0"}
+{"phase":"51-old-node","note":"Stylus version","detail":"2"}
+{"phase":"51-old-node","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"51-old-node","check":"deploy","ok":false,"detail":""}
+{"phase":"51-old-node","check":"deploy-v6","ok":false,"detail":""}
+{"phase":"51-old-node","check":"deploy-v7","ok":false,"detail":""}
+{"phase":"51-old-node","check":"deploy-v8","ok":false,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81","ok":false,"detail":""}
+{"phase":"51-old-node","check":"deploy-v81-pools","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v6","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v7","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v8","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"51-old-node","check":"smoke-v81-pools","ok":false,"detail":""}
+{"phase":"51-new-node","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 2"}
+{"phase":"51-new-node","note":"Stylus version","detail":"2"}
+{"phase":"51-new-node","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"51-new-node","check":"smoke","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v6","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v7","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v8","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"51-new-node","check":"smoke-v81-pools","ok":false,"detail":""}
+{"phase":"way-back","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 2"}
+{"phase":"way-back","note":"Stylus version","detail":"2"}
+{"phase":"way-back","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"way-back","check":"the old node starts again on data the new node has written","ok":true,"detail":""}
+{"phase":"way-back","check":"the chain runs ArbOS 51","ok":true,"detail":"nitro/v3.11.2-3599aca/linux-amd64/go1.25.11, block 2"}
+{"phase":"way-back","note":"Stylus version","detail":"2"}
+{"phase":"way-back","check":"the owner of the chain","ok":true,"detail":""}
+{"phase":"61-new-node","check":"the chain runs ArbOS 61","ok":false,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 2"}
+{"phase":"61-new-node","note":"Stylus version","detail":"2"}
+{"phase":"61-new-node","check":"smoke","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v6","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v7","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v8","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v81","ok":false,"detail":""}
+{"phase":"61-new-node","check":"smoke-v81-pools","ok":false,"detail":""}
+{"phase":"61-restart","check":"the chain runs ArbOS 61","ok":false,"detail":"nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3, block 2"}
+{"phase":"61-restart","note":"Stylus version","detail":"2"}
+{"phase":"v9","check":"e2e-move.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-v9.mjs","ok":false,"detail":"Node.js v22.24.0"}
+{"phase":"v9","check":"e2e-pay-relayer.mjs","ok":false,"detail":"Node.js v22.24.0"}
