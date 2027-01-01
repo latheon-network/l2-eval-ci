@@ -1,0 +1,61 @@
+{
+ "chainId": 60531373273,
+ "started": "2027-01-01T10:04:23.892Z",
+ "steps": {
+  "router deposit 12 LTH (3 notes)": {
+   "tx": "0x794b46b785c50687c6691d906b07b5d347c6976a319ac189242b8193a5ecce88",
+   "block": 41,
+   "gasUsed": "2503884",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "2503884",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00002503884"
+  },
+  "notes landed in the 10 pool and twice in the 1 pool": true,
+  "router holds no LTH after the deposit": true,
+  "the same commitment again into the 1 pool, which holds it, is refused (V8.1, finding I-2)": true,
+  "pool withdraw 1 note": {
+   "tx": "0xf6fd6fbea9840c05472abac120af2c3c09fd9eab1f38f11a8fdf1c72440629b8",
+   "block": 42,
+   "gasUsed": "306066",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "306066",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00000306066"
+  },
+  "the empty address received exactly 1 LTH": true,
+  "recipient 0x9076A8a478c245350A2dD11D9B9F00835b026A9c starts with 0 LTH": true,
+  "the same batch naming another relayer is refused (the fee recipient is in the proofs)": true,
+  "the same batch with one payment reference changed is refused": true,
+  "withdrawMany would pay 2 notes and skip the one already withdrawn": true,
+  "withdrawMany 3 notes (1 skipped) with fees": {
+   "tx": "0x090eb20deb91a56b1cbd558723b200ecf909dc09937b353892fdae8d610874ab",
+   "block": 43,
+   "gasUsed": "630139",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "630139",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00000630139"
+  },
+  "one NoteSkipped event, for the note withdrawn in step 2": true,
+  "the empty address received exactly 10.8 LTH, usable as gas": true,
+  "the relayer named in the proofs received exactly 0.2 LTH": true,
+  "router deposit 999 LTH (23 notes)": {
+   "tx": "0xaf4c5bb3a247977f05aa1bc34fa9bef915c3eeb2e5b7adb06cba0673fff31fdd",
+   "block": 44,
+   "gasUsed": "16766931",
+   "gasUsedForL1": "0",
+   "gasUsedExecution": "16766931",
+   "effectiveGasPrice": "10000000",
+   "feeLTH": "0.00016766931"
+  },
+  "router holds no LTH": true,
+  "pool 100: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 50: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 10: holds at least denomination × (deposits − withdrawals)": true,
+  "pool 1: holds at least denomination × (deposits − withdrawals)": true,
+  "disclose_v2: proof for the deposited 10-LTH note verifies on chain": true,
+  "disclose_link_v2: proof verifies on chain and its nullifier is the one in the 10 pool's Withdrawal event (a receipt)": true
+ },
+ "finished": "2027-01-01T10:04:29.824Z"
+}

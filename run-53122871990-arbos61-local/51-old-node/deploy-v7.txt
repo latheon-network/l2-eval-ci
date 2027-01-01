@@ -1,0 +1,25 @@
+10:04:13 Chain 60531373273, deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, balance 999988.9997584 LTH
+10:04:13 1. Deploy V7
+10:04:13    WithdrawVerifierV5: 0x47Cec0749BD110bc11F9577a70061202b1b6C034  (block 19, gas 430410)
+10:04:13    PoolV7_100: 0x841118047F42754332d0Ad4db8a2893761dD7F5d  (block 20, gas 2420117)
+10:04:13    PoolV7_50: 0xC2C0c3398915A2d2E9C33C186AbFEF3192Ee25E8  (block 21, gas 2420117)
+10:04:14    PoolV7_10: 0x8e1308925a26cb5cF400afb402d67B3523473379  (block 22, gas 2420105)
+10:04:14    PoolV7_1: 0xCe5303b8e8BFCa9d1857976F300fb29928522c6F  (block 23, gas 2420105)
+10:04:14    RouterV7: 0x84401CD7AbBeBB22ACb7aF2beCfd9bE56C30bcf1  (block 24, gas 890090)
+10:04:14 2. Checks
+10:04:14    ✔ pool 100: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:04:14    ✔ pool 50: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:04:14    ✔ pool 10: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:04:14    ✔ pool 1: native coin, verifier, denomination, 20 levels, 100 roots, zeros(20) (Poseidon linked correctly)
+10:04:14    ✔ router: native coin
+10:04:14    ✔ router: pool 0 and denomination 100
+10:04:14    ✔ router: pool 1 and denomination 50
+10:04:14    ✔ router: pool 2 and denomination 10
+10:04:14    ✔ router: pool 3 and denomination 1
+10:04:14    ✔ router: limits 32 notes per deposit, 16 per withdrawMany
+10:04:16    ✔ withdraw verifier V5 accepts a real withdraw_v5 proof (with a relayer and a fee)
+10:04:16    ✔ … and rejects it for another recipient
+10:04:16    ✔ … and rejects it for another relayer
+10:04:16    ✔ … and rejects it for another fee
+10:04:16 3. Public deployment entry (V7 listed first, V5 kept)
+10:04:16 Written /home/runner/work/l2-eval-ci/l2-eval-ci/out/deployed/latheon-deployments.json

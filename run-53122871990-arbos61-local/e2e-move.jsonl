@@ -1,0 +1,20 @@
+{"step":"move 16,666: nine notes into nine empty pools","gasUsed":24135425,"gasUsedForL1":0,"l2":24135425,"calldataBytes":6276,"status":"0x1","notesIn":9,"notesOut":9,"proofMs":6995}
+{"check":"the first move into empty pools fits","ok":true,"detail":"24135425"}
+{"step":"move 16 notes of V8.1 into 16","gasUsed":22101921,"gasUsedForL1":0,"l2":22101921,"calldataBytes":10980,"status":"0x1","notesIn":16,"notesOut":16,"proofMs":11882}
+{"check":"16 notes, the most in one move, fit","ok":true,"detail":"22101921"}
+{"step":"move one note of V8.1","gasUsed":1971232,"gasUsedForL1":0,"l2":1971232,"calldataBytes":900,"status":"0x1","notesIn":1,"notesOut":1,"proofMs":747}
+{"step":"move 4 notes of V8","gasUsed":5622849,"gasUsedForL1":0,"l2":5622849,"calldataBytes":2916,"status":"0x1","notesIn":4,"notesOut":4,"proofMs":2958}
+{"check":"the contract holds nothing","ok":true}
+{"step":"the relayer moves 166 from V8.1","gasUsed":13453571,"gasUsedForL1":0,"l2":13453571,"calldataBytes":3588,"status":"0x1","ms":4739}
+{"check":"166 moved, the old key is empty","ok":true}
+{"step":"the relayer moves 61 from V8","gasUsed":4880000,"gasUsedForL1":0,"l2":4880000,"calldataBytes":2244,"status":"0x1"}
+{"check":"61 from V8 too","ok":true}
+{"check":"the same note again is refused","ok":true}
+{"step":"withdraw 100, one note, paid by the relayer","gasUsed":355765,"gasUsedForL1":0,"l2":355765,"calldataBytes":196,"status":"0x1","ms":1556}
+{"check":"100 at a new address","ok":true}
+{"step":"withdraw 37: 30 from one pool","gasUsed":472196,"gasUsedForL1":0,"l2":472196,"calldataBytes":356,"status":"0x1","ms":10039}
+{"step":"withdraw 37: 5 from one pool","gasUsed":335566,"gasUsedForL1":0,"l2":335566,"calldataBytes":196,"status":"0x1","ms":10039}
+{"step":"withdraw 37: 2 from one pool","gasUsed":391110,"gasUsedForL1":0,"l2":391110,"calldataBytes":260,"status":"0x1","ms":10039}
+{"check":"37 at a new address, with change made first","ok":true}
+{"step":"withdraw one note without a relayer","gasUsed":2502945,"gasUsedForL1":0,"l2":2502945,"calldataBytes":60932,"status":"0x1"}
+{"check":"one note without any relayer","ok":true}
