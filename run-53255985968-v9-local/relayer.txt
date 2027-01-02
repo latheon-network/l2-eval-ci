@@ -1,0 +1,19 @@
+time="2027-01-02T23:54:16Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-02T23:54:16Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+relayer-v9-1  | 05:50:30 waiting: no key yet: ./v9-cmd.sh relayer-init, then restart the service
+relayer-v9-1  | 05:50:30 listening
+relayer-v9-1  | 05:51:09 listening
+relayer-v9-1  | 05:51:09 ready: 0x1429DC18Da2B662276F4Eb115edb3C758c242Ca6
+relayer-v9-1  | 05:51:22 paid 0x96ae5b6abca61a060c4e5add08f451e002b08f981d27fbc32f9858f529120f82
+relayer-v9-1  | 05:51:28 paid 0x6a6ed930853f0ea7e0325daaece5838031a4b9f64a8f84a8b723a39a974af655
+relayer-v9-1  | 05:51:30 paid 0x624a80bb341291fa3057bb3d2b32f2d6597b1c89ddbf940723de0540c8b9b794
+relayer-v9-1  | 05:51:32 withdrawn 0x35288fd7f92fda95cc51b79589b6573089a445f0746f5bf9b3d8f7b3ccdf568f
+relayer-v9-1  | 05:51:38 moved 0x69db99d0ad5e375d13b262f1fac3cb6d528ec30345ad70b98185dfa4c4b38cae
+relayer-v9-1  | 05:51:43 moved 0xd796d57538a58810a61448c71d1298faecd90e681be87b37109d71a284c58cf8
+relayer-v9-1  | 23:54:07 listening
+relayer-v9-1  | 23:54:07 ready: 0x1429DC18Da2B662276F4Eb115edb3C758c242Ca6
+relayer-v9-1  | 23:54:07 finalize batch 1 of pool 4: 0x82a116f7f3547054a8e1cc2497f014b7f7b6cc9eb4ce31818ac79c6c77bde747
+relayer-v9-1  | 23:54:07 finalize batch 1 of pool 5: 0x408cda851bf090b5324f67fc981f56e1664c333fe152b6f6c33c91376f7f763a
+relayer-v9-1  | 23:54:07 finalize batch 2 of pool 5: 0xcd1b899ca6d5cbb716464ee86d46520bfb69d26c99525be0faf01c7fb7b2a235
+relayer-v9-1  | 23:54:08 finalize batch 1 of pool 6: 0xb7dd78e46827d8b6f9e1d0c7068a64bb0afa96316300d9d7970b7b6ebabf0b8d
+relayer-v9-1  | 23:54:08 done: finalize, finalize, finalize, finalize

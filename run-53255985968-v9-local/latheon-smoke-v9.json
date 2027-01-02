@@ -1,0 +1,62 @@
+{
+ "time": "2027-01-02T05:51:44.068Z",
+ "commit": "021358771303ccce1c1218dde7749551ced70be2",
+ "chainId": 60531373273,
+ "relayer": "0x1429dc18da2b662276f4eb115edb3c758c242ca6",
+ "steps": {
+  "the relayer serves these contracts": true,
+  "deposit of 161 (4 notes) (transaction)": {
+   "hash": "0x92fdcedd8ce9664bd871b81340504322419f61fec16076ea55fa26d4c7bb3d5a",
+   "l2": 5488297,
+   "l1": 17353600,
+   "feeLTH": "0.0022841897"
+  },
+  "161 deposited, found in four notes": true,
+  "payment of 37 (transaction)": {
+   "hash": "0x96ae5b6abca61a060c4e5add08f451e002b08f981d27fbc32f9858f529120f82",
+   "l2": 11313560,
+   "l1": 28750400,
+   "feeLTH": "0.004006396",
+   "ms": 4596
+  },
+  "the shop sees 37, the buyer has 124": true,
+  "the same order cannot be paid again": true,
+  "the buyer proves the payment to one checker": true,
+  "refund of 17 (transaction)": {
+   "hash": "0x6a6ed930853f0ea7e0325daaece5838031a4b9f64a8f84a8b723a39a974af655",
+   "l2": 8388878,
+   "l1": 23963200,
+   "feeLTH": "0.0032352078"
+  },
+  "17 came back": true,
+  "withdrawal of 50 through the relayer (transaction)": {
+   "hash": "0x35288fd7f92fda95cc51b79589b6573089a445f0746f5bf9b3d8f7b3ccdf568f",
+   "l2": 326377,
+   "l1": 8540800,
+   "feeLTH": "0.0008867177"
+  },
+  "50 at an address that never had a coin": true,
+  "withdrawal without the relayer (transaction)": {
+   "hash": "0x70b2638ea3716fa4692365cee4f7cb9b318b4399168bd2378c21f9c7b62c17e8",
+   "l2": 2482762,
+   "l1": 1629252800,
+   "feeLTH": "0.1631735562"
+  },
+  "50 without any relayer": true,
+  "16 moved from V8.1 (transaction)": {
+   "hash": "0x69db99d0ad5e375d13b262f1fac3cb6d528ec30345ad70b98185dfa4c4b38cae",
+   "l2": 4995166,
+   "l1": 40881600,
+   "feeLTH": "0.0045876766"
+  },
+  "16 moved from V8.1, the old key is empty": true,
+  "11 moved from V8 (transaction)": {
+   "hash": "0xd796d57538a58810a61448c71d1298faecd90e681be87b37109d71a284c58cf8",
+   "l2": 3483927,
+   "l1": 30491200,
+   "feeLTH": "0.0033975127"
+  },
+  "11 moved from V8, the old key is empty": true,
+  "no contract keeps a coin": true
+ }
+}
