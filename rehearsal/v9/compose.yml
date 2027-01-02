@@ -1,0 +1,6 @@
+# Only for the rehearsal: the node is not a service here but runs on the host, and nothing behind the proxy is needed except V9's relayer.
+services:
+  relayer-v9:
+    extra_hosts: ["nitro:host-gateway"]
+  caddy:
+    extra_hosts: ["nitro:host-gateway"]

@@ -1,0 +1,58 @@
+name: V9 installation, rehearsal on a local chain
+
+# Free, no secrets, no public network: the files of testnet/v9/vendor are rebuilt from Latheon at the commit they name, then V9 is installed on a
+# throw-away chain of the runner with the server's own commands (rehearsal/v9/run.sh). Results go to the results branch.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['testnet/v9/**', '!testnet/v9/README.md', 'testnet/v9-cmd.sh', 'testnet/docker-compose.yml', 'testnet/Caddyfile', 'rehearsal/v9/**', '.github/workflows/v9-rehearsal.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  v9:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - id: from
+        run: echo "ref=$(node -p 'require("./testnet/v9/vendor/manifest.json").commit')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: latheon-network/Latheon
+          ref: ${{ steps.from.outputs.ref }}
+          path: Latheon
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The programs are what the source gives
+        id: vendor
+        run: |
+          rustup toolchain install 1.97.0 --profile minimal --target wasm32-unknown-unknown && rustup default 1.97.0
+          (cd Latheon/pq/pool && sh tools/build.sh)
+          (cd Latheon/pq/latheon-pq && RUSTFLAGS="-C target-feature=+simd128" cargo build --quiet --release --lib --target wasm32-unknown-unknown)
+          for d in Latheon/test/native-v8 testnet/v9; do (cd $d && npm ci --no-audit --no-fund > /dev/null 2>&1) || { echo "::error::npm ci failed in $d"; exit 1; }; done
+          mkdir -p out; export LATHEON_REPO=$PWD/Latheon
+          if node testnet/v9/build.mjs --check; then echo same=yes >> "$GITHUB_OUTPUT"; else echo same=no >> "$GITHUB_OUTPUT"; node testnet/v9/build.mjs; cp -r testnet/v9/vendor out/vendor; fi
+      - name: Rehearsal
+        env:
+          OUT: ${{ github.workspace }}/out
+        run: |
+          sudo systemctl stop systemd-timesyncd chrony 2>/dev/null || true   # the script moves the clock once, by 18 hours
+          sudo -E env PATH="$PATH" OUT="$OUT" rehearsal/v9/run.sh
+      - name: Save the results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$(id -u)" out || true; rm -rf out/cfg; grep -v '^TRACE\|^DEBUG' out/node.log 2>/dev/null | tail -300 > out/node-tail.log || true; rm -f out/node.log
+          git clone -q --depth 1 --branch results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res && cd res
+          git config user.name latheon-network; git config user.email latheon.protocol@gmail.com
+          D="run-${{ github.run_id }}-v9-local"; mkdir -p "$D" && cp -r ../out/. "$D/" && git add "$D" && git commit -qm "V9 installation on a local chain, run ${{ github.run_id }}" && git push -q origin results
+      - name: vendor/ must be reproducible
+        if: always() && steps.vendor.outputs.same != 'yes'
+        run: echo "::error::testnet/v9/vendor is not what its commit gives; the files built here are in the results branch"; exit 1

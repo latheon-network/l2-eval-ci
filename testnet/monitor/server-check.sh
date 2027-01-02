@@ -34,6 +34,15 @@ for s in nitro parent-rpc; do
   if printf '%s\n' "$running" | grep -qx "$s"; then ok "$s running"; else bad "контейнер $s не запущен (docker compose ps)"; fi
 done
 
+# V9's relayer must look at its payments every minute: a challenge that nobody answers for 18 hours costs its stake
+if [ -f v9/out/latheon-deployments-v9.json ]; then
+  ago=$(docker compose exec -T relayer-v9 node -e 'fetch("http://127.0.0.1:8091/relay9/api/status").then((r) => r.json()).then((s) => console.log(s.enabled ? s.settledSecondsAgo : -1)).catch(() => {})' 2>/dev/null | tr -dc '0-9-')
+  if [ -z "$ago" ]; then bad "релейер V9 не отвечает (docker compose logs --since 30m relayer-v9)"
+  elif [ "$ago" -lt 0 ]; then bad "релейер V9 не готов или у него кончились LTH на газ (./v9-cmd.sh relayer-status)"
+  elif [ "$ago" -gt 1800 ]; then bad "релейер V9 не проверял свои выплаты уже $((ago / 60)) мин (docker compose logs --since 1h relayer-v9)"
+  else ok "V9's relayer looked at its payments ${ago}s ago"; fi
+fi
+
 # 2. proxy and parent-chain head
 ts=$(rpc "$PROXY" eth_getBlockByNumber '["latest",false]' | jq -r '.result.timestamp // empty' 2>/dev/null)
 if [ -z "$ts" ]; then

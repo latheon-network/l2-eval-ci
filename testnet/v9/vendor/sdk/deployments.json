@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "generated": "2026-12-29",
+  "networks": {
+    "latheon-testnet": {
+      "name": "Latheon Testnet",
+      "chainId": 60531373273,
+      "chainIdHex": "0xe17f374d9",
+      "rpcUrl": "https://rpc.testnet.latheon.xyz",
+      "explorerUrl": "https://explorer.testnet.latheon.xyz",
+      "blockscoutApi": "https://explorer.testnet.latheon.xyz/api/v2",
+      "relayer": "https://explorer.testnet.latheon.xyz/relay/api",
+      "nativeCurrency": {
+        "name": "LTH (test)",
+        "symbol": "LTH",
+        "decimals": 18
+      },
+      "parentChain": "Arbitrum Sepolia (421614)",
+      "v5Verifier": "0x67451b65BD9F0d1486A736927f8ef29d6BE72062",
+      "discloseVerifier": "0xB86360CBDE78664bb1674c367391E9d79c37F294",
+      "poseidonDeployedThisRelease": [
+        "0x8caC8633D6399cDe24d58e1c42cfc55ab00830CF"
+      ],
+      "tokens": {
+        "LTH": {
+          "address": "0x0000000000000000000000000000000000000000",
+          "decimals": 18,
+          "native": true,
+          "faucetPage": "https://explorer.testnet.latheon.xyz/faucet",
+          "note": "The chain's gas coin. Pools and router take it as msg.value and pay it out directly: no wrapping, no approve."
+        }
+      },
+      "bridge": {
+        "parentName": "Arbitrum Sepolia",
+        "parentChainId": 421614,
+        "parentRpcUrl": "https://sepolia-rollup.arbitrum.io/rpc",
+        "parentExplorerUrl": "https://sepolia.arbiscan.io",
+        "token": "0xcB44A83A9AD6dE27af7936A4fEbBEDb25c58db02",
+        "inbox": "0x3F306353543EB48F419C8F8a19BfAd9fcB86aB17",
+        "rollup": "0xdDcA9a000d2DE69D6C11050B9e8fe90B5e02Bd89",
+        "bridge": "0x4D1FdE71BAd635148727694FEa04f24CAf881990",
+        "outbox": "0x61615B1b8493df67846C6BF17ab2EC4Fcb1775f7",
+        "page": "https://latheon.xyz/bridge/",
+        "note": "Deposit: ERC20Inbox.depositERC20 on the parent chain (after approve). Withdrawal: ArbSys.withdrawEth on this chain, then Outbox.executeTransaction on the parent once confirmed (about two hours at low traffic; the page reads the outbox from rollup.outbox())."
+      },
+      "v6Verifier": "0x49694EF1977b4A201b378740557f2aa41BDC3857",
+      "v7Verifier": "0xD63EFf571f9c89C31E8cAe966f3f2cEd105d6b51",
+      "v8Verifier": "0xa31fc230f5017663C5A86B4D637f9247A3313A93",
+      "v8DiscloseVerifier": "0xc111fF19d94490957638d677bC69F02DbA9683C6",
+      "v8DiscloseLinkVerifier": "0xD56e01bB35bDCeFD7A8BE65158b2fEd500aab805",
+      "v8Guardian": "0x1719434AE21D573e650D36B6eb81609867235fD7",
+      "v81Verifier": "0xAaE2C4734AE248Ef9d0b2E33Ae73cE235BeC3Bb5",
+      "v81DiscloseLinkVerifier": "0x3576680B674D337694e7AbCC7690c73010B56bA6"
+    },
+    "ethereum-sepolia": {
+      "name": "Ethereum Sepolia",
+      "chainId": 11155111,
+      "chainIdHex": "0xaa36a7",
+      "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+      "logsRpcUrl": "https://sepolia.gateway.tenderly.co",
+      "explorerUrl": "https://sepolia.etherscan.io",
+      "blockscoutApi": "https://eth-sepolia.blockscout.com/api/v2",
+      "v5Verifier": "0xb2fd0cfC04cb135194Af9a2EE0f955CD2d877DbD",
+      "discloseVerifier": "0xd56e6125b2dF850D32F8c3538fF840528c53caf5",
+      "poseidonDeployedThisRelease": [
+        "0x026B99Fd627848a2071351301C63fFa330AFa686"
+      ],
+      "tokens": {
+        "LTH": {
+          "address": "0x53F7f947D150D41FecAC4e3FBE04cdD1bf19F67D",
+          "decimals": 18,
+          "faucet": "0xF4ab260E65D7c6bEE3D1192d2Cef677199B1f214"
+        }
+      },
+      "deprecated": true,
+      "deprecatedNote": "V5 pools here use the pre-V7 circuit and are forgeable (STATUS §7). Deposits are frozen; withdrawals of existing notes still work. The project now focuses on the Latheon test chain."
+    },
+    "arbitrum-sepolia": {
+      "name": "Arbitrum Sepolia",
+      "chainId": 421614,
+      "chainIdHex": "0x66eee",
+      "rpcUrl": "https://sepolia-rollup.arbitrum.io/rpc",
+      "explorerUrl": "https://sepolia.arbiscan.io",
+      "blockscoutApi": "https://arbitrum-sepolia.blockscout.com/api/v2",
+      "v5Verifier": "0x2Cc27b22C0f83fCdb01791eD670D42Ca42d62bb9",
+      "discloseVerifier": "0x247d68Bee78bD2B3082d9380A22cC70c443cbd00",
+      "poseidonDeployedThisRelease": [
+        "0x006da9E656581A7740856aA89c690b3Abd296c30",
+        "0x7d957dA586C00010e69e5Ed1192171F9a117626C",
+        "0x4EB857fEb8FC91F438122270aBbb16F6a5891720"
+      ],
+      "tokens": {
+        "LTH": {
+          "address": "0x16b87f399a003E56eA6A680292b7278Df7D7b655",
+          "decimals": 18,
+          "faucet": "0x53F7f947D150D41FecAC4e3FBE04cdD1bf19F67D"
+        }
+      },
+      "deprecated": true,
+      "deprecatedNote": "V5 pools here use the pre-V7 circuit and are forgeable (STATUS §7). Deposits are frozen; withdrawals of existing notes still work. The project now focuses on the Latheon test chain."
+    },
+    "robinhood-testnet": {
+      "name": "Robinhood Chain Testnet",
+      "chainId": 46630,
+      "chainIdHex": "0xb626",
+      "rpcUrl": "https://rpc.testnet.chain.robinhood.com",
+      "explorerUrl": "https://explorer.testnet.chain.robinhood.com",
+      "blockscoutApi": "https://explorer.testnet.chain.robinhood.com/api/v2",
+      "v5Verifier": "0xAb120F3da9D4b55ED5E816dcb2A1e2F191440174",
+      "discloseVerifier": "0x28BEd69D013A04066f36EF90F995dc7811AFb672",
+      "poseidonDeployedThisRelease": [
+        "0xa9b9114F976057578133E06dB15cD0281A66bb07",
+        "0x797A96c6B52d3df596a0E8fcba6503756B4036bd",
+        "0x33bA81C2f2ef705910Ee7022d8e2481eD83aDD1B"
+      ],
+      "tokens": {
+        "LTH": {
+          "address": "0x19DAD9E8595b5809a600c42273aC2a8360c15BA3",
+          "decimals": 18,
+          "faucet": "0xB0DD35A89f62617b1B19FaCC4eb71D20A21fb719"
+        },
+        "USDG": {
+          "address": "0x7E955252E15c84f5768B83c41a71F9eba181802F",
+          "decimals": 6,
+          "externalFaucet": "https://faucet.paxos.com/"
+        }
+      },
+      "deprecated": true,
+      "deprecatedNote": "V5 pools here use the pre-V7 circuit and are forgeable (STATUS §7). Deposits are frozen; withdrawals of existing notes still work. The project now focuses on the Latheon test chain."
+    }
+  },
+  "pools": [
+    {
+      "id": "latheon-testnet:LTH-10000:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 10000,
+      "address": "0xe2b5aaaaaE19e1130598350D652a88261e8dDBDe",
+      "deployBlock": 27593,
+      "deployTx": "0xd71b0625b47e54f35c065321b7281e514658f82fde46217b53c20dbc3d713aae",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH-5000:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 5000,
+      "address": "0xD1Aef62631441eD2962e90C5373b392C3Dc073D9",
+      "deployBlock": 27594,
+      "deployTx": "0xb3267acdb9575fdd921ecd84c0351e23ccaba4795b02e590e45c9cd31591912e",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH-1000:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 1000,
+      "address": "0x20D6ee7FaFD7FE553B6A2B285DEA0B0229AEBBC6",
+      "deployBlock": 27595,
+      "deployTx": "0x538bb1ee984ffdea7ffe4054e535d1e26b57697d8f4f59944971aff03e7fa75a",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH-500:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 500,
+      "address": "0x229e53AaE14CA0027e1CE88362069BD5B9e55E75",
+      "deployBlock": 27596,
+      "deployTx": "0xc5a05401adeaca04bd7a949f2bd76cc4bacb5c15e1be8ae949aa6790501397b8",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH-100:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x4E9Fe3BF8675af6Afed72a0F30815741BC47fC69",
+      "deployBlock": 27580,
+      "deployTx": "0x2f1e4c15e64ca99a089ba26eb825cd82d5980f3caeb9ab01316e7f057bd037f9",
+      "commit": "38cc8dfcb05428a8e167f4b94fdf8fc450ea3e19"
+    },
+    {
+      "id": "latheon-testnet:LTH-50:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x2b666DD1643dA62Feed0f635119F71A90686d54D",
+      "deployBlock": 27581,
+      "deployTx": "0x55736cb8e66468f5389378283fa0d63053abb8a88c41798f7b7dad47f46b8453",
+      "commit": "38cc8dfcb05428a8e167f4b94fdf8fc450ea3e19"
+    },
+    {
+      "id": "latheon-testnet:LTH-10:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0x9C9A59330Bb35Af1581f8069f259fa38C9F7E706",
+      "deployBlock": 27582,
+      "deployTx": "0xb169024617ead281811ad082b83ebe1e85631b8656887ab4b17e80a903d5f8ec",
+      "commit": "38cc8dfcb05428a8e167f4b94fdf8fc450ea3e19"
+    },
+    {
+      "id": "latheon-testnet:LTH-5:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 5,
+      "address": "0x903A6a3b11f5A6C6fBa35c04691Eb330A5fF6aFA",
+      "deployBlock": 27597,
+      "deployTx": "0x30f9ee57cfef86b4de4eb0de4b7e30c7dc52e31e6969735e960978113f093850",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH-1:v8.1",
+      "network": "latheon-testnet",
+      "version": "v8.1-native",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0xae9Fcbd4Bf236648CA9CdC2a035b2D75B362b7c9",
+      "deployBlock": 27583,
+      "deployTx": "0xe7a72a0a235fa3ea9d485593ec10f06d3efb9123fb1d8268941934f75ec2d931",
+      "commit": "38cc8dfcb05428a8e167f4b94fdf8fc450ea3e19"
+    },
+    {
+      "id": "latheon-testnet:LTH-100:v8",
+      "network": "latheon-testnet",
+      "version": "v8-native",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x4E1D43E3eDA3c86926e2c1FCE7a4a0a2062F0947",
+      "deployBlock": 27304,
+      "deployTx": "0x4d1ec35c1f6a2a35c167c087dca41387edca30b57d565f43bc9b2cd845d761cb",
+      "commit": "c8c35ff043a5c7a8567f3931ecc88ac18d18ce10",
+      "supersededBy": "v8.1"
+    },
+    {
+      "id": "latheon-testnet:LTH-50:v8",
+      "network": "latheon-testnet",
+      "version": "v8-native",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x23eb645317752150b69E2Ad248e4f79A383FDC1f",
+      "deployBlock": 27305,
+      "deployTx": "0x6ee072fed5282b1835298fc1b82a36554f8fafc9327c8cccb21fcecb256cbe68",
+      "commit": "c8c35ff043a5c7a8567f3931ecc88ac18d18ce10",
+      "supersededBy": "v8.1"
+    },
+    {
+      "id": "latheon-testnet:LTH-10:v8",
+      "network": "latheon-testnet",
+      "version": "v8-native",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0xC8841c395ECFa12EF22507d81Dc5E50dd5de4eD3",
+      "deployBlock": 27306,
+      "deployTx": "0x495e00c4e36012dfaf5a10a7b352a639c82b67bf3ef818139bbba9c680607a8f",
+      "commit": "c8c35ff043a5c7a8567f3931ecc88ac18d18ce10",
+      "supersededBy": "v8.1"
+    },
+    {
+      "id": "latheon-testnet:LTH-1:v8",
+      "network": "latheon-testnet",
+      "version": "v8-native",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0xC6923cA39b69155e5261DE6EA9a7ddF7f1Ab4e6d",
+      "deployBlock": 27307,
+      "deployTx": "0x0da80b604f37ddcbc97eef317db74e06afe45dce7115c0fc4fdfa1dbc7bd4bf0",
+      "commit": "c8c35ff043a5c7a8567f3931ecc88ac18d18ce10",
+      "supersededBy": "v8.1"
+    },
+    {
+      "id": "latheon-testnet:LTH-100:v7",
+      "network": "latheon-testnet",
+      "version": "v7-native",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x53a11072B55761Bc5e17C5B4c150a0443A7dA6ae",
+      "deployBlock": 1464,
+      "deployTx": "0x78621c1b1ab56c881acbd7efcd160c241f0cff012df6b4f7dc81f19b0e815563",
+      "commit": "129a4c0d38af03b0ad2db59e8ad01823e813ed77",
+      "verification": {
+        "blockscout": false,
+        "checked": "2026-11-09"
+      },
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH-50:v7",
+      "network": "latheon-testnet",
+      "version": "v7-native",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x5A3DA32BCc848a81A3a379620120ae06DfA7C657",
+      "deployBlock": 1465,
+      "deployTx": "0x947ea70ddcc9e29ee6846cae6f652320e2a9c70b78be178137bdd0717e96b485",
+      "commit": "129a4c0d38af03b0ad2db59e8ad01823e813ed77",
+      "verification": {
+        "blockscout": false,
+        "checked": "2026-11-09"
+      },
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH-10:v7",
+      "network": "latheon-testnet",
+      "version": "v7-native",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0xAe33ac9C4D5Ff55D571a0a2Ae4E6e96Db006A429",
+      "deployBlock": 1466,
+      "deployTx": "0x2eda26c9ed068b021a25575d4d211939f13a6169e248dacc1ce7eca800e88e02",
+      "commit": "129a4c0d38af03b0ad2db59e8ad01823e813ed77",
+      "verification": {
+        "blockscout": false,
+        "checked": "2026-11-09"
+      },
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH-1:v7",
+      "network": "latheon-testnet",
+      "version": "v7-native",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0x358A6567F8Fd54D1d70482616dd24d0FeDD2678A",
+      "deployBlock": 1467,
+      "deployTx": "0x45924a32b4f1566cdf307d313f4794a9967631bcecf859043b22a15835d10989",
+      "commit": "129a4c0d38af03b0ad2db59e8ad01823e813ed77",
+      "verification": {
+        "blockscout": false,
+        "checked": "2026-11-09"
+      },
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH-100:v6",
+      "network": "latheon-testnet",
+      "version": "v6-native",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0xB4035F257793bB7323f9373Af41e5298b04A80dF",
+      "deployBlock": 58,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-50:v6",
+      "network": "latheon-testnet",
+      "version": "v6-native",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0xd3915aE31f08549cC957EF6bD9ea9104F24aD60C",
+      "deployBlock": 59,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-10:v6",
+      "network": "latheon-testnet",
+      "version": "v6-native",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0x002B880740926A37da5b6f56faDbFD79400c759d",
+      "deployBlock": 60,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-1:v6",
+      "network": "latheon-testnet",
+      "version": "v6-native",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0x3c1E793714E0af7d9BC30508fEeD3E062Ea5b260",
+      "deployBlock": 61,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-100",
+      "network": "latheon-testnet",
+      "version": "v5-native",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0xf10AF1771450c528fee0c5435D3E4f4214073aFe",
+      "deployBlock": 18,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-50",
+      "network": "latheon-testnet",
+      "version": "v5-native",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x4D9b9624418e2E91a38122D53e2A12eE028194b3",
+      "deployBlock": 19,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-10",
+      "network": "latheon-testnet",
+      "version": "v5-native",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0xc27DfC8A1CfD74D0D5645198Fb0d8B6b50292618",
+      "deployBlock": 20,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "latheon-testnet:LTH-1",
+      "network": "latheon-testnet",
+      "version": "v5-native",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0xD01D19B9D296299619f681b842b3b61C79736F3a",
+      "deployBlock": 21,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "ethereum-sepolia:LTH-100",
+      "network": "ethereum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x851981f6a35EB0D91d927c0e854774f5d0ce6233",
+      "deployBlock": 11842583,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "ethereum-sepolia:LTH-50",
+      "network": "ethereum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x09d3D081195304FD83bb79e4b5B97344cE5e89b4",
+      "deployBlock": 11842590,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "ethereum-sepolia:LTH-10",
+      "network": "ethereum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0x4402b051482B0304A118A4F8A8bb10095127499D",
+      "deployBlock": 11842595,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "ethereum-sepolia:LTH-1",
+      "network": "ethereum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0x640A19F322d7D13779AcF8d64f64Efb3fF2cf876",
+      "deployBlock": 11842601,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "arbitrum-sepolia:LTH-100",
+      "network": "arbitrum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x5E81DB3aE24B5B6d7E4d853933EF37b55d2ccDC7",
+      "deployBlock": 315679153,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "arbitrum-sepolia:LTH-50",
+      "network": "arbitrum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0xded64ec452C95bA69Fe80d51447cb8c4953E52C0",
+      "deployBlock": 315679454,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "arbitrum-sepolia:LTH-10",
+      "network": "arbitrum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0xe41964e7A9CBc9E2fE618a09a3692e8430c25cA5",
+      "deployBlock": 315679601,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "arbitrum-sepolia:LTH-1",
+      "network": "arbitrum-sepolia",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0x4480012096726C670A2C89E05AA37DF7258EF26a",
+      "deployBlock": 315679833,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:LTH-100",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x9d047AdA4e33D28fBd86220f3F899A7Df7e3360C",
+      "deployBlock": 128804492,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:LTH-50",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 50,
+      "address": "0x288b8E0281b85118135F7bd55902f7167EAe5169",
+      "deployBlock": 128804841,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:LTH-10",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 10,
+      "address": "0x362ceAD7a6bB1b99a69b6Eebc75e37a42d82F5F6",
+      "deployBlock": 128805364,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:LTH-1",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "LTH",
+      "amount": 1,
+      "address": "0x24a394Fe56464A79A63Adbc57B785d599c3c0074",
+      "deployBlock": 128806055,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:USDG-100",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "USDG",
+      "amount": 100,
+      "address": "0x6513862b2153c6AFd56C00B798a859548b0181e7",
+      "deployBlock": 128806906,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:USDG-50",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "USDG",
+      "amount": 50,
+      "address": "0xF4ab260E65D7c6bEE3D1192d2Cef677199B1f214",
+      "deployBlock": 128807418,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:USDG-10",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "USDG",
+      "amount": 10,
+      "address": "0xaA16653312E033623a6CD0D1f7DEFDFc21f30461",
+      "deployBlock": 128808106,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:USDG-1",
+      "network": "robinhood-testnet",
+      "version": "v5",
+      "token": "USDG",
+      "amount": 1,
+      "address": "0xc5C7Aa68BF65df8c7877809C21ceaa7E881ed1C4",
+      "deployBlock": 128808711,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "ethereum-sepolia:legacy-eth-lth",
+      "network": "ethereum-sepolia",
+      "version": "v4",
+      "legacy": true,
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x8f64d930813936599f59De29eDb3B4aE38778f75",
+      "verifier": "0xc368136323c9d68351222ef5202f6875D8192EF8",
+      "startBlock": 11816700,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "arbitrum-sepolia:legacy-arb-lth",
+      "network": "arbitrum-sepolia",
+      "version": "v4",
+      "legacy": true,
+      "token": "LTH",
+      "amount": 100,
+      "address": "0x0fA26142342aA8609fa7AF180DdF91A815A3bE23",
+      "verifier": "0xDfCd0A3e6D648DD656AAD45ed8C776b46ABbB4f4",
+      "startBlock": 309568000,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:legacy-rh-lth",
+      "network": "robinhood-testnet",
+      "version": "v4",
+      "legacy": true,
+      "token": "LTH",
+      "amount": 100,
+      "address": "0xDD991cC7E560681e964f693eF5C5eA7f424318A8",
+      "verifier": "0x16b87f399a003E56eA6A680292b7278Df7D7b655",
+      "startBlock": 123709000,
+      "frozen": true,
+      "forgeable": true
+    },
+    {
+      "id": "robinhood-testnet:legacy-rh-usdg",
+      "network": "robinhood-testnet",
+      "version": "v4",
+      "legacy": true,
+      "token": "USDG",
+      "amount": 100,
+      "address": "0xb19557AEb6BA7e4a389474EC56ECbaBDc61B6aaC",
+      "verifier": "0x16b87f399a003E56eA6A680292b7278Df7D7b655",
+      "startBlock": 123734000,
+      "frozen": true,
+      "forgeable": true
+    }
+  ],
+  "routers": [
+    {
+      "id": "latheon-testnet:LTH:v8.1",
+      "network": "latheon-testnet",
+      "token": "LTH",
+      "native": true,
+      "version": "v8.1",
+      "address": "0xAB09D265f8d5D46dC9f11Ffe65678eC24261E2b3",
+      "deployBlock": 27598,
+      "deployTx": "0x115b229c1a78761fde954d1e66f4cb5f88a68a5d69471ebff82e2689bb4c14dc",
+      "commit": "38999bb98df7b2da145349529a14dafefba1db11"
+    },
+    {
+      "id": "latheon-testnet:LTH:v8",
+      "network": "latheon-testnet",
+      "token": "LTH",
+      "native": true,
+      "version": "v8",
+      "address": "0xBF4eD99D217e3F38522ddb19C6a1692a8EA71C01",
+      "deployBlock": 27308,
+      "deployTx": "0xcab8a7a4fe015819aac74d7e60937ca760a2c967eb568b37dbc94b80e0125724",
+      "commit": "c8c35ff043a5c7a8567f3931ecc88ac18d18ce10",
+      "supersededBy": "v8.1"
+    },
+    {
+      "id": "latheon-testnet:LTH:v7",
+      "network": "latheon-testnet",
+      "token": "LTH",
+      "native": true,
+      "version": "v7",
+      "address": "0x1D1189D5399B24BB40858AEACDb649977b596Cf2",
+      "deployBlock": 1468,
+      "deployTx": "0x2e709f1507a590d369f81f8b8da07c28a9c8ef19f576bad4cb0662eb4f6f9403",
+      "commit": "129a4c0d38af03b0ad2db59e8ad01823e813ed77",
+      "verification": {
+        "blockscout": false,
+        "checked": "2026-11-09"
+      },
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH:v6",
+      "network": "latheon-testnet",
+      "token": "LTH",
+      "native": true,
+      "version": "v6",
+      "address": "0x93963CF193DD6a961eFEA8311b0834EE31518150",
+      "deployBlock": 62,
+      "frozen": true
+    },
+    {
+      "id": "latheon-testnet:LTH",
+      "network": "latheon-testnet",
+      "token": "LTH",
+      "native": true,
+      "address": "0x0C3475657D4Bd198efe068dDB064725B6514FB04",
+      "deployBlock": 22,
+      "frozen": true
+    },
+    {
+      "id": "ethereum-sepolia:LTH",
+      "network": "ethereum-sepolia",
+      "token": "LTH",
+      "address": "0xC12095a1e7fAc20E827a93933576469e1122eB61",
+      "deployBlock": 11879141,
+      "frozen": true
+    },
+    {
+      "id": "arbitrum-sepolia:LTH",
+      "network": "arbitrum-sepolia",
+      "token": "LTH",
+      "address": "0x284985291A32cf0cfE48F6CA128615983952350e",
+      "deployBlock": 317439163,
+      "frozen": true
+    },
+    {
+      "id": "robinhood-testnet:LTH",
+      "network": "robinhood-testnet",
+      "token": "LTH",
+      "address": "0x006da9E656581A7740856aA89c690b3Abd296c30",
+      "deployBlock": 131756119,
+      "frozen": true
+    },
+    {
+      "id": "robinhood-testnet:USDG",
+      "network": "robinhood-testnet",
+      "token": "USDG",
+      "address": "0xded64ec452C95bA69Fe80d51447cb8c4953E52C0",
+      "deployBlock": 131766479,
+      "frozen": true
+    }
+  ]
+}

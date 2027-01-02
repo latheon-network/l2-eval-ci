@@ -272,6 +272,33 @@ services:
       - ./ops-queue:/ops-queue        # requests to ops-runner.sh (host, systemd) and its answers
       - ./ops-data:/ops-data          # public snapshot for the dashboard at /ops/
 
+  relayer-v9:
+    logging: *logging
+    # The relayer of V9 (v9/relayer.mjs): https://EXPLORER_HOST/relay9/api. Own key (./v9-cmd.sh relayer-init) and own money in the V9 pools; it waits
+    # quietly until V9 is installed. It must run: once a minute it defends and settles its payments (v9/README.md). The relayer above is not touched by it.
+    image: node:22-bookworm-slim
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /tmp
+    command: sh -c 'mkdir -p /tmp/app && cd /v9 && cp -r package.json package-lock.json lib.mjs relayer.mjs vendor /tmp/app/ && cd /tmp/app && npm ci --omit=dev --no-audit --no-fund --cache /tmp/npm >/dev/null 2>&1 && exec node relayer.mjs serve'
+    depends_on:
+      - nitro
+    environment:
+      L3_RPC: http://nitro:8449
+      PORT: "8091"
+      OUT_DIR: /out
+      RELAYER_KEY_FILE: /secret/relayer.key
+      RELAY9_PER_IP_HOUR: ${RELAY9_PER_IP_HOUR:-120}
+      RELAY9_DAILY_CAP: ${RELAY9_DAILY_CAP:-2000}
+    volumes:
+      - ./v9/package.json:/v9/package.json:ro
+      - ./v9/package-lock.json:/v9/package-lock.json:ro
+      - ./v9/lib.mjs:/v9/lib.mjs:ro
+      - ./v9/relayer.mjs:/v9/relayer.mjs:ro
+      - ./v9/vendor:/v9/vendor:ro
+      - ./v9/secret/relayer:/secret
+      - ./v9/out:/out:ro
+
   caddy:
     logging: *logging
     # Caddy plus the rate_limit module (caddy/Dockerfile); limits per IP are set in Caddyfile and .env
@@ -298,6 +325,7 @@ services:
       API_RATE_PER_SECOND: ${API_RATE_PER_SECOND:-40}
       API_RATE_PER_MINUTE: ${API_RATE_PER_MINUTE:-1200}
       RELAY_RATE_PER_MINUTE: ${RELAY_RATE_PER_MINUTE:-60}
+      RELAY9_RATE_PER_MINUTE: ${RELAY9_RATE_PER_MINUTE:-120}
       FAUCET_RATE_PER_MINUTE: ${FAUCET_RATE_PER_MINUTE:-30}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
