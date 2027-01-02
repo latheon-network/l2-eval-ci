@@ -9,6 +9,7 @@
   "pq/sdk/package.json": "56d57649b181ad7309597542a249b2aa225c07308d77b7523c3769c0b4644746",
   "sdk/package.json": "902314c0da2041b2da5c5fbb477e49018f7c34c303981ff126eaacea9e4c0138",
   "sdk/deployments.json": "e0f0181c9e41cd5b8e9b968de7e5a148893a04eda492a090fce477ffeeb53775",
+  "sdk/distribution.js": "7791b0632107193c78e41b26d3397dac37b987ee9c27a4b6c47472cbb2bf9e20",
   "pq/sdk/src/abi.js": "9b477fd16ef88426e498840b3d28f04deaf98bbcd49084bb4191370cdaca4475",
   "pq/sdk/src/fast.js": "3503dd1c4373b1d3ce624d9908edb90ce850f6a4e76cab871626f3ffb2c99989",
   "pq/sdk/src/host.js": "2ac1049101b723a24c2447c6ddcbff8b035eabe67b7321f2de607fd9235982b8",

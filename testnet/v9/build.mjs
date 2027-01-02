@@ -12,7 +12,7 @@ import { brotliDecompressSync } from 'node:zlib';
 import path from 'node:path';
 const HERE = path.dirname(new URL(import.meta.url).pathname), REPO = path.resolve(process.env.LATHEON_REPO || path.join(HERE, '..', '..', '..', 'Latheon')), OUT = path.join(HERE, 'vendor'), CHECK = process.argv.includes('--check');
 const sha = (b) => createHash('sha256').update(b).digest('hex'), rd = (p) => readFileSync(path.join(REPO, p)), js = (d) => readdirSync(path.join(REPO, d)).filter((f) => f.endsWith('.js')).map((f) => `${d}/${f}`);
-const files = new Map(['pq/relayer/pay.mjs', 'pq/relayer/package.json', 'pq/sdk/package.json', 'sdk/package.json', 'sdk/deployments.json', ...js('pq/sdk/src'), ...js('sdk/src')].map((p) => [p, rd(p)]));
+const files = new Map(['pq/relayer/pay.mjs', 'pq/relayer/package.json', 'pq/sdk/package.json', 'sdk/package.json', 'sdk/deployments.json', 'sdk/distribution.js', ...js('pq/sdk/src'), ...js('sdk/src')].map((p) => [p, rd(p)]));
 for (const n of ['verifier', 'hybrid-registry', 'hybrid', 'hybrid-router', 'hybrid-pay']) files.set(`programs/${n}.wasm.br`, rd(`pq/pool/build/${n}.wasm.br`));
 files.set('latheon_pq.wasm', rd('pq/latheon-pq/target/wasm32-unknown-unknown/release/latheon_pq.wasm'));
 const solc = createRequire(path.join(REPO, 'test/native-v8/x.js'))('solc'), settings = { optimizer: { enabled: true, runs: 200 }, evmVersion: 'paris', outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } } };

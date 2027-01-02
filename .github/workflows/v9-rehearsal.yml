@@ -49,7 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo chown -R "$(id -u)" out || true; rm -rf out/cfg; grep -v '^TRACE\|^DEBUG' out/node.log 2>/dev/null | tail -300 > out/node-tail.log; rm -f out/node.log
+          sudo chown -R "$(id -u)" out || true; rm -rf out/cfg; grep -v '^TRACE\|^DEBUG' out/node.log 2>/dev/null | tail -300 > out/node-tail.log || true; rm -f out/node.log
           git clone -q --depth 1 --branch results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res && cd res
           git config user.name latheon-network; git config user.email latheon.protocol@gmail.com
           D="run-${{ github.run_id }}-v9-local"; mkdir -p "$D" && cp -r ../out/. "$D/" && git add "$D" && git commit -qm "V9 installation on a local chain, run ${{ github.run_id }}" && git push -q origin results

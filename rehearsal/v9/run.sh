@@ -7,14 +7,14 @@ cd "$(dirname "$0")"; OUT=${OUT:-$PWD/out}; export OUT; CFG=$OUT/cfg; mkdir -p "
 RPC=http://127.0.0.1:8449; export L3_RPC=$RPC DEPLOYER_KEY=$KEY V8_TIMELOCK_DELAY=60 SMOKE_BIG=no V9_DOCKER_ARGS="--add-host explorer.localhost:127.0.0.1 -e NODE_TLS_REJECT_UNAUTHORIZED=0 -e NODE_NO_WARNINGS=1"; bad=0
 T=$(cd ../../testnet && pwd); say() { echo; echo "======== $*"; }
 ok() { local name=$1; shift; "$@" > "$OUT/last.txt" 2>&1; local rc=$?; { echo "=== $name"; cat "$OUT/last.txt"; } >> "$OUT/log.txt"; if [ $rc = 0 ]; then echo "PASS $name" | tee -a "$OUT/checks.txt"; else echo "FAIL $name" | tee -a "$OUT/checks.txt"; tail -25 "$OUT/last.txt"; bad=1; fi; return $rc; }
-no() { local name=$1; shift; if "$@" > "$OUT/last.txt" 2>&1; then echo "FAIL $name: accepted" | tee -a "$OUT/checks.txt"; bad=1; else echo "PASS $name: $(grep -v '^$' "$OUT/last.txt" | tail -1 | cut -c1-160)" | tee -a "$OUT/checks.txt"; fi; }
+no() { local name=$1 want=$2; shift 2; if "$@" > "$OUT/last.txt" 2>&1 || ! grep -q "$want" "$OUT/last.txt"; then echo "FAIL $name" | tee -a "$OUT/checks.txt"; tail -5 "$OUT/last.txt"; bad=1; else echo "PASS $name: $(grep "$want" "$OUT/last.txt" | cut -c1-160)" | tee -a "$OUT/checks.txt"; fi; }   # refused, and for the reason expected
 v9() { (cd "$T" && ./v9-cmd.sh "$@"); }; old() { (cd "$T" && ./latheon-cmd.sh "$1"); }; ask() { curl -sk --resolve explorer.localhost:443:127.0.0.1 "https://explorer.localhost/relay9/api$1" "${@:2}"; }
 
-say "a chain like ours"; cp "$T/.env.example" "$T/.env"; sed -i 's|^RPC_HOST=.*|RPC_HOST=rpc.localhost|; s|^EXPLORER_HOST=.*|EXPLORER_HOST=explorer.localhost|; s|^TLS_LINE=.*|TLS_LINE="tls internal"|' "$T/.env"
+trap stop EXIT; say "a chain like ours"; cp "$T/.env.example" "$T/.env"; sed -i 's|^RPC_HOST=.*|RPC_HOST=rpc.localhost|; s|^EXPLORER_HOST=.*|EXPLORER_HOST=explorer.localhost|; s|^TLS_LINE=.*|TLS_LINE="tls internal"|' "$T/.env"
 config "$CFG"; chmod -R a+rX "$CFG"; init "$NITRO_IMAGE" $VOLUME > "$OUT/init.txt" 2>&1 || { tail -20 "$OUT/init.txt"; exit 1; }
 start "$NITRO_IMAGE" $VOLUME --http.addr=0.0.0.0 --http.port=8449 --http.vhosts='*' || exit 1
 for s in deploy deploy-v8 deploy-v81 deploy-v81-pools; do ok "$s" old $s || exit 1; done
-no "V9 is refused before ArbOS 61" v9 plan
+no "V9 is refused before ArbOS 61" "runs ArbOS 51" v9 plan
 ok "ArbOS 61 and the prices of the test chain" node chain.mjs || exit 1
 
 say "V9's contracts"; ok "plan, without a key" env -u DEPLOYER_KEY DEPLOYER_ADDRESS=$OWNER "$T/v9-cmd.sh" plan; tail -3 "$OUT/last.txt"
@@ -26,7 +26,7 @@ ok "deploy again changes nothing" v9 deploy; cmp "$T/v9/out/latheon-deployments-
 say "its relayer"; (cd "$T" && docker compose build -q caddy) > "$OUT/caddy.txt" 2>&1 || { tail "$OUT/caddy.txt"; bad=1; }
 compose() { (cd "$T" && docker compose -f docker-compose.yml -f ../rehearsal/v9/compose.yml "$@"); }
 ok "relayer-v9 and the proxy start before there is a key" compose up -d --no-deps relayer-v9 caddy; for _ in $(seq 1 40); do ask /status | grep -q enabled && break; sleep 2; done; ask /status | tee "$OUT/status-before.json"; echo; grep -q '"enabled":false' "$OUT/status-before.json" && echo "PASS it says that it is not ready" | tee -a "$OUT/checks.txt" || { echo "FAIL it says that it is not ready" | tee -a "$OUT/checks.txt"; bad=1; }
-ok "relayer-init" v9 relayer-init; ok "relayer-plan" v9 relayer-plan; cat "$OUT/last.txt"; no "setup without money is refused" v9 relayer-setup; ok "relayer-fund" v9 relayer-fund; ok "relayer-setup" v9 relayer-setup; cat "$OUT/last.txt"
+ok "relayer-init" v9 relayer-init; ok "relayer-plan" v9 relayer-plan; cat "$OUT/last.txt"; no "setup without money is refused" "the relayer lacks" v9 relayer-setup; ok "relayer-fund" v9 relayer-fund; ok "relayer-setup" v9 relayer-setup; cat "$OUT/last.txt"
 ok "the service restarts with its key" compose restart relayer-v9; for _ in $(seq 1 60); do ask /status | grep -q '"enabled":true' && break; sleep 2; done; ask /status > "$OUT/status.json"; grep -q '"enabled":true' "$OUT/status.json" || { echo "FAIL the relayer is ready" | tee -a "$OUT/checks.txt"; compose logs relayer-v9 | tail -20; bad=1; }
 ok "setup again sends nothing more" v9 relayer-plan; grep 'would put' "$OUT/last.txt"; grep -q 'would put 0.0 LTH' "$OUT/last.txt" || bad=1
 
