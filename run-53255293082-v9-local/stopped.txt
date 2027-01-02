@@ -1,0 +1,45 @@
+05:41:50 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 14 of 14 contracts to install, then a first note into every pool (16666 LTH, which stay in the pools)
+05:41:50 deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, 999999.92412272 LTH
+05:41:50 1. Contracts
+05:41:50    verifier: 0xd1Aa1B583f2C086D0964600E0c79A95aCbc30A65  (gas 3,340,188 and 416,568,000 for data)
+05:41:50    verifier: activated (gas 3,797,538)
+05:41:50    registry: 0xb8F30164C4D1f62155F7a1115E68e605069689E4  (gas 1,554,586 and 172,747,200 for data)
+05:41:50    registry: activated (gas 3,272,734)
+05:41:51    pool-10000: 0x49117fC32930E324F2E9A7BeA588FFb26008b8eC  (gas 5,342,299 and 651,603,200 for data)
+05:41:51    pool-10000: activated (gas 4,594,894)
+05:41:51    pool-5000: 0x95e7a50F9bd7189C9e8D52462410C921592E821e  (gas 5,342,299 and 651,603,200 for data)
+05:41:51    pool-1000: 0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c  (gas 5,342,283 and 651,576,000 for data)
+05:41:52    pool-500: 0x05d25474A141659BaA4497Afa7fa4a6932632A5a  (gas 5,342,283 and 651,576,000 for data)
+05:41:52    pool-100: 0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA  (gas 5,342,283 and 651,576,000 for data)
+05:41:52    pool-50: 0x0702AA6Ec5fbC66a4CcdDaaa9B29CB667F6528e3  (gas 5,342,283 and 651,576,000 for data)
+05:41:52    pool-10: 0x726dA98eA36289AA08EFCf638154DfA82F9FDEB6  (gas 5,342,267 and 651,548,800 for data)
+05:41:53    pool-5: 0x858c481353E5CD7485c35FcEc35b2c9150218d93  (gas 5,342,267 and 651,548,800 for data)
+05:41:53    pool-1: 0xD542490eBA60E4B4d28d23c5B392b1607438F3cc  (gas 5,342,267 and 651,548,800 for data)
+05:41:53    router: 0x663e903Ff15A0e911258cEA2116b2071e80fED68  (gas 2,104,330 and 238,870,400 for data)
+05:41:53    router: activated (gas 3,418,670)
+05:41:54    pay: 0x9268bB5C5f6403Ff02A89DCFf7ddBb07ff046F99  (gas 2,056,370 and 232,832,000 for data)
+05:41:54    pay: activated (gas 3,389,074)
+05:41:54    mover: 0xaB03a15c0b1bfe992765280247b31A73489aa57B  (gas 942,467 and 66,177,600 for data)
+05:41:54 2. Checks
+05:41:54    ✔ registry: both verifiers, both proofs needed
+05:41:54    ✔ registry: changes only by the deployer and only after 7 days
+05:41:54    ✔ registry: bonds 1, 2 and 0.8 LTH; never in a single mode
+05:41:54    ✔ pool 10000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 5000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 1000: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 500: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 100: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 50: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 10: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 5: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ pool 1: size, registry, guardian, chain, hash, 18-hour windows, deposits open
+05:41:54    ✔ router and payment contract: the same nine pools in the same order
+05:41:54    ✔ mover: 13 old pools, this router
+05:41:54    ✔ the deployer cannot pause a pool past the timelock
+05:41:54    ✔ a stranger cannot propose a change
+05:41:54 3. A first note in every pool
+05:41:55    16666 LTH in nine notes, 0x86523a7cbe587a3f2973f0f297d74ee54f3dc4028a5bf7ef1de228c0f3dbbebc (gas 21,751,274)
+05:41:55    ✔ no pool is empty
+05:41:55    ✔ both trees of every pool are what this computer computes
+05:41:55 Written /out/latheon-deployments-v9.json
+05:41:55 V9 is installed. Next: the relayer (v9-cmd.sh relayer-init, relayer-fund, relayer-setup).
