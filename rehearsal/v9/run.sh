@@ -27,6 +27,7 @@ ok "deploy again changes nothing" v9 deploy; cmp "$T/v9/out/latheon-deployments-
 
 say "its relayer"; (cd "$T" && docker compose build -q caddy) > "$OUT/caddy.txt" 2>&1 || { tail "$OUT/caddy.txt"; bad=1; }
 compose() { (cd "$T" && docker compose -f docker-compose.yml -f ../rehearsal/v9/compose.yml "$@"); }
+sudo ss -ltnp "( sport = :443 or sport = :80 )" | tee "$OUT/ports.txt"; for _ in 1 2 3; do compose up -d --no-deps caddy > /dev/null 2>&1 && break; sleep 10; done   # a runner once had the port taken for a moment
 ok "relayer-v9 and the proxy start before there is a key" compose up -d --no-deps relayer-v9 caddy; for _ in $(seq 1 40); do ask /status | grep -q enabled && break; sleep 2; done; ask /status | tee "$OUT/status-before.json"; echo; grep -q '"enabled":false' "$OUT/status-before.json" && echo "PASS it says that it is not ready" | tee -a "$OUT/checks.txt" || { echo "FAIL it says that it is not ready" | tee -a "$OUT/checks.txt"; bad=1; }
 ok "relayer-init" v9 relayer-init; ok "relayer-plan" v9 relayer-plan; cat "$OUT/last.txt"; no "setup without money is refused" "the relayer lacks" v9 relayer-setup; ok "relayer-fund" v9 relayer-fund; ok "relayer-setup" v9 relayer-setup; cat "$OUT/last.txt"
 ok "the service restarts with its key" compose restart relayer-v9; for _ in $(seq 1 60); do ask /status | grep -q '"enabled":true' && break; sleep 2; done; ask /status > "$OUT/status.json"; grep -q '"enabled":true' "$OUT/status.json" || { echo "FAIL the relayer is ready" | tee -a "$OUT/checks.txt"; compose logs relayer-v9 | tail -20; bad=1; }
