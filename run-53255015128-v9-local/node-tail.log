@@ -1,0 +1,109 @@
+WARN [01-02|05:37:52.795] track-block-metadata-from is set but blockMetadata fetcher is not enabled
+INFO [01-02|05:37:52.795] using existing jwt file                  filename=/home/user/.arbitrum/jwtsecret
+INFO [01-02|05:37:52.795] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-02|05:37:52.795] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-02|05:37:52.795] Resources detected                       GOMAXPROCS=4
+WARN [01-02|05:37:52.796] Sequencer node's track-block-metadata-from is set but timeboost is not enabled
+INFO [01-02|05:37:52.796] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-02|05:37:52.796] Using pebble as the backing database
+INFO [01-02|05:37:52.796] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v2
+INFO [01-02|05:37:52.797] Using pebble as the backing database
+INFO [01-02|05:37:52.797] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v2
+INFO [01-02|05:37:52.798] Using pebble as the backing database
+INFO [01-02|05:37:52.798] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v2
+INFO [01-02|05:37:52.803] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-02|05:37:52.803] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-02|05:37:52.804] Using pebble as the backing database
+INFO [01-02|05:37:52.804] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v2
+INFO [01-02|05:37:52.807] State scheme set to already existing     scheme=hash
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-02|05:37:52.808] Chain ID:  60531373273 (unknown)
+INFO [01-02|05:37:52.808] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] Pre-Merge hard forks (block based):
+INFO [01-02|05:37:52.808]  - Homestead:                   #0       
+INFO [01-02|05:37:52.808]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-02|05:37:52.808]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-02|05:37:52.808]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-02|05:37:52.808]  - Byzantium:                   #0       
+INFO [01-02|05:37:52.808]  - Constantinople:              #0       
+INFO [01-02|05:37:52.808]  - Petersburg:                  #0       
+INFO [01-02|05:37:52.808]  - Istanbul:                    #0       
+INFO [01-02|05:37:52.808]  - Muir Glacier:                #0       
+INFO [01-02|05:37:52.808]  - Berlin:                      #0       
+INFO [01-02|05:37:52.808]  - London:                      #0       
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] Merge configured:
+INFO [01-02|05:37:52.808]  - Total terminal difficulty:  <nil>
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] Post-Merge hard forks (timestamp based):
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.808] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-02|05:37:52.808] 
+INFO [01-02|05:37:52.809] Loaded most recent local block           number=0 hash=42d964..b1c87c age=57y10mo5h
+INFO [01-02|05:37:52.810] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-02|05:37:52.812] Setting rebuilding of wasm store to done
+INFO [01-02|05:37:52.812] Using pebble as the backing database
+INFO [01-02|05:37:52.812] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v2
+WARN [01-02|05:37:52.815] sequencer enabled without l1 client
+INFO [01-02|05:37:52.815] State scheme set by user                 scheme=hash
+INFO [01-02|05:37:52.815] Compiler fallback for Stylus compilation configured enabled=true
+INFO [01-02|05:37:52.815] Starting peer-to-peer node               instance=nitro/v3.13.0+b72783f-20261116T155937Z/linux-amd64/go1.27.3
+WARN [01-02|05:37:52.815] P2P server will be useless, neither dialing nor listening
+INFO [01-02|05:37:52.818] HTTP server started                      endpoint=[::]:8449 auth=false prefix= cors= vhosts=*
+INFO [01-02|05:37:52.818] New local node record                    seq=1,798,868,272,818 id=61aaffca85733b04 ip=127.0.0.1 udp=0 tcp=0
+INFO [01-02|05:37:52.818] Started P2P networking                   self=enode://41702610047bbf4d075919f6525652e27cda9a89f008961884c9466d7fe01fbc43e8ecfd0f0c860c7dacd304ca7c7fe39169b45b4ca542fabf39d24b85c20aa0@127.0.0.1:0
+INFO [01-02|05:37:52.819] Started log indexer
+INFO [01-02|05:37:59.455] Sequencer transaction ordering strategy  strategy=FIFO blockNumber=1
+INFO [01-02|05:37:59.457] Submitted contract creation              hash=0x33c2576e1cd08b0555b24d90a18901b6c487d5d5eed03d42209c1577e1c92750 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=0 contract=0xda52b25ddB0e3B9CC393b0690Ac62245Ac772527 value=0
+INFO [01-02|05:37:59.457] Indexed transactions                     blocks=2 txs=2 tail=0 elapsed="317.835µs"
+INFO [01-02|05:37:59.706] Submitted contract creation              hash=0x41326550a0e85ea59f6b00e07dff4547fddc66735aabb43035ef3878cb28cb90 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=1 contract=0x11B57FE348584f042E436c6Bf7c3c3deF171de49 value=0
+INFO [01-02|05:37:59.957] Submitted contract creation              hash=0x607b45ed6a1d1f8975bf6f4b03eb193be4b84b91c3a241dad70a6520dbf9195b from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=2 contract=0x1294b86822ff4976BfE136cB06CF43eC7FCF2574 value=0
+INFO [01-02|05:38:00.209] Submitted contract creation              hash=0x256b8f4cf20815fe7eb3a6a0356aa8d6439400b8cb7dcd00ef6b9dfb1d0966a3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=3 contract=0xA6E41fFD769491a42A6e5Ce453259b93983a22EF value=0
+INFO [01-02|05:38:00.460] Submitted contract creation              hash=0xdae5ffeba535942a5007614bdb4aab809562b6c28cfe93a8c36be1c0f4f0f87b from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=4 contract=0xe1080224B632A93951A7CFA33EeEa9Fd81558b5e value=0
+INFO [01-02|05:38:00.711] Submitted contract creation              hash=0xe1407b8beaea6be1973146796ef3cf872c73b5025ae70003e738a47558b09227 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=5 contract=0x7E32b54800705876d3b5cFbc7d9c226a211F7C1a value=0
+INFO [01-02|05:38:00.961] Submitted contract creation              hash=0xfea86199a6c22a9984bea82ab4587ae6193701a1b8cd2f18cb0973e6256e4478 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=6 contract=0x525c2aBA45F66987217323E8a05EA400C65D06DC value=0
+INFO [01-02|05:38:01.209] Submitted contract creation              hash=0x104a7d2d35c5c7b326db3851ae4e532d3562b5b1fee9c57fb08ca145b4dc177c from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=7 contract=0x85D9a8a4bd77b9b5559c1B7FCb8eC9635922Ed49 value=0
+INFO [01-02|05:38:06.050] Submitted contract creation              hash=0x80b4bed4b6fa4213555550a8cebe0cda5b11c542447941343f11ce8a0f72bfd5 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=8 contract=0x4A2bA922052bA54e29c5417bC979Daaf7D5Fe4f4 value=0
+INFO [01-02|05:38:06.300] Submitted contract creation              hash=0xda2e2336389a32422edce9197b020b46f141157fbca064b1d8b8d65314d873cc from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=9 contract=0x4Af567288e68caD4aA93A272fe6139Ca53859C70 value=0
+INFO [01-02|05:38:06.551] Submitted contract creation              hash=0xa2d059eaeaa3f7928dbc76dd181d67d0253bf5d309beee1a2b8875edc78bc9b2 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=10 contract=0x3DF948c956e14175f43670407d5796b95Bb219D8 value=0
+INFO [01-02|05:38:06.801] Submitted contract creation              hash=0xf9bece6b14f66d923fc061f7017536a07a1f17843e065d8e7aa57bc0d4f2aa58 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=11 contract=0x75E0E92A79880Bd81A69F72983D03c75e2B33dC8 value=0
+INFO [01-02|05:38:07.057] Submitted contract creation              hash=0x39137326be112bc7cf7b37c47f2f9a6fd6c9739ed19a149e0aadd83bccf1eaf8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=12 contract=0xF5FfD11A55AFD39377411Ab9856474D2a7Cb697e value=0
+INFO [01-02|05:38:07.307] Submitted contract creation              hash=0x8cc907225356ac8921fd972e015e45880eedc8c7195b02630a92758305bb7ae3 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=13 contract=0x408Da76E87511429485C32E4Ad647DD14823Fdc4 value=0
+INFO [01-02|05:38:07.557] Submitted contract creation              hash=0x214fd13c1895ad4480e2f0c0f8f31e2fd2260fb39439b40d46a4632340f4bb81 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=14 contract=0xDB2D15a3EB70C347E0D2C2c7861cAFb946baAb48 value=0
+INFO [01-02|05:38:07.808] Submitted contract creation              hash=0xbea3b2769f2f7089cc9353315c92ac3261acbf16e4a7bb498ad01b0dcba30961 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=15 contract=0xA39FFA43ebA037D67a0f4fe91956038ABA0CA386 value=0
+INFO [01-02|05:38:08.054] Submitted contract creation              hash=0x972a0b87a207fd747ea4650e9bc73e41460260af336a325b52fb7ef3b48127ee from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=16 contract=0xdB3F4Ecb0298238a19eC5AFD087C6d9dF8041919 value=0
+INFO [01-02|05:38:14.134] Submitted contract creation              hash=0xa80398a2bdc9a67789babd9616b50fdd0a2e5fb0e26a9672096fdd9bc7e16be7 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=17 contract=0x1B9CbDC65a7BebB0bE7F18d93A1896ea1FD46d7A value=0
+INFO [01-02|05:38:14.384] Submitted contract creation              hash=0x284ceb5d470e680fd3f5f28e723d35de3448f5d766f6887d62f3cae48f1bf67d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=18 contract=0x47Cec0749BD110bc11F9577a70061202b1b6C034 value=0
+INFO [01-02|05:38:14.641] Submitted contract creation              hash=0xd64791ac57b6a8fdea6c9a73fca3c45b60248b797babac4facfb57e9d2673368 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=19 contract=0x841118047F42754332d0Ad4db8a2893761dD7F5d value=0
+INFO [01-02|05:38:14.891] Submitted contract creation              hash=0x7ab3b053bb2c820afb6cae2ad79aeb8962d5994d2166b2580253f5d0b69d1cb8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=20 contract=0xC2C0c3398915A2d2E9C33C186AbFEF3192Ee25E8 value=0
+INFO [01-02|05:38:15.141] Submitted contract creation              hash=0xe0351660bc09dfbc16f61ac6c0016da7ade78fa256d86affc5790fc166c53777 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=21 contract=0x8e1308925a26cb5cF400afb402d67B3523473379 value=0
+INFO [01-02|05:38:15.392] Submitted contract creation              hash=0x6056bf7a7e3711264ebca59249fb0323c7ba2ac6e03302f404ac758bda56b428 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=22 contract=0xCe5303b8e8BFCa9d1857976F300fb29928522c6F value=0
+INFO [01-02|05:38:15.637] Submitted contract creation              hash=0x612d560c9aa82e67513c580299cd396b9c91a1d268bd6009569147b64030e476 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=23 contract=0x84401CD7AbBeBB22ACb7aF2beCfd9bE56C30bcf1 value=0
+INFO [01-02|05:38:21.213] Submitted contract creation              hash=0xe82bc410e1ecaa60f99a263b87f7d761913fed9d57a29d64680ac2ca82258a32 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=24 contract=0x1D55838a9EC169488D360783D65e6CD985007b72 value=0
+INFO [01-02|05:38:21.462] Submitted contract creation              hash=0x302f881f81844e971c41d784c245899e1d484d40d211b6ed56e527d3392aecf6 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=25 contract=0x79b994D378518EAe46917Aa19F05cE6545fAAc26 value=0
+INFO [01-02|05:38:21.712] Submitted contract creation              hash=0xe5283ca18d4fed20760d6247cd419aff06d93d2964d851bc5ce29f05c8f5e699 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=26 contract=0xd9bF5428C4a93aA2DEdd0161F299071b9D1FEc0a value=0
+INFO [01-02|05:38:21.963] Submitted contract creation              hash=0xdb1b7e12b848077fe7728941805dc721f820490a33f6325c4cb9b0b464d86b1f from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=27 contract=0xD92773693917F0fF664f85c3cB698c33420947ff value=0
+INFO [01-02|05:38:22.214] Submitted contract creation              hash=0x22e2d6d218585e8d7101faf400032540bda90901a33188c2cd2e23e5a89fa5e8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=28 contract=0x33FA6ca777CC0CA84D39e5F4feF5e0E1bD87a68D value=0
+INFO [01-02|05:38:22.461] Submitted contract creation              hash=0x6bcb2a98aa17a745ba34fc2d00bef7d83bd701530c6198fb36abbcc0513652c0 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=29 contract=0x7AF2571dC86B7608DDc6AcfBf01B2BE6F0EfC244 value=0
+INFO [01-02|05:38:22.711] Submitted contract creation              hash=0x87ceb5c70d051bf3421ed17aa7cb3dcc2dfa7edec328545d3e325a915c5e8845 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=30 contract=0x5f9f988cE4d2DcDcf57790548682728BaAeA8943 value=0
+INFO [01-02|05:38:26.880] Submitted transaction                    hash=0xfdc1f3f3043b4f7ca82804a905118fb7c2b3c69a526bf05b3cc91dfceba62fa8 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=31 recipient=0x0000000000000000000000000000000000000070 value=0
+INFO [01-02|05:38:27.130] Submitted transaction                    hash=0x31af06f8c938e124a9d0524bed002c7cf7ff9869b2d5338c36aeb5d5ce6d0959 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=32 recipient=0x0000000000000000000000000000000000000070 value=0
+INFO [01-02|05:38:27.380] Submitted transaction                    hash=0x38efaa2691281c2bf1d0f6e13ad89cc5f447e67c9698478a5d58aa0055696b02 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=33 recipient=0x0000000000000000000000000000000000000070 value=0
+INFO [01-02|05:38:27.632] Submitted transaction                    hash=0x20595f6c1976bce2921411acb50e3bb0dada912fec28d03d584e59fb6e43108a from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=34 recipient=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E value=0
+INFO [01-02|05:38:33.590] Submitted contract creation              hash=0x1eb7033e47b50e96f208612fbd1af6cde626925fe1fc3ff62d4737d4198c1725 from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=35 contract=0xd1Aa1B583f2C086D0964600E0c79A95aCbc30A65 value=0
+INFO [01-02|05:38:36.896] Submitted contract creation              hash=0x49b81b9e25342ea1fcfeb3cda618ca0a350fb1af04b878088dc6088d1c93534d from=0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E nonce=36 contract=0xd01207dD6Eb9359F7572f658de0CB4eC98858Da5 value=0
+INFO [01-02|05:38:37.454] shutting down because of sigint
+INFO [01-02|05:38:37.454] HTTP server stopped                      endpoint=[::]:8449
+INFO [01-02|05:38:37.455] Writing cached state to disk             block=37 hash=571e4a..2fae4c root=ee38f6..a5ae43
+INFO [01-02|05:38:37.456] Persisted trie from memory database      nodes=271 flushnodes=0 size=33.43KiB flushsize=0.00B time=1.215437ms flushtime=0s gcnodes=0 gcsize=0.00B gctime="82.572µs" livenodes=619 livesize=118.66KiB
+INFO [01-02|05:38:37.456] Writing cached state to disk             block=36 hash=d92d05..ba3b45 root=4e3961..13ecf2
+INFO [01-02|05:38:37.456] Persisted trie from memory database      nodes=14  flushnodes=0 size=3.07KiB  flushsize=0.00B time="63.259µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=605 livesize=115.59KiB
+INFO [01-02|05:38:37.456] Writing cached state to disk             block=1  hash=babc89..69465c root=c0bfef..ccd4f7
+INFO [01-02|05:38:37.456] Persisted trie from memory database      nodes=16  flushnodes=0 size=2.71KiB  flushsize=0.00B time="50.395µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=589 livesize=112.88KiB
+INFO [01-02|05:38:37.457] Writing snapshot state to disk           root=534226..902e66
+INFO [01-02|05:38:37.457] Persisted trie from memory database      nodes=0   flushnodes=0 size=0.00B    flushsize=0.00B time="1.533µs"  flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s         livenodes=589 livesize=112.88KiB
+INFO [01-02|05:38:37.457] Blockchain stopped

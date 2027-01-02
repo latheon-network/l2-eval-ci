@@ -1,0 +1,5 @@
+05:38:36 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 14 of 14 contracts to install, then a first note into every pool (16666 LTH, which stay in the pools)
+05:38:36 deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, 999999.88246592 LTH
+05:38:36 1. Contracts
+
+ERROR: Cannot set property fee of #<TransactionReceipt> which has only a getter

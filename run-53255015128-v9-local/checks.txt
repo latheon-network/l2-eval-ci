@@ -1,0 +1,8 @@
+PASS deploy
+PASS deploy-v8
+PASS deploy-v81
+PASS deploy-v81-pools
+PASS V9 is refused before ArbOS 61: ERROR: the chain runs ArbOS 51; V9 is installed after the upgrade to 61, otherwise its programs stop answering at the upgrade
+PASS ArbOS 61 and the prices of the test chain
+PASS plan, without a key
+FAIL deploy, continued after it was stopped
