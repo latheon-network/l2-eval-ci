@@ -1,0 +1,16 @@
+{
+  "name": "@latheon/pq-sdk",
+  "version": "0.1.0-pq",
+  "private": true,
+  "description": "Post-quantum Latheon (stage 3): notes, Poseidon2 tree, deposits, Plonky3 withdrawal proofs in wasm, relayer client, disclosures. Not reviewed, not audited, local dev chain only.",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node test/unit.mjs && node test/fast.mjs && node test/pay.mjs && node test/join.mjs",
+    "test:wallet": "node test/wallet.mjs",
+    "test:onetime": "NODE_PATH=../../test/native-v8/node_modules node test/onetime.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  }
+}

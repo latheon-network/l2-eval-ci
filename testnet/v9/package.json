@@ -1,0 +1,7 @@
+{
+  "name": "latheon-v9-testnet",
+  "private": true,
+  "type": "module",
+  "description": "V9 (post-quantum hybrid) on the Latheon test chain: install, relayer, smoke test. Testnet only, not reviewed, not audited",
+  "dependencies": { "ethers": "6.17.0", "poseidon-lite": "0.3.0", "snarkjs": "0.7.6" }
+}

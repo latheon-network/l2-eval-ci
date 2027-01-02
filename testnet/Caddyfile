@@ -61,6 +61,20 @@
 		}
 		reverse_proxy relayer:8090
 	}
+	# V9's relayer: a payment carries the proofs of up to 16 notes, hence the size
+	handle /relay9/* {
+		request_body {
+			max_size 2500KB
+		}
+		rate_limit {
+			zone relay9_minute {
+				key {remote_host}
+				events {$RELAY9_RATE_PER_MINUTE:120}
+				window 1m
+			}
+		}
+		reverse_proxy relayer-v9:8091
+	}
 	handle /quests* {
 		request_body {
 			max_size 300KB
