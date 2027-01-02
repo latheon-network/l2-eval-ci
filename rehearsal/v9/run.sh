@@ -19,7 +19,7 @@ ok "ArbOS 61 and the prices of the test chain" node chain.mjs || exit 1
 
 say "V9's contracts"; ok "plan, without a key" env -u DEPLOYER_KEY DEPLOYER_ADDRESS=$OWNER "$T/v9-cmd.sh" plan; tail -3 "$OUT/last.txt"
 # stopped in the middle, as a lost connection would do it, then run again
-(cd "$T" && exec timeout -s KILL "${STOP_AFTER:-40}" ./v9-cmd.sh deploy) > "$OUT/stopped.txt" 2>&1; docker ps -q --filter ancestor=node:22-bookworm-slim | xargs -r docker kill > /dev/null; echo "stopped after:"; tail -3 "$OUT/stopped.txt"
+v9 deploy > "$OUT/stopped.txt" 2>&1 & for _ in $(seq 1 600); do grep -q 'pool-500:' "$OUT/stopped.txt" && break; sleep 0.1; done; docker ps -q --filter ancestor=node:22-bookworm-slim | xargs -r docker kill > /dev/null; wait $! 2>/dev/null; echo "stopped after:"; tail -3 "$OUT/stopped.txt"; if grep -q 'pool-500:' "$OUT/stopped.txt" && ! grep -q 'mover:' "$OUT/stopped.txt"; then echo "PASS it was stopped in the middle" | tee -a "$OUT/checks.txt"; else echo "FAIL it was stopped in the middle" | tee -a "$OUT/checks.txt"; bad=1; fi
 ok "deploy, continued after it was stopped" v9 deploy || exit 1; cat "$OUT/last.txt"; cp "$T/v9/out/latheon-deployments-v9.json" "$OUT/"
 ok "deploy again changes nothing" v9 deploy; cmp "$T/v9/out/latheon-deployments-v9.json" "$OUT/latheon-deployments-v9.json" && echo "PASS the same result" | tee -a "$OUT/checks.txt" || bad=1
 
@@ -31,7 +31,7 @@ ok "the service restarts with its key" compose restart relayer-v9; for _ in $(se
 ok "setup again sends nothing more" v9 relayer-plan; grep 'would put' "$OUT/last.txt"; grep -q 'would put 0.0 LTH' "$OUT/last.txt" || bad=1
 
 say "as people would use it"; ok "smoke" v9 smoke; cat "$OUT/last.txt"; cp "$T/v9/out/latheon-smoke-v9.json" "$OUT/" 2>/dev/null
-ok "relayer-status" v9 relayer-status; cat "$OUT/last.txt"; ok "V8.1 works as before" old smoke-v81-pools
+ok "relayer-status" v9 relayer-status; cat "$OUT/last.txt"; grep -q "locked [1-9]" "$OUT/last.txt" && echo "PASS the payments lock stake until they are settled" | tee -a "$OUT/checks.txt" || { echo "FAIL the payments lock stake until they are settled" | tee -a "$OUT/checks.txt"; bad=1; }; (cd "$T" && bash monitor/server-check.sh) > "$OUT/server-check.txt" 2>&1; grep "V9" "$OUT/server-check.txt" && grep -q "^ok: V9" "$OUT/server-check.txt" && echo "PASS the server check sees it" | tee -a "$OUT/checks.txt" || { echo "FAIL the server check sees it" | tee -a "$OUT/checks.txt"; bad=1; }; ok "V8.1 works as before" old smoke-v81-pools
 for p in 'a request over the limit' ; do head -c 2600000 /dev/zero | ask /pay -X POST --data-binary @- -o /dev/null -w '%{http_code}\n' > "$OUT/last.txt"; grep -q '413\|400\|502' "$OUT/last.txt" && echo "PASS $p: $(cat "$OUT/last.txt")" | tee -a "$OUT/checks.txt" || { echo "FAIL $p: $(cat "$OUT/last.txt")" | tee -a "$OUT/checks.txt"; bad=1; }; done
 
 say "18 hours later"; compose stop relayer-v9 > /dev/null 2>&1; docker pause $NAME > /dev/null; sudo date -s "@$(( $(date +%s) + 18 * 3600 + 120 ))" > /dev/null; docker unpause $NAME > /dev/null; node -e 'const{ethers}=require("../../testnet/v9/node_modules/ethers");const w=new ethers.Wallet(process.env.KEY,new ethers.JsonRpcProvider(process.env.L3_RPC));w.sendTransaction({to:w.address}).then(t=>t.wait()).then(()=>process.exit(0))'

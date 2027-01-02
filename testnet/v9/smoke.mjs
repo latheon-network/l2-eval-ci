@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { COIN, DEPLOYED, L3_RPC, OLD_DIR, OUT_DIR, STATE_DIR, VENDOR, circuit, deployer, die, env, ethers, hostOf, load, log, lth, prover, provider, reason, require, rpc, save, send, walletStore } from './lib.mjs';
-import { HybridPools, HybridWallet, PayRelayer, checkProof, keyToString, newKey } from './vendor/pq/sdk/src/wallet.js';
+import { HybridPools, HybridWallet, PayRelayer, checkProof, keyToString, newKey, readPaper } from './vendor/pq/sdk/src/wallet.js';
 import { OldNotes } from './vendor/pq/sdk/src/move.js';
 import { oldSdk } from './vendor/pq/sdk/src/old.js';
 const d = load(DEPLOYED) ?? die('V9 is not installed: ./v9-cmd.sh deploy'), url = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz/relay9/api'), w = deployer(), host = hostOf(), run = Date.now(), steps = {}; let failed = 0;
@@ -14,12 +14,12 @@ const gas = async (name, hash, ms) => { const r = await provider.send('eth_getTr
 const plain = ({ to, data, value }) => ({ to, data, value });
 
 async function main() {
-  const s = await new PayRelayer(url).status(); if (!s.enabled) die('the relayer is not ready: ./v9-cmd.sh relayer-setup, docker compose restart relayer-v9'); check('the relayer serves these contracts', s.contract === d.pay && s.mover === d.mover.toLowerCase() && s.pools.length === d.pools.length, url);
+  const s = await new PayRelayer(url).status(); if (!s.enabled) die('the relayer is not ready: ./v9-cmd.sh relayer-setup, docker compose restart relayer-v9'); check('the relayer serves these contracts', s.contract === d.pay.toLowerCase() && s.mover === d.mover.toLowerCase() && s.pools.length === d.pools.length, url);
   log('1. A deposit and a payment'); const buyer = await wallet('buyer'), shop = await wallet('shop');
   { const r = await send(w, 'deposit', plain(await buyer.depositTx(161))); await gas('deposit of 161 (4 notes)', r.hash); await buyer.scan({ minBlock: r.blockNumber }); check('161 deposited, found in four notes', buyer.state.balance === 161 && buyer.state.unspent.length === 4); }
   const order = await shop.newOrder(37, { shop: 'Smoke test', items: [['Coffee', 2, 10], ['Cake', 1, 17]] }), t = performance.now(), paid = await buyer.pay({ code: order.code, price: 37 }); await gas('payment of 37', paid.txHash, Math.round(performance.now() - t));
   check('the shop sees 37, the buyer has 124', await shop.isPaid(order) && buyer.state.balance === 124); check('the same order cannot be paid again', /already paid/.test(await why(buyer.pay({ code: order.code, price: 37 }))));
-  { const code = 'smoke-' + run, paper = await buyer.provePaid(paid.reference, code), x = await checkProof(shop.pools, paper, code); check('the buyer proves the payment to a checker', x.price === 37); }
+  { const code = 'smoke-' + run, paper = await readPaper(prover, shop.relayer, await buyer.provePaid(paid.reference, code)), x = await checkProof(shop.pools, paper, code); check('the buyer proves the payment to one checker', x.price === 37 && x.txHash === paid.txHash && /another person/.test(await why(checkProof(shop.pools, paper, 'another')))); }
   log('2. A refund'); { await shop.scan(); const q = await shop.readRefund(await buyer.askRefund(paid.reference, 17)), r = await shop.refund(q, order); await gas('refund of 17', r.txHash); await buyer.scan({ minBlock: r.block ?? 0 }); check('17 came back', buyer.state.balance === 141); }
   log('3. Out of the pools'); { const to = ethers.Wallet.createRandom().address, r = await buyer.withdraw(50, to); for (const x of r.sent) await gas(`withdrawal of ${x.coins} through the relayer`, x.txHash); check('50 at an address that never had a coin', (await balance(to)) === 50n * COIN && buyer.state.balance === 91); }
   { const to = ethers.Wallet.createRandom().address, n = buyer.state.unspent.at(-1), r = await send(w, 'withdrawal without the relayer', plain(await buyer.withdrawTx(n, to))); await gas('withdrawal without the relayer', r.hash); await buyer.scan({ minBlock: r.blockNumber }); check(`${n.coins} without any relayer`, (await balance(to)) === BigInt(n.coins) * COIN && buyer.state.balance === 91 - n.coins); }
