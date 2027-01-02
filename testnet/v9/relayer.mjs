@@ -11,14 +11,15 @@
 //   node relayer.mjs unfund          takes all that is free out of vaults and stakes, back to the relayer's address
 //   node relayer.mjs serve
 // Env: V9_VAULT (notes of each size it can pay at once, largest first), V9_STAKE (LTH in every pool; each claim not settled yet locks 2), V9_GAS (LTH for gas),
-// PORT, RELAY9_URL (its public address), RELAY9_PER_IP_HOUR, RELAY9_DAILY_CAP.
+// PORT, RELAY9_URL (its public address), RELAY9_PER_IP_HOUR, RELAY9_DAILY_CAP, RELAY9_GUEST_PER_IP_DAY, RELAY9_GUEST_DAILY_CAP (test wallets, guests.mjs).
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { COIN, DEPLOYED, HERE, call, deployer, die, env, ethers, load, log, lth, prover, provider, reason, rpc, send, signerOf, view, walletOf } from './lib.mjs';
+import { createGuests } from './guests.mjs';
 import { createPayRelayer, fileStore, handler } from './vendor/pq/relayer/pay.mjs';
 const KEY_FILE = env('RELAYER_KEY_FILE', path.join(HERE, 'secret', 'relayer.key')), DATA = env('RELAYER_DATA', path.join(path.dirname(KEY_FILE), 'relayer-data')), [cmd, arg] = process.argv.slice(2), BASE = '/relay9/api';
-const list = (name, d) => env(name, d).split(/[\s,]+/).map(Number), VAULT = list('V9_VAULT', '2 5 6 20 20 60 60 100 100 300'), STAKE = BigInt(env('V9_STAKE', '1000')) * COIN, GAS = BigInt(env('V9_GAS', '200')) * COIN, URL_ = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz' + BASE);
+const list = (name, d) => env(name, d).split(/[\s,]+/).map(Number), VAULT = list('V9_VAULT', '2 5 6 250 20 60 60 100 100 300'), STAKE = BigInt(env('V9_STAKE', '1000')) * COIN, GAS = BigInt(env('V9_GAS', '200')) * COIN, URL_ = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz' + BASE);
 const deployed = () => load(DEPLOYED) ?? die('V9 is not installed: ./v9-cmd.sh deploy');
 
 if (cmd === 'init') {
@@ -58,6 +59,7 @@ const commands = {
   async unfund() { const s = await state(); for (const p of s.pools) { if (p.vault) await send(wallet, 'vault', { to: p.address, data: call('unfund(uint256)', p.vault) }); if (p.stake > p.locked) await send(wallet, 'stake', { to: p.address, data: call('unstake(uint256)', p.stake - p.locked) }); } table(await state()); },
   async serve() {
     let relayer = null, why = 'starting', low = false, settled = 0; const limits = { perIpHour: Number(env('RELAY9_PER_IP_HOUR', '120')), dailyCap: Number(env('RELAY9_DAILY_CAP', '2000')) };
+    const guests = createGuests({ file: env('GUEST_FILE', path.join(path.dirname(KEY_FILE), 'guests.json')), perIpDay: Number(env('RELAY9_GUEST_PER_IP_DAY', '3')), dailyCap: Number(env('RELAY9_GUEST_DAILY_CAP', '200')), log });
     async function begin() {
       if (!wallet) throw new Error('no key yet: ./v9-cmd.sh relayer-init, then restart the service'); const d = load(DEPLOYED); if (!d) throw new Error('V9 is not installed yet');
       return createPayRelayer({ rpc, prover, contract: d.pay, pools: d.pools.map((p) => p.address), signer: signerOf(wallet), store: fileStore(DATA), fromBlock: d.deployBlock, mover: d.mover, log, ...limits });
@@ -71,8 +73,9 @@ const commands = {
     const answer = (res, status, body) => { res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
     createServer(async (q, a) => {
       if (!q.url.startsWith(BASE + '/')) return answer(a, 404, { error: 'Not found.' }); q.url = q.url.slice(BASE.length); const path_ = q.url.split('?')[0];
-      if (q.method === 'GET' && path_ === '/status') { try { return answer(a, 200, relayer ? { enabled: !low, settledSecondsAgo: Math.round((Date.now() - settled) / 1000), ...(await relayer.status()), balance: lth(await provider.getBalance(wallet.address)) } : { enabled: false }); } catch (e) { log('status: ' + reason(e)); return answer(a, 503, { error: 'The relayer has trouble with its node. Try again.' }); } }
-      if (q.method !== 'OPTIONS' && (!relayer || (low && ['/pay', '/withdraw', '/move'].includes(path_)))) { q.resume(); return answer(a, 503, { error: 'The relayer is not ready. Try again later.' }); }
+      if (q.method === 'GET' && path_ === '/status') { try { return answer(a, 200, relayer ? { enabled: !low, settledSecondsAgo: Math.round((Date.now() - settled) / 1000), guest: guests.status(), ...(await relayer.status()), balance: lth(await provider.getBalance(wallet.address)) } : { enabled: false }); } catch (e) { log('status: ' + reason(e)); return answer(a, 503, { error: 'The relayer has trouble with its node. Try again.' }); } }
+      if (q.method !== 'OPTIONS' && (!relayer || (low && ['/pay', '/withdraw', '/move', '/guest'].includes(path_)))) { q.resume(); return answer(a, 503, { error: 'The relayer is not ready. Try again later.' }); }
+      if (q.method === 'POST' && path_ === '/guest') { q.resume(); try { const r = guests.take(ipOf(q)); return answer(a, r.status, r.body); } catch (e) { log('test wallets: ' + e.message); return answer(a, 503, { error: 'Test wallets are not ready yet.' }); } }
       return handler(relayer, { ipOf, log })(q, a);
     }).listen(Number(env('PORT', '8091')), () => log('listening')); turn();
   },

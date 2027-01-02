@@ -282,7 +282,7 @@ services:
     restart: unless-stopped
     user: "1000:1000"
     working_dir: /tmp
-    command: sh -c 'mkdir -p /tmp/app && cd /v9 && cp -r package.json package-lock.json lib.mjs relayer.mjs vendor /tmp/app/ && cd /tmp/app && npm ci --omit=dev --no-audit --no-fund --cache /tmp/npm >/dev/null 2>&1 && exec node relayer.mjs serve'
+    command: sh -c 'mkdir -p /tmp/app && cd /v9 && cp -r package.json package-lock.json lib.mjs guests.mjs relayer.mjs vendor /tmp/app/ && cd /tmp/app && npm ci --omit=dev --no-audit --no-fund --cache /tmp/npm >/dev/null 2>&1 && exec node relayer.mjs serve'
     depends_on:
       - nitro
     environment:
@@ -292,11 +292,14 @@ services:
       RELAYER_KEY_FILE: /secret/relayer.key
       RELAY9_PER_IP_HOUR: ${RELAY9_PER_IP_HOUR:-120}
       RELAY9_DAILY_CAP: ${RELAY9_DAILY_CAP:-2000}
+      RELAY9_GUEST_PER_IP_DAY: ${RELAY9_GUEST_PER_IP_DAY:-3}
+      RELAY9_GUEST_DAILY_CAP: ${RELAY9_GUEST_DAILY_CAP:-200}
     volumes:
       - ./v9/package.json:/v9/package.json:ro
       - ./v9/package-lock.json:/v9/package-lock.json:ro
       - ./v9/lib.mjs:/v9/lib.mjs:ro
       - ./v9/relayer.mjs:/v9/relayer.mjs:ro
+      - ./v9/guests.mjs:/v9/guests.mjs:ro
       - ./v9/vendor:/v9/vendor:ro
       - ./v9/secret/relayer:/secret
       - ./v9/out:/out:ro
