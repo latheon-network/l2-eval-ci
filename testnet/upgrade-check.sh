@@ -13,7 +13,7 @@ VOL=$(docker volume ls -q | grep -x 'latheon-testnet_nitro-data' || true)
 echo "downloading the new image, the chain keeps running ..."; docker pull -q "$NEW" > /dev/null
 accepts() {   # $1 image, $2 config; the node reads the config, prints it and leaves, without network and without the chain's data
   # shellcheck disable=SC2086
-  timeout 90 docker run --rm --network none -v "$2:/config/node-config.json:ro" "$1" --conf.file /config/node-config.json ${NITRO_EXTRA_ARGS:-} --conf.dump > /dev/null 2>&1
+  timeout 90 docker run --rm --network none -v "$2:/config/node-config.json:ro" "$1" --conf.file /config/node-config.json --execution.rpc.tx-fee-cap=20 ${NITRO_EXTRA_ARGS:-} --conf.dump > /dev/null 2>&1
 }
 BAD=$(mktemp); trap 'rm -f "$BAD"' EXIT; echo '{"no-such-setting": 1}' > "$BAD"; chmod 644 "$BAD"
 if accepts "$NEW" "$BAD"; then echo "NOT OK: this check lets a wrong config pass, so it proves nothing"; exit 1; fi

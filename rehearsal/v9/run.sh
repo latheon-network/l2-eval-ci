@@ -12,10 +12,12 @@ v9() { (cd "$T" && ./v9-cmd.sh "$@"); }; old() { (cd "$T" && ./latheon-cmd.sh "$
 
 trap stop EXIT; say "a chain like ours"; cp "$T/.env.example" "$T/.env"; sed -i 's|^RPC_HOST=.*|RPC_HOST=rpc.localhost|; s|^EXPLORER_HOST=.*|EXPLORER_HOST=explorer.localhost|; s|^TLS_LINE=.*|TLS_LINE="tls internal"|' "$T/.env"
 config "$CFG"; chmod -R a+rX "$CFG"; init "$NITRO_IMAGE" $VOLUME > "$OUT/init.txt" 2>&1 || { tail -20 "$OUT/init.txt"; exit 1; }
-start "$NITRO_IMAGE" $VOLUME --http.addr=0.0.0.0 --http.port=8449 --http.vhosts='*' || exit 1
+FLAG=$(sed -n "s/.*node-config.json \(--execution.rpc.tx-fee-cap=[0-9]*\) .*/\1/p" "$T/docker-compose.yml"); [ -n "$FLAG" ] || { echo "no fee cap in docker-compose.yml"; exit 1; }   # the server's own
+node_() { start "$NITRO_IMAGE" $VOLUME --http.addr=0.0.0.0 --http.port=8449 --http.vhosts='*' "$@"; }; node_ || exit 1
 for s in deploy deploy-v8 deploy-v81 deploy-v81-pools; do ok "$s" old $s || exit 1; done
 no "V9 is refused before ArbOS 61" "runs ArbOS 51" v9 plan
 ok "ArbOS 61 and the prices of the test chain" node chain.mjs || exit 1
+no "without the cap in docker-compose.yml a dear transaction is refused" "exceeds the configured cap" node chain.mjs costly; stop; node_ "$FLAG" || exit 1; ok "with it the same transaction goes through" node chain.mjs costly
 
 say "V9's contracts"; ok "plan, without a key" env -u DEPLOYER_KEY DEPLOYER_ADDRESS=$OWNER "$T/v9-cmd.sh" plan; tail -3 "$OUT/last.txt"
 # stopped in the middle, as a lost connection would do it, then run again
