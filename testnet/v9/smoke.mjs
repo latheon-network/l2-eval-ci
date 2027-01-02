@@ -1,11 +1,13 @@
 // V9 on the test chain as people would use it, with real proofs and the running relayer (RELAY9_URL), paid by the deployer: a deposit, a payment with a
-// receipt, a refund, a withdrawal to an empty address, one without the relayer, and notes moved from V8.1 and V8. About 200 LTH; what is left stays under
+// receipt, a refund, a withdrawal to an empty address, one without the relayer, notes moved from V8.1 and V8,
+// and a challenge that the relayer must answer by itself. About 200 LTH; what is left stays under
 // keys in STATE_DIR/v9-smoke-*.json, written before any money moves.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { COIN, DEPLOYED, L3_RPC, OLD_DIR, OUT_DIR, STATE_DIR, VENDOR, circuit, deployer, die, env, ethers, hostOf, load, log, lth, prover, provider, reason, require, rpc, save, send, walletStore } from './lib.mjs';
+import { COIN, DEPLOYED, L3_RPC, OLD_DIR, OUT_DIR, STATE_DIR, VENDOR, circuit, deployer, die, env, ethers, hostOf, load, log, lth, prover, provider, reason, require, rpc, save, send, sleep, view, walletStore } from './lib.mjs';
 import { HybridPools, HybridWallet, PayRelayer, checkProof, keyToString, newKey, readPaper } from './vendor/pq/sdk/src/wallet.js';
 import { OldNotes } from './vendor/pq/sdk/src/move.js';
+import { CLAIM_STATE, FastPool, KIND, calldata } from './vendor/pq/sdk/src/fast.js';
 import { oldSdk } from './vendor/pq/sdk/src/old.js';
 const d = load(DEPLOYED) ?? die('V9 is not installed: ./v9-cmd.sh deploy'), url = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz/relay9/api'), w = deployer(), host = hostOf(), run = Date.now(), steps = {}; let failed = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? '   ✔' : '   FAIL'} ${name}${detail !== '' ? '   ' + detail : ''}`); steps[name] = !!ok; if (!ok) failed++; }, why = async (p) => { try { await p; return 'accepted'; } catch (e) { return reason(e); } }, balance = (a) => provider.getBalance(a);
@@ -37,6 +39,12 @@ async function main() {
   const reg = loadDeployments(cfg), routers = ['v8.1', 'v8'].map((v) => routerById(reg, `${net}:LTH:${v}`)), old = await OldNotes.connect({ rpc, prover, old: oldSdk({ provider, circuit }), routers, mover: d.mover }); let sum = 0;
   for (const [r, v, coins] of [[routers[0], 'V8.1', 16], [routers[1], 'V8', 11]]) {
     const k = (await depositAny(w, r, BigInt(coins) * COIN)).masterKey; save(path.join(STATE_DIR, `v9-smoke-${run}-${v}.json`), { key: String(k) }); const f = await old.find(k), m = await buyer.moveIn(old, f.unspent); await gas(`${coins} moved from ${v}`, m.txHashes[0]); sum += coins; check(`${coins} moved from ${v}, the old key is empty`, m.moved === coins && (await old.find(k)).balance === 0 && buyer.state.balance === before + sum);
+  }
+  log('5. Somebody objects to an honest payment'); {
+    const pool = await FastPool.connect({ rpc, prover, address: d.pools.find((p) => p.coins === 50).address }), mine = s.pools.find((p) => p.address === pool.address).relayerIndex, head = await provider.getBlockNumber(), open = []; for (const b of await pool.batches(d.deployBlock, head)) if (b.relayer === mine && (await pool.batch(b.batch)).time + pool.window > Date.now() / 1000 + 600) open.push(b);
+    const b = open.at(-1); check('a payment of the relayer that can still be challenged', b); const [C] = await view(d.registry, 'bonds() view returns (uint256,uint256,uint256)'), r = await send(w, 'challenge', { to: pool.address, data: calldata.challenge(prover, b.batch, b.claims, 0, KIND.INVALID), value: C }); await gas('a challenge with a bond of 1 LTH', r.hash); let x; const t0 = Date.now();
+    for (let i = 0; i < 60 && (x = await pool.claimState(b.batch, 0)).state === CLAIM_STATE.CHALLENGED; i++) await sleep(5000); check('the relayer defended it by itself with the whole proof', x.state === CLAIM_STATE.DEFENDED, `${Math.round((Date.now() - t0) / 1000)} s`);
+    const logs = await provider.getLogs({ address: pool.address, fromBlock: r.blockNumber + 1 }); for (const h of new Set(logs.map((l) => l.transactionHash))) { const tx = await provider.getTransaction(h); if (tx.from.toLowerCase() === s.address && tx.data.length > 60000) await gas('the defence', h); }
   }
   check('no contract keeps a coin', (await Promise.all([d.router, d.pay, d.mover].map(balance))).every((b) => b === 0n));
   save(path.join(OUT_DIR, 'latheon-smoke-v9.json'), { time: new Date().toISOString(), commit: d.commit, chainId: d.network.chainId, relayer: s.address, steps }, 0o644); log(failed ? `${failed} checks FAILED` : 'All checks passed'); process.exit(failed ? 1 : 0);

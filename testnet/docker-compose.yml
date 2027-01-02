@@ -32,7 +32,9 @@ services:
     restart: unless-stopped
     depends_on:
       - parent-rpc
-    command: --conf.file /config/node-config.json ${NITRO_EXTRA_ARGS:-}
+    # tx-fee-cap: nitro refuses by itself whatever might cost more than 1 coin (gas limit times the highest price offered). The price of data on this chain
+    # rises to where a transaction with a whole post-quantum proof costs about that much: V9's withdrawal without a relayer, the relayer's defence.
+    command: --conf.file /config/node-config.json --execution.rpc.tx-fee-cap=20 ${NITRO_EXTRA_ARGS:-}
     volumes:
       - nitro-data:/home/user/.arbitrum
       - ./chain/secret/node-config.json:/config/node-config.json:ro
