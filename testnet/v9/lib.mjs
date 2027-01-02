@@ -26,7 +26,7 @@ export const signerOf = (wallet) => ({ address: wallet.address, sendTransaction:
 export async function send(wallet, label, tx) {
   let sent; try { sent = await wallet.sendTransaction(tx); } catch (e) { throw new Error(`${label}: ${reason(e)}`); }
   const r = await sent.wait().catch((e) => e.receipt); if (r?.status !== 1) throw new Error(`${label}: the transaction failed: ${sent.hash}`);
-  const raw = await provider.send('eth_getTransactionReceipt', [r.hash]), l1 = BigInt(raw.gasUsedForL1 ?? 0); return Object.assign(r, { l2: Number(r.gasUsed - l1), l1: Number(l1), fee: r.fee });
+  const raw = await provider.send('eth_getTransactionReceipt', [r.hash]), l1 = BigInt(raw.gasUsedForL1 ?? 0); return Object.assign(r, { l2: Number(r.gasUsed - l1), l1: Number(l1) });
 }
 export function reason(e) { const d = e?.data ?? e?.info?.error?.data ?? e?.error?.data; if (typeof d === 'string' && d.startsWith('0x08c379a0')) try { return ethers.AbiCoder.defaultAbiCoder().decode(['string'], '0x' + d.slice(10))[0]; } catch { /* below */ } return e?.reason || e?.shortMessage || e?.message || String(e); }
 

@@ -35,12 +35,12 @@
   "sdk/src/relayer.js": "f02d8efb0c65dc6bcdb10d3d810ff576d9332e3cb2e6b6a9c9817f19b03745f1",
   "sdk/src/report.js": "9a4c75d8704222f8396ffb911e66905e065942097ee318bcd08c903c78381b38",
   "sdk/src/router.js": "df06c63d23655946723d32bc69fc5b29c9a39c2af78eeec81a2c71f53da65b82",
-  "programs/verifier.wasm.br": "ad7918821bfb2e54d09efc08d04178119c4011f07a6ab2bfd04d8650b61dd045",
-  "programs/hybrid-registry.wasm.br": "a19b3cf4f901359ae166465757a964eaae22e6fe464a62af536324a13f0add22",
-  "programs/hybrid.wasm.br": "4a7e091fa8c354954627d4080c3b5f0ff772a4c799dcf5ec62719b68d2176d0d",
-  "programs/hybrid-router.wasm.br": "edffac8f054cefc762990316faac290cd175747b5fb7def4d92b68ae60e88829",
-  "programs/hybrid-pay.wasm.br": "db6538cb35e48b61db3e6fa58b209aa22d6466014af594075b2be65bdeb844f3",
-  "latheon_pq.wasm": "7b65b7d461eb2f774f54f150ae95f0128a4ffbd349a7b71f5edc1d08ec5a23c2",
+  "programs/verifier.wasm.br": "93901b9fed854f957dbfd1d745cc81f8ba2b48caec7de55acf1b50447676cd48",
+  "programs/hybrid-registry.wasm.br": "16c51152b0f70b753da5f0ffd0ff8f5af19f7d1fe9c2d11b292409525586c5e1",
+  "programs/hybrid.wasm.br": "b846232f79de9f2cc0447679a1d307f70aea52de3b878df3a17f26de3b1e75ef",
+  "programs/hybrid-router.wasm.br": "1c087b46a6bc60dab101e4d7ec3465845eb459e0f9b86c167c035e0837eb1394",
+  "programs/hybrid-pay.wasm.br": "6c05ccb27ca84d8e684c3026671d9ab16998b3d55d61df8f45de80f1791488f4",
+  "latheon_pq.wasm": "6919d0fd6eb18ee60efcc725cf6b7b87d55a3d6ac5a87aa92fef89e38936e836",
   "LatheonMoveV9.json": "08d927d9cbaa76b460672992c9aa2c3bf64faea2ffa71140134581b940a6d375"
  }
 }
