@@ -25,8 +25,9 @@ async function main() {
   { const to = ethers.Wallet.createRandom().address, n = buyer.state.unspent.at(-1), r = await send(w, 'withdrawal without the relayer', plain(await buyer.withdrawTx(n, to))); await gas('withdrawal without the relayer', r.hash); await buyer.scan({ minBlock: r.blockNumber }); check(`${n.coins} without any relayer`, (await balance(to)) === BigInt(n.coins) * COIN && buyer.state.balance === 91 - n.coins); }
 
   if (env('V9_SMOKE_BIG', '')) {
-    log('   the largest note, there and back'); const big = await wallet('big'), r = await send(w, 'deposit of 50000', plain(await big.depositTx(50000))); await big.scan({ minBlock: r.blockNumber }); const before = await balance(w.address), x = await big.withdraw(50000, w.address); await gas('withdrawal of 50000 through the relayer', x.sent[0].txHash);
-    check('50,000 in one note, back at the deployer', x.sent.length === 1 && (await balance(w.address)) - before === 50000n * COIN);
+    log('   the largest note, there and back'); const big = await wallet('big'), r = await send(w, 'deposit of 50000', plain(await big.depositTx(50000))); await big.scan({ minBlock: r.blockNumber }); const t = ethers.Wallet.createRandom().connect(provider); save(path.join(STATE_DIR, `v9-smoke-${run}-big-address.json`), { key: t.privateKey });
+    const x = await big.withdraw(50000, t.address); await gas('withdrawal of 50000 through the relayer', x.sent[0].txHash); check('50,000 in one note at a new address, to the last unit', x.sent.length === 1 && (await balance(t.address)) === 50000n * COIN);   // not at the deployer: it may earn the chain's fees
+    await send(t, 'back to the deployer', { to: w.address, value: 49999n * COIN }); check('and back to the deployer, 1 LTH left for the fee', (await balance(t.address)) < COIN);
   }
   log('4. From V8.1 and V8'); const { loadDeployments, routerById } = require('./vendor/sdk/src/deployments.js'), { depositAny } = require('./vendor/sdk/src/router.js'), before = buyer.state.balance;
   const cfg = JSON.parse(readFileSync(path.join(VENDOR, 'sdk/deployments.json'), 'utf8')), net = 'latheon-testnet', v81 = load(path.join(OLD_DIR, 'latheon-deployments-v81.json')), v8 = load(path.join(OLD_DIR, 'latheon-deployments-v8.json'));
