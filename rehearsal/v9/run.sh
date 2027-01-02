@@ -4,7 +4,7 @@
 # Results in $OUT. README.md in testnet/v9 says what was found.
 set -uo pipefail
 cd "$(dirname "$0")"; OUT=${OUT:-$PWD/out}; export OUT; CFG=$OUT/cfg; mkdir -p "$CFG"; chmod 755 "$OUT" "$CFG"; . ../arbos61/node.sh; . <(grep '^NITRO_IMAGE=' ../../testnet/.env.example)
-RPC=http://127.0.0.1:8449; export L3_RPC=$RPC DEPLOYER_KEY=$KEY V8_TIMELOCK_DELAY=60 SMOKE_BIG=no V9_DOCKER_ARGS="--add-host explorer.localhost:127.0.0.1 -e NODE_TLS_REJECT_UNAUTHORIZED=0 -e NODE_NO_WARNINGS=1"; bad=0
+RPC=http://127.0.0.1:8449; export L3_RPC=$RPC DEPLOYER_KEY=$KEY V8_TIMELOCK_DELAY=60 SMOKE_BIG=no V9_SMOKE_BIG=1 V9_DOCKER_ARGS="--add-host explorer.localhost:127.0.0.1 -e NODE_TLS_REJECT_UNAUTHORIZED=0 -e NODE_NO_WARNINGS=1"; bad=0
 T=$(cd ../../testnet && pwd); say() { echo; echo "======== $*"; }
 ok() { local name=$1; shift; "$@" > "$OUT/last.txt" 2>&1; local rc=$?; { echo "=== $name"; cat "$OUT/last.txt"; } >> "$OUT/log.txt"; if [ $rc = 0 ]; then echo "PASS $name" | tee -a "$OUT/checks.txt"; else echo "FAIL $name" | tee -a "$OUT/checks.txt"; tail -25 "$OUT/last.txt"; bad=1; fi; return $rc; }
 no() { local name=$1 want=$2; shift 2; if "$@" > "$OUT/last.txt" 2>&1 || ! grep -q "$want" "$OUT/last.txt"; then echo "FAIL $name" | tee -a "$OUT/checks.txt"; tail -5 "$OUT/last.txt"; bad=1; else echo "PASS $name: $(grep "$want" "$OUT/last.txt" | cut -c1-160)" | tee -a "$OUT/checks.txt"; fi; }   # refused, and for the reason expected
@@ -19,7 +19,7 @@ ok "ArbOS 61 and the prices of the test chain" node chain.mjs || exit 1
 
 say "V9's contracts"; ok "plan, without a key" env -u DEPLOYER_KEY DEPLOYER_ADDRESS=$OWNER "$T/v9-cmd.sh" plan; tail -3 "$OUT/last.txt"
 # stopped in the middle, as a lost connection would do it, then run again
-v9 deploy > "$OUT/stopped.txt" 2>&1 & for _ in $(seq 1 600); do grep -q 'pool-500:' "$OUT/stopped.txt" && break; sleep 0.1; done; docker ps -q --filter ancestor=node:22-bookworm-slim | xargs -r docker kill > /dev/null; wait $! 2>/dev/null; echo "stopped after:"; tail -3 "$OUT/stopped.txt"; if grep -q 'pool-500:' "$OUT/stopped.txt" && ! grep -q 'mover:' "$OUT/stopped.txt"; then echo "PASS it was stopped in the middle" | tee -a "$OUT/checks.txt"; else echo "FAIL it was stopped in the middle" | tee -a "$OUT/checks.txt"; bad=1; fi
+v9 deploy > "$OUT/stopped.txt" 2>&1 & for _ in $(seq 1 900); do grep -q 'pool-500:' "$OUT/stopped.txt" && break; sleep 0.1; done; docker ps -q --filter ancestor=node:22-bookworm-slim | xargs -r docker kill > /dev/null; wait $! 2>/dev/null; echo "stopped after:"; tail -3 "$OUT/stopped.txt"; if grep -q 'pool-500:' "$OUT/stopped.txt" && ! grep -q 'mover:' "$OUT/stopped.txt"; then echo "PASS it was stopped in the middle" | tee -a "$OUT/checks.txt"; else echo "FAIL it was stopped in the middle" | tee -a "$OUT/checks.txt"; bad=1; fi
 ok "deploy, continued after it was stopped" v9 deploy || exit 1; cat "$OUT/last.txt"; cp "$T/v9/out/latheon-deployments-v9.json" "$OUT/"
 ok "deploy again changes nothing" v9 deploy; cmp "$T/v9/out/latheon-deployments-v9.json" "$OUT/latheon-deployments-v9.json" && echo "PASS the same result" | tee -a "$OUT/checks.txt" || bad=1
 

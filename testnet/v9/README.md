@@ -7,7 +7,7 @@ and a withdrawal needs both proofs.
 | File | What it does |
 |---|---|
 | `../v9-cmd.sh` | the operator's commands; without an argument it lists them |
-| `deploy.mjs` | installs verifier, registry, nine pools, router, payment contract and the contract that moves notes of V8 and V8.1; reads everything back; first note into every pool |
+| `deploy.mjs` | installs verifier, registry, ten pools (1 to 50,000 LTH), router, payment contract and the contract that moves notes of V8 and V8.1; reads everything back; first note into every pool |
 | `relayer.mjs` | the service `relayer-v9` at `/relay9/api` and its commands |
 | `smoke.mjs` | a deposit, a payment with a receipt, a refund, withdrawals with and without the relayer, moves from V8.1 and V8 |
 | `vendor/` | programs, prover, SDK and relayer of Latheon at the commit in `manifest.json`, unchanged; `build.mjs` makes it, the workflow rebuilds and compares it |
@@ -19,7 +19,7 @@ Every command can be run again. 18 hours later `relayer-status` must show nothin
 
 ## What to know
 
-- **It needs money.** 16,666 LTH as the first notes, which stay in the pools (their key: `secret/deploy/v9-first-notes.json`), and about 130,000 LTH for the relayer (`V9_VAULT`, `V9_STAKE`, `V9_GAS`). The relayer pays at
+- **It needs money.** 66,666 LTH as the first notes, which stay in the pools (their key: `secret/deploy/v9-first-notes.json`), and about 231,000 LTH for the relayer (`V9_VAULT`, `V9_STAKE`, `V9_GAS`). The relayer pays at
   once and gets its money back 18 hours later; when a vault is empty, payments out of that pool wait. `relayer-unfund` takes out what is free.
 - **The relayer must run.** Once a minute it finishes, defends and settles. A challenge that stays unanswered for 18 hours costs 2 LTH of stake a claim and the money it paid out. The server check raises the alarm after 30 minutes.
 - **Who can change what.** The registry (verifiers, mode, bonds) only the deployer, and only after 7 days; deposits can be paused by the V8 timelock (24 hours); withdrawals by nobody. One development key stands behind both.

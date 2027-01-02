@@ -24,6 +24,10 @@ async function main() {
   log('3. Out of the pools'); { const to = ethers.Wallet.createRandom().address, r = await buyer.withdraw(50, to); for (const x of r.sent) await gas(`withdrawal of ${x.coins} through the relayer`, x.txHash); check('50 at an address that never had a coin', (await balance(to)) === 50n * COIN && buyer.state.balance === 91); }
   { const to = ethers.Wallet.createRandom().address, n = buyer.state.unspent.at(-1), r = await send(w, 'withdrawal without the relayer', plain(await buyer.withdrawTx(n, to))); await gas('withdrawal without the relayer', r.hash); await buyer.scan({ minBlock: r.blockNumber }); check(`${n.coins} without any relayer`, (await balance(to)) === BigInt(n.coins) * COIN && buyer.state.balance === 91 - n.coins); }
 
+  if (env('V9_SMOKE_BIG', '')) {
+    log('   the largest note, there and back'); const big = await wallet('big'), r = await send(w, 'deposit of 50000', plain(await big.depositTx(50000))); await big.scan({ minBlock: r.blockNumber }); const before = await balance(w.address), x = await big.withdraw(50000, w.address); await gas('withdrawal of 50000 through the relayer', x.sent[0].txHash);
+    check('50,000 in one note, back at the deployer', x.sent.length === 1 && (await balance(w.address)) - before === 50000n * COIN);
+  }
   log('4. From V8.1 and V8'); const { loadDeployments, routerById } = require('./vendor/sdk/src/deployments.js'), { depositAny } = require('./vendor/sdk/src/router.js'), before = buyer.state.balance;
   const cfg = JSON.parse(readFileSync(path.join(VENDOR, 'sdk/deployments.json'), 'utf8')), net = 'latheon-testnet', v81 = load(path.join(OLD_DIR, 'latheon-deployments-v81.json')), v8 = load(path.join(OLD_DIR, 'latheon-deployments-v8.json'));
   Object.assign(cfg.networks[net], { chainId: d.network.chainId, rpcUrl: L3_RPC, v81Verifier: v81.verifiers.withdraw, ...(v8.verifiers?.withdraw ? { v8Verifier: v8.verifiers.withdraw } : {}) }); const now = { 'v8.1-native': v81, 'v8-native': v8 };   // the addresses of this chain, which in the rehearsal are not the test chain's

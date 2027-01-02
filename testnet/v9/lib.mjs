@@ -8,7 +8,7 @@ import { createHost } from './vendor/pq/sdk/src/host.js';
 export const HERE = path.dirname(new URL(import.meta.url).pathname), VENDOR = path.join(HERE, 'vendor'), require = createRequire(import.meta.url);
 export const env = (k, d) => process.env[k]?.trim() || d, COIN = 10n ** 18n, lth = (x) => ethers.formatEther(x);
 export const L3_RPC = env('L3_RPC', 'http://127.0.0.1:8449'), STATE_DIR = env('STATE_DIR', path.join(HERE, 'secret')), OUT_DIR = env('OUT_DIR', path.join(HERE, 'out')), OLD_DIR = env('OLD_DIR', path.join(HERE, '..', 'latheon', 'out'));
-export const SIZES = [10000, 5000, 1000, 500, 100, 50, 10, 5, 1], DEPLOYED = path.join(OUT_DIR, 'latheon-deployments-v9.json');
+export const SIZES = [50000, 10000, 5000, 1000, 500, 100, 50, 10, 5, 1], DEPLOYED = path.join(OUT_DIR, 'latheon-deployments-v9.json');
 export const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a), die = (m) => { console.error('\nERROR: ' + m); process.exit(1); }, sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 export const load = (p, d = null) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : d);
 /** Whole or not at all: a file with keys must survive a power cut. */

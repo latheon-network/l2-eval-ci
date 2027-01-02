@@ -1,10 +1,10 @@
 // Installs V9 (docs/pq-release-design.md in latheon-network/Latheon) on the Latheon test chain, next to everything that is there. Nothing deployed
 // before is changed: V8 and V8.1 stay in use, their deposits stay open.
-//   the STARK verifier, the registry (mode BOTH, 7-day timelock), nine hybrid pools, the deposit router, the payment contract (Stylus programs),
+//   the STARK verifier, the registry (mode BOTH, 7-day timelock), ten hybrid pools, the deposit router, the payment contract (Stylus programs),
 //   and LatheonMoveV9, which moves notes of the V8 and V8.1 pools.
 // Taken from the chain as it is: PoseidonT3, the classic verifier of V8.1 (withdraw_v7), the V8 timelock as guardian (it can pause deposits, never withdrawals).
 // Then every value is read back and one note is put into every pool: the first deposit of a pool costs more, and without them a large first deposit
-// would not fit one transaction. These 16,666 LTH stay in the pools; their key is in STATE_DIR/v9-first-notes.json.
+// would not fit one transaction. These 66,666 LTH stay in the pools; their key is in STATE_DIR/v9-first-notes.json.
 //
 //   node deploy.mjs plan      reads only: what is missing and whether the money suffices
 //   node deploy.mjs           DEPLOYER_KEY; can be stopped and run again: what is done is kept in STATE_DIR/v9-deploy.json
@@ -61,7 +61,7 @@ async function main() {
     const [d, reg, g, id, hasher, cctx, paused, fast] = await Promise.all([view(p, 'denomination() view returns (uint256)'), view(p, 'registry() view returns (address)'), view(p, 'guardian() view returns (address)'), view(p, 'deployChainId() view returns (uint256)'), view(p, 'classicHasher() view returns (address)'), view(p, 'classicCtx() view returns (uint256)'), view(p, 'depositsPaused() view returns (bool)'), view(p, 'fastPathParams() view returns (uint256,uint256)')]);
     ok(d === BigInt(SIZES[i]) * COIN && same(reg, registry) && same(g, guardian) && id === chainId && same(hasher, poseidon) && !paused && Number(fast[0]) === WINDOW && Number(fast[1]) === WINDOW && cctx === BigInt(ethers.keccak256(abi.encode(['string', 'uint256', 'address'], ['latheon.v8.ctx', chainId, p]))) % P, `pool ${SIZES[i]}: size, registry, guardian, chain, hash, 18-hour windows, deposits open`);
   }
-  const hp = await HybridPools.connect({ rpc, prover, host, contract: pay, addresses: pools, router, fromBlock: Math.min(...Object.values(st.tx).map((t) => t.block)) }); ok(hp.coins.join() === SIZES.join(), 'router and payment contract: the same nine pools in the same order');
+  const hp = await HybridPools.connect({ rpc, prover, host, contract: pay, addresses: pools, router, fromBlock: Math.min(...Object.values(st.tx).map((t) => t.block)) }); ok(hp.coins.join() === SIZES.join(), 'router and payment contract: the same ten pools in the same order');
   ok(same(await view(mover, 'router() view returns (address)'), router) && Number(await view(mover, 'poolCount() view returns (uint256)')) === old.length && (await Promise.all(old.map((a, i) => view(mover, 'pools(uint256) view returns (address)', i)))).every((a, i) => same(a, old[i])), `mover: ${old.length} old pools, this router`);
   ok(/Not the guardian/.test(await refused(pools[0], call('setDepositsPaused(bool)', true), w.address)), 'the deployer cannot pause a pool past the timelock');
   const nobody = ethers.Wallet.createRandom().address; ok((await refused(registry, call('propose(uint8,uint256)', 3, 3), nobody)) !== 'accepted', 'a stranger cannot propose a change');
@@ -71,7 +71,7 @@ async function main() {
   if (!k) { k = { text: keyToString(prover, chainId, newKey()), what: 'the key of the first note of every V9 pool', lanes: {} }; save(keyFile, k); }
   const { keyFromString } = await import('./vendor/pq/sdk/src/wallet.js'), wallet = new HybridWallet({ pools: hp, relayer: new PayRelayer('http://127.0.0.1:1'), key: keyFromString(prover, k.text).key, store: walletStore(path.join(STATE_DIR, 'v9-first-notes-lanes.json')) });
   await wallet.scan(); const empty = hp.list.filter((p) => !p.deposits.length).map((p) => p.coins);
-  if (empty.length === SIZES.length) { const r = await send(w, 'the first deposit', await wallet.depositTx(SUM).then(({ to, data, value }) => ({ to, data, value }))); log(`   ${SUM} LTH in nine notes, ${r.hash} (gas ${r.l2.toLocaleString('en-US')})`); await wallet.scan({ minBlock: r.blockNumber }); st.tx.first = { hash: r.hash, block: r.blockNumber, l2: r.l2 }; }
+  if (empty.length === SIZES.length) { const r = await send(w, 'the first deposit', await wallet.depositTx(SUM).then(({ to, data, value }) => ({ to, data, value }))); log(`   ${SUM} LTH in ten notes, ${r.hash} (gas ${r.l2.toLocaleString('en-US')})`); await wallet.scan({ minBlock: r.blockNumber }); st.tx.first = { hash: r.hash, block: r.blockNumber, l2: r.l2 }; }
   else for (const c of empty) { const r = await send(w, 'first note of ' + c, await wallet.noteTx(SIZES.indexOf(c)).then(({ to, data, value }) => ({ to, data, value }))); log(`   ${c} LTH, ${r.hash}`); await wallet.scan({ minBlock: r.blockNumber }); }
   ok(hp.list.every((p) => p.deposits.length > 0), 'no pool is empty'); await Promise.all(hp.list.map((p) => hp.trees(p))); ok(true, 'both trees of every pool are what this computer computes'); st.first = true; save(file, st);
 

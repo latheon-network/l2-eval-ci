@@ -18,7 +18,7 @@ import path from 'node:path';
 import { COIN, DEPLOYED, HERE, call, deployer, die, env, ethers, load, log, lth, prover, provider, reason, rpc, send, signerOf, view, walletOf } from './lib.mjs';
 import { createPayRelayer, fileStore, handler } from './vendor/pq/relayer/pay.mjs';
 const KEY_FILE = env('RELAYER_KEY_FILE', path.join(HERE, 'secret', 'relayer.key')), DATA = env('RELAYER_DATA', path.join(path.dirname(KEY_FILE), 'relayer-data')), [cmd, arg] = process.argv.slice(2), BASE = '/relay9/api';
-const list = (name, d) => env(name, d).split(/[\s,]+/).map(Number), VAULT = list('V9_VAULT', '5 6 20 20 60 60 100 100 300'), STAKE = BigInt(env('V9_STAKE', '1000')) * COIN, GAS = BigInt(env('V9_GAS', '200')) * COIN, URL_ = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz' + BASE);
+const list = (name, d) => env(name, d).split(/[\s,]+/).map(Number), VAULT = list('V9_VAULT', '2 5 6 20 20 60 60 100 100 300'), STAKE = BigInt(env('V9_STAKE', '1000')) * COIN, GAS = BigInt(env('V9_GAS', '200')) * COIN, URL_ = env('RELAY9_URL', 'https://explorer.testnet.latheon.xyz' + BASE);
 const deployed = () => load(DEPLOYED) ?? die('V9 is not installed: ./v9-cmd.sh deploy');
 
 if (cmd === 'init') {
