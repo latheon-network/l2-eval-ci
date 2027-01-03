@@ -1,0 +1,7 @@
+PROBLEM: контейнер nitro не запущен (docker compose ps)
+PROBLEM: контейнер parent-rpc не запущен (docker compose ps)
+ok: V9's relayer looked at its payments 26s ago
+PROBLEM: прокси RPC Arbitrum Sepolia не отвечает (docker compose logs --since 15m parent-rpc)
+ok: node log: 0 parent errors in 15 min
+ok: no 'batch sent' line in the node log (log rotated or node just started), batch check skipped
+status: fail

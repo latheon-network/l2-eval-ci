@@ -1,0 +1,70 @@
+{
+ "time": "2027-01-02T09:50:03.114Z",
+ "commit": "021358771303ccce1c1218dde7749551ced70be2",
+ "chainId": 60531373273,
+ "relayer": "0x9cbc5e3796298eea3232806907304832f4d56370",
+ "steps": {
+  "the relayer serves these contracts": true,
+  "deposit of 161 (4 notes) (transaction)": {
+   "hash": "0x9bac07fa4c51a139801ab82cc494f7dd6fe134dea6c484828a04a274cd038292",
+   "l2": 5526099,
+   "l1": 17217600,
+   "feeLTH": "0.0022743699"
+  },
+  "161 deposited, found in four notes": true,
+  "payment of 37 (transaction)": {
+   "hash": "0x741c728c06512948a9b24be0f41fa68c1a9bc5fdfbd671695744cd7a51884583",
+   "l2": 11313537,
+   "l1": 28560000,
+   "feeLTH": "0.0039873537",
+   "ms": 2190
+  },
+  "the shop sees 37, the buyer has 124": true,
+  "the same order cannot be paid again": true,
+  "the buyer proves the payment to one checker": true,
+  "refund of 17 (transaction)": {
+   "hash": "0x43da3c4311683fea75001c24871ac36fba0faff221792d3f2a69cc2f049e0282",
+   "l2": 8388891,
+   "l1": 24126400,
+   "feeLTH": "0.0032515291"
+  },
+  "17 came back": true,
+  "withdrawal of 50 through the relayer (transaction)": {
+   "hash": "0x368288e02715ff66b202aeebf4860c743de24e0edc9cb3e4bb773baee5e6813f",
+   "l2": 326377,
+   "l1": 8513600,
+   "feeLTH": "0.0008839977"
+  },
+  "50 at an address that never had a coin": true,
+  "withdrawal without the relayer (transaction)": {
+   "hash": "0xafa18407d939e79d4926378a0649bce81df1bebf396d76f32f4931dbbc37fbaf",
+   "l2": 2487347,
+   "l1": 1620440000,
+   "feeLTH": "0.1622927347"
+  },
+  "50 without any relayer": true,
+  "withdrawal of 50000 through the relayer (transaction)": {
+   "hash": "0xf3d5abbe1f57a6aa48578f3bffadf136ea9369a8262b3f0dcab032b823335457",
+   "l2": 360564,
+   "l1": 8323200,
+   "feeLTH": "0.0008683764"
+  },
+  "50,000 in one note at a new address, to the last unit": true,
+  "and back to the deployer, 1 LTH left for the fee": true,
+  "16 moved from V8.1 (transaction)": {
+   "hash": "0x418aa95c9f12aad7c71ce25d1e8a2b3eb11433a8a257d65c22cc2e5c9c3d54b1",
+   "l2": 5033005,
+   "l1": 41180800,
+   "feeLTH": "0.0046213805"
+  },
+  "16 moved from V8.1, the old key is empty": true,
+  "11 moved from V8 (transaction)": {
+   "hash": "0x8ff1f22367c122b2994deac5d0abe6282026e8c4dd5d0bf4f5bad23f1a4029ee",
+   "l2": 3521731,
+   "l1": 30273600,
+   "feeLTH": "0.0033795331"
+  },
+  "11 moved from V8, the old key is empty": true,
+  "no contract keeps a coin": true
+ }
+}

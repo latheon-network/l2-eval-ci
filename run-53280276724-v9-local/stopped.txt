@@ -1,0 +1,13 @@
+09:47:55 chain 60531373273, ArbOS 61, V9 of Latheon 0213587; 15 of 15 contracts to install, then a first note into every pool (66666 LTH, which stay in the pools)
+09:47:55 deployer 0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E, 999999.92412272 LTH
+09:47:55 1. Contracts
+09:47:55    verifier: 0xd1Aa1B583f2C086D0964600E0c79A95aCbc30A65  (gas 3,340,188 and 416,568,000 for data)
+09:47:55    verifier: activated (gas 3,797,538)
+09:47:55    registry: 0xb8F30164C4D1f62155F7a1115E68e605069689E4  (gas 1,554,586 and 172,747,200 for data)
+09:47:56    registry: activated (gas 3,272,734)
+09:47:56    pool-50000: 0x49117fC32930E324F2E9A7BeA588FFb26008b8eC  (gas 5,342,299 and 651,603,200 for data)
+09:47:56    pool-50000: activated (gas 4,594,894)
+09:47:57    pool-10000: 0x95e7a50F9bd7189C9e8D52462410C921592E821e  (gas 5,342,299 and 651,603,200 for data)
+09:47:57    pool-5000: 0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c  (gas 5,342,299 and 651,603,200 for data)
+09:47:57    pool-1000: 0x05d25474A141659BaA4497Afa7fa4a6932632A5a  (gas 5,342,283 and 651,576,000 for data)
+09:47:57    pool-500: 0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA  (gas 5,342,283 and 651,576,000 for data)
