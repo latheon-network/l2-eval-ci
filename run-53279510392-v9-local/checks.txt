@@ -1,0 +1,28 @@
+PASS deploy
+PASS deploy-v8
+PASS deploy-v81
+PASS deploy-v81-pools
+PASS V9 is refused before ArbOS 61: ERROR: the chain runs ArbOS 51; V9 is installed after the upgrade to 61, otherwise its programs stop answering at the upgrade
+PASS ArbOS 61 and the prices of the test chain
+PASS plan, without a key
+PASS it was stopped in the middle
+PASS deploy, continued after it was stopped
+PASS deploy again changes nothing
+PASS the same result
+PASS relayer-v9 and the proxy start before there is a key
+PASS it says that it is not ready
+PASS relayer-init
+PASS relayer-plan
+PASS setup without money is refused: ERROR: the relayer lacks 231000.0 LTH: ./v9-cmd.sh relayer-fund
+PASS relayer-fund
+PASS relayer-setup
+PASS the service restarts with its key
+PASS setup again sends nothing more
+PASS smoke
+PASS relayer-status
+PASS the payments lock stake until they are settled
+PASS the server check sees it
+PASS V8.1 works as before
+PASS a request over the limit: 413
+PASS the relayer has its money back
+PASS relayer-unfund
