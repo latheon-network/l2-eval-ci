@@ -1,0 +1,172 @@
+{
+ "note": "Latheon V9 on the test chain. Testnet only, not reviewed, not audited, development keys.",
+ "network": {
+  "id": "latheon-testnet",
+  "chainId": 60531373273,
+  "rpcUrl": "https://rpc.localhost",
+  "explorerUrl": "https://explorer.localhost"
+ },
+ "commit": "021358771303ccce1c1218dde7749551ced70be2",
+ "pay": "0xACCa32fcCaf3220c1A3a31F7a5f879C231320642",
+ "router": "0x22963655Fe6EbbfA46400E9F01012E54bAE543c4",
+ "mover": "0xE78b46AE59984D11A215B6F84C7de4CB111eF63C",
+ "registry": "0xFb8c3906979fA82ed9E9E18c3Ee21995761a13E7",
+ "verifiers": {
+  "stark": "0xd01207dD6Eb9359F7572f658de0CB4eC98858Da5",
+  "classic": "0x1B9CbDC65a7BebB0bE7F18d93A1896ea1FD46d7A"
+ },
+ "guardian": "0x75E0E92A79880Bd81A69F72983D03c75e2B33dC8",
+ "admin": "0x3f1Eae7D46d88F08fc2F8ed27FCb2AB183EB2d0E",
+ "poseidon": "0xda52b25ddB0e3B9CC393b0690Ac62245Ac772527",
+ "windows": {
+  "challenge": 64800,
+  "defence": 64800
+ },
+ "pools": [
+  {
+   "coins": 50000,
+   "address": "0x4De74F7B2a30a1Ee39b374f6F11859c334234A79"
+  },
+  {
+   "coins": 10000,
+   "address": "0xB51b7639e37150C8924d1Ee35bd3f338C8C9F89c"
+  },
+  {
+   "coins": 5000,
+   "address": "0x05d25474A141659BaA4497Afa7fa4a6932632A5a"
+  },
+  {
+   "coins": 1000,
+   "address": "0x2c3d95da9045d3825D3B9d17d57Ba18157B08fFA"
+  },
+  {
+   "coins": 500,
+   "address": "0x0702AA6Ec5fbC66a4CcdDaaa9B29CB667F6528e3"
+  },
+  {
+   "coins": 100,
+   "address": "0x858c481353E5CD7485c35FcEc35b2c9150218d93"
+  },
+  {
+   "coins": 50,
+   "address": "0xD542490eBA60E4B4d28d23c5B392b1607438F3cc"
+  },
+  {
+   "coins": 10,
+   "address": "0x663e903Ff15A0e911258cEA2116b2071e80fED68"
+  },
+  {
+   "coins": 5,
+   "address": "0xED7EC2d4d4d9a6a702769679FB5A36f55EBf197B"
+  },
+  {
+   "coins": 1,
+   "address": "0x9268bB5C5f6403Ff02A89DCFf7ddBb07ff046F99"
+  }
+ ],
+ "deployBlock": 37,
+ "programs": {
+  "verifier": "93901b9fed854f957dbfd1d745cc81f8ba2b48caec7de55acf1b50447676cd48",
+  "hybrid-registry": "16c51152b0f70b753da5f0ffd0ff8f5af19f7d1fe9c2d11b292409525586c5e1",
+  "hybrid": "b846232f79de9f2cc0447679a1d307f70aea52de3b878df3a17f26de3b1e75ef",
+  "hybrid-router": "1c087b46a6bc60dab101e4d7ec3465845eb459e0f9b86c167c035e0837eb1394",
+  "hybrid-pay": "6c05ccb27ca84d8e684c3026671d9ab16998b3d55d61df8f45de80f1791488f4"
+ },
+ "deployTx": {
+  "verifier": {
+   "hash": "0xcc7867295fb807b37fc3aefa3262f5cb96bb6d8483699d1633532bb3436a5efd",
+   "block": 37,
+   "gas": "2453740188",
+   "l2": 3340188
+  },
+  "registry": {
+   "hash": "0xf3bfb9913290d33158a2c704d3c83db0eefc685cac236312b163424ea6f6c909",
+   "block": 39,
+   "gas": "1017714586",
+   "l2": 1554586
+  },
+  "pool-50000": {
+   "hash": "0x3c73a4c91a9d98c698ae1dc064c6ec1afae72547e71869ed5e1809354c8fc0e2",
+   "block": 41,
+   "gas": "3838462299",
+   "l2": 5342299
+  },
+  "pool-10000": {
+   "hash": "0xd2666a68c24880b680aeb981d9743f544bbdaf02cee902c097bd6905b3e93235",
+   "block": 43,
+   "gas": "3838462299",
+   "l2": 5342299
+  },
+  "pool-5000": {
+   "hash": "0x091efb419bcbf62086aa0e1f71c40737b2e1279667f75e13b48b81a343d4f7c5",
+   "block": 44,
+   "gas": "3838462299",
+   "l2": 5342299
+  },
+  "pool-1000": {
+   "hash": "0x66dd471bfa42b874e9f761e507a9bedf48a6fee6e9ebf97129fc84c4da03617a",
+   "block": 45,
+   "gas": "3838302283",
+   "l2": 5342283
+  },
+  "pool-500": {
+   "hash": "0x08227ef4a5f61979b0c9f93d40329facb4cf6df3159b70ddd0ace9f8bd034a7e",
+   "block": 46,
+   "gas": "3838302283",
+   "l2": 5342283
+  },
+  "pool-100": {
+   "hash": "0xe5b195f7cbfa1f034d04b998c0ea589b2cf908d9ed6291c8f3e3590f0eebec6a",
+   "block": 48,
+   "gas": "3838302283",
+   "l2": 5342283
+  },
+  "pool-50": {
+   "hash": "0x6e4d115601712781cf9d626b9b88af28af0a423da2d2d7a2b6814a2712b38b90",
+   "block": 49,
+   "gas": "3838302283",
+   "l2": 5342283
+  },
+  "pool-10": {
+   "hash": "0x9e6e9313e3cca15479c319b7fda1e5d9297fb6c1f5dd3d85686c4d95e22bc6a9",
+   "block": 50,
+   "gas": "3838142267",
+   "l2": 5342267
+  },
+  "pool-5": {
+   "hash": "0x86a3fd6eed070c8470cc42e97d53adb5885a94c7436bb1c4ff4d853018358721",
+   "block": 51,
+   "gas": "3838142267",
+   "l2": 5342267
+  },
+  "pool-1": {
+   "hash": "0x9cf24e7b8c197227cb680ea70661982f2fdec6b303d93961882c48fdf79ded6a",
+   "block": 52,
+   "gas": "3838142267",
+   "l2": 5342267
+  },
+  "router": {
+   "hash": "0xcca63013fa510bb73bd66ebabf2e54f14c4d9e01c44794c54856b9dd828f55b6",
+   "block": 53,
+   "gas": "1411086834",
+   "l2": 2126834
+  },
+  "pay": {
+   "hash": "0x84a23a42eb55ae0e51692bf2d4bd394558e5e4122bb274f5b4ab0e1d13ffad43",
+   "block": 55,
+   "gas": "1375518874",
+   "l2": 2078874
+  },
+  "mover": {
+   "hash": "0xa96e3f67ae34dc847b77b41cc66dcfc4999293fc452bbb0fa82b510ad092c1e6",
+   "block": 57,
+   "gas": "386542467",
+   "l2": 942467
+  },
+  "first": {
+   "hash": "0xb321566172c3ffa8a1b1350aa567fd4bbafce601fd245dcfba69ed2d345c317b",
+   "block": 58,
+   "l2": 24159163
+  }
+ }
+}

@@ -1,0 +1,8 @@
+time="2027-01-03T04:32:43Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-03T04:32:43Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+relayer-v9-1  | 10:25:58 waiting: no key yet: ./v9-cmd.sh relayer-init, then restart the service
+relayer-v9-1  | 10:25:58 listening
+relayer-v9-1  | 10:27:56 listening
+relayer-v9-1  | 10:27:56 ready: 0x03ce6D618370be1D1f30Dc1c1b0D317F69f6103d
+relayer-v9-1  | 04:32:42 listening
+relayer-v9-1  | 04:32:42 ready: 0x03ce6D618370be1D1f30Dc1c1b0D317F69f6103d
