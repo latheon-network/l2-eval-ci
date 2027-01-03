@@ -1,0 +1,23 @@
+time="2027-01-03T04:22:00Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-03T04:22:00Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+relayer-v9-1  | 10:17:42 waiting: no key yet: ./v9-cmd.sh relayer-init, then restart the service
+relayer-v9-1  | 10:17:42 listening
+relayer-v9-1  | 10:18:23 listening
+relayer-v9-1  | 10:18:23 ready: 0x3f7Bec4bdf6C65b3e66Dd5013f2E13034735Fc42
+relayer-v9-1  | 10:18:34 paid 0xfe412e52c3a0c1dd5fd6a2fcbd527affe54f66d6d67ab8ec70d0e94d1430ac32
+relayer-v9-1  | 10:18:39 paid 0xe5f56d1d645cda24b524add70fc67b0bb893cbab06d7a3a442e75e59d3db08ec
+relayer-v9-1  | 10:18:41 paid 0x59d8272111de5d28dd68f49e81e16e792be31f9061c5c54703bccdfa0a161f4b
+relayer-v9-1  | 10:18:42 withdrawn 0x65dd6508f53327e93f2c7b60bbb95d030382011b8da6c847e83b971a0f86bedd
+relayer-v9-1  | 10:18:46 withdrawn 0x11a589f5e31ff41013f657fdd0215717ece30e0ee0b7574c72d6c9ba139f240e
+relayer-v9-1  | 10:18:49 moved 0xce32b48b9b1079a964255d0f9ca46c8a478316d0d4ea5176e2160c051b37c7ba
+relayer-v9-1  | 10:18:52 moved 0xa376ddf6e25b3968998a53927e36c74337844f4684f3cee33c6697255594ef54
+relayer-v9-1  | 10:19:24 defend batch 2 of pool 6: 0xe2b0b54b4cdc450449e828415b6a2dfbc6ca400c0472c571662213673a4a416d
+relayer-v9-1  | 10:19:24 done: defend
+relayer-v9-1  | 04:21:50 listening
+relayer-v9-1  | 04:21:50 ready: 0x3f7Bec4bdf6C65b3e66Dd5013f2E13034735Fc42
+relayer-v9-1  | 04:21:50 finalize batch 1 of pool 0: 0x4065d9843772481b41165700108279ba65086f6f9299c7df9e56bd01856f453a
+relayer-v9-1  | 04:21:51 finalize batch 1 of pool 5: 0x42b840da4073594e5f8fcd9d6449876a73ac78cfec7ed4642d1c7d201a238f0f
+relayer-v9-1  | 04:21:51 finalize batch 1 of pool 6: 0xd254521eef2b9bf24ef085c6dfab77b99891cf98922f44018505bb85be538689
+relayer-v9-1  | 04:21:51 finalize batch 2 of pool 6: 0x248ea55ed384b88dcc656306e64748f27d918917a93a4618a959cf40a4fe2c2f
+relayer-v9-1  | 04:21:51 finalize batch 1 of pool 7: 0x6c8c8bbf255e3bc94c52c5376468b8f1dea8ce674fcb8a7d3e991d2ad1f20261
+relayer-v9-1  | 04:21:51 done: finalize, finalize, finalize, finalize, finalize

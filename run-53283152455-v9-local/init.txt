@@ -1,0 +1,221 @@
+Unable to find image 'offchainlabs/nitro-node:v3.13.0-b72783f' locally
+v3.13.0-b72783f: Pulling from offchainlabs/nitro-node
+ee1b20daaee1: Pulling fs layer
+66e5425f381d: Pulling fs layer
+05c53e933003: Pulling fs layer
+ffebeb6ac7ca: Pulling fs layer
+ad99ea8c1341: Pulling fs layer
+2e25498300b8: Pulling fs layer
+cd4af77e3d46: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+c7f1313c2676: Pulling fs layer
+0104b2650a6e: Pulling fs layer
+53e8d6e378a9: Pulling fs layer
+ca5b2ed8289c: Pulling fs layer
+c1f1698ea091: Pulling fs layer
+d91bf79db9a3: Pulling fs layer
+bd083ebe1dfb: Pulling fs layer
+74cfddab8ade: Pulling fs layer
+5c5f35638757: Pulling fs layer
+330eda58ea02: Pulling fs layer
+6f81c33ace53: Pulling fs layer
+761ab1cac73c: Pulling fs layer
+bb1fe2254199: Pulling fs layer
+c41e7d7d1860: Pulling fs layer
+3c0587355fa4: Pulling fs layer
+433d4065d083: Pulling fs layer
+a5b844d72163: Pulling fs layer
+98afcff0eea9: Pulling fs layer
+15d4bf2a1bbd: Pulling fs layer
+c5a0bf1baf52: Pulling fs layer
+44a3253461f6: Pulling fs layer
+3760e5985c5b: Pulling fs layer
+c00a92d9ac4d: Pulling fs layer
+eef4f33d947d: Pulling fs layer
+330eda58ea02: Waiting
+ffebeb6ac7ca: Waiting
+6f81c33ace53: Waiting
+ad99ea8c1341: Waiting
+2e25498300b8: Waiting
+761ab1cac73c: Waiting
+bb1fe2254199: Waiting
+cd4af77e3d46: Waiting
+c41e7d7d1860: Waiting
+4f4fb700ef54: Waiting
+3c0587355fa4: Waiting
+c7f1313c2676: Waiting
+3760e5985c5b: Waiting
+c00a92d9ac4d: Waiting
+eef4f33d947d: Waiting
+0104b2650a6e: Waiting
+53e8d6e378a9: Waiting
+433d4065d083: Waiting
+ca5b2ed8289c: Waiting
+a5b844d72163: Waiting
+c1f1698ea091: Waiting
+98afcff0eea9: Waiting
+d91bf79db9a3: Waiting
+15d4bf2a1bbd: Waiting
+bd083ebe1dfb: Waiting
+74cfddab8ade: Waiting
+5c5f35638757: Waiting
+c5a0bf1baf52: Waiting
+44a3253461f6: Waiting
+66e5425f381d: Verifying Checksum
+66e5425f381d: Download complete
+ffebeb6ac7ca: Download complete
+05c53e933003: Verifying Checksum
+05c53e933003: Download complete
+ee1b20daaee1: Verifying Checksum
+ee1b20daaee1: Download complete
+2e25498300b8: Download complete
+4f4fb700ef54: Download complete
+cd4af77e3d46: Verifying Checksum
+cd4af77e3d46: Download complete
+0104b2650a6e: Verifying Checksum
+0104b2650a6e: Download complete
+ad99ea8c1341: Download complete
+ca5b2ed8289c: Download complete
+c7f1313c2676: Verifying Checksum
+c7f1313c2676: Download complete
+53e8d6e378a9: Verifying Checksum
+53e8d6e378a9: Download complete
+c1f1698ea091: Verifying Checksum
+c1f1698ea091: Download complete
+bd083ebe1dfb: Verifying Checksum
+bd083ebe1dfb: Download complete
+5c5f35638757: Verifying Checksum
+5c5f35638757: Download complete
+d91bf79db9a3: Verifying Checksum
+d91bf79db9a3: Download complete
+330eda58ea02: Download complete
+ee1b20daaee1: Pull complete
+74cfddab8ade: Verifying Checksum
+74cfddab8ade: Download complete
+761ab1cac73c: Verifying Checksum
+761ab1cac73c: Download complete
+6f81c33ace53: Verifying Checksum
+6f81c33ace53: Download complete
+bb1fe2254199: Verifying Checksum
+bb1fe2254199: Download complete
+c41e7d7d1860: Verifying Checksum
+c41e7d7d1860: Download complete
+3c0587355fa4: Verifying Checksum
+3c0587355fa4: Download complete
+a5b844d72163: Verifying Checksum
+a5b844d72163: Download complete
+433d4065d083: Verifying Checksum
+433d4065d083: Download complete
+98afcff0eea9: Verifying Checksum
+98afcff0eea9: Download complete
+15d4bf2a1bbd: Verifying Checksum
+15d4bf2a1bbd: Download complete
+44a3253461f6: Verifying Checksum
+44a3253461f6: Download complete
+c5a0bf1baf52: Verifying Checksum
+c5a0bf1baf52: Download complete
+eef4f33d947d: Download complete
+c00a92d9ac4d: Verifying Checksum
+c00a92d9ac4d: Download complete
+3760e5985c5b: Verifying Checksum
+3760e5985c5b: Download complete
+66e5425f381d: Pull complete
+05c53e933003: Pull complete
+ffebeb6ac7ca: Pull complete
+ad99ea8c1341: Pull complete
+2e25498300b8: Pull complete
+cd4af77e3d46: Pull complete
+4f4fb700ef54: Pull complete
+c7f1313c2676: Pull complete
+0104b2650a6e: Pull complete
+53e8d6e378a9: Pull complete
+ca5b2ed8289c: Pull complete
+c1f1698ea091: Pull complete
+d91bf79db9a3: Pull complete
+bd083ebe1dfb: Pull complete
+74cfddab8ade: Pull complete
+5c5f35638757: Pull complete
+330eda58ea02: Pull complete
+6f81c33ace53: Pull complete
+761ab1cac73c: Pull complete
+bb1fe2254199: Pull complete
+c41e7d7d1860: Pull complete
+3c0587355fa4: Pull complete
+433d4065d083: Pull complete
+a5b844d72163: Pull complete
+98afcff0eea9: Pull complete
+15d4bf2a1bbd: Pull complete
+c5a0bf1baf52: Pull complete
+44a3253461f6: Pull complete
+3760e5985c5b: Pull complete
+c00a92d9ac4d: Pull complete
+eef4f33d947d: Pull complete
+Digest: sha256:5e4898631838d39156613bedaa0ed8aaff246597e113c7f12003f44a63bff608
+Status: Downloaded newer image for offchainlabs/nitro-node:v3.13.0-b72783f
+INFO [01-02|10:15:30.144] created jwt file                         filename=/home/user/.arbitrum/jwtsecret
+INFO [01-02|10:15:30.144] writing crash output to file             file=/home/user/.arbitrum/rehearsal/nitro.log.crash
+INFO [01-02|10:15:30.144] Running Arbitrum nitro node              version=v3.13.0+b72783f-20261116T155937Z
+INFO [01-02|10:15:30.144] Resources detected                       GOMAXPROCS=4
+INFO [01-02|10:15:30.144] No memory free limit configured (--node.resource-mgmt.mem-free-limit), RPC requests will not be throttled based on memory usage
+INFO [01-02|10:15:30.144] Defaulting to pebble as the backing database
+INFO [01-02|10:15:30.144] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v2
+INFO [01-02|10:15:30.145] Defaulting to pebble as the backing database
+INFO [01-02|10:15:30.145] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=16.00MiB handles=16 version=v2
+INFO [01-02|10:15:30.145] no existing l2chaindata database found, a new one will be initialized path=/home/user/.arbitrum/rehearsal/nitro/l2chaindata err="error opening database at \"/home/user/.arbitrum/rehearsal/nitro/l2chaindata\": pebble: database \"/home/user/.arbitrum/rehearsal/nitro/l2chaindata\" does not exist"
+INFO [01-02|10:15:30.145] Defaulting to pebble as the backing database
+INFO [01-02|10:15:30.145] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata cache=2.00GiB handles=512 version=v2
+INFO [01-02|10:15:30.150] Opened ancient database                  database=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain readonly=false
+INFO [01-02|10:15:30.150] Opened Era store                         datadir=/home/user/.arbitrum/rehearsal/nitro/l2chaindata/ancient/chain/era
+INFO [01-02|10:15:30.150] Defaulting to pebble as the backing database
+INFO [01-02|10:15:30.151] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/wasm cache=2.00GiB handles=512 version=v2
+WARN [01-02|10:15:30.151] Head block is not reachable
+WARN [01-02|10:15:30.152] Detected wasmer serialize version mismatch - removing old wasm entries detected=8 expected=17
+INFO [01-02|10:15:30.153] Wasm entries successfully removed.
+INFO [01-02|10:15:30.153] State scheme set by user                 scheme=hash
+INFO [01-02|10:15:30.153] Setting codehash position in rebuilding of wasm store to done
+WARN [01-02|10:15:30.153] Created fake init message as L1Reader is disabled and serialized chain config from init message is not available json="{\"chainId\":60531373273,\"homesteadBlock\":0,\"daoForkSupport\":true,\"eip150Block\":0,\"eip155Block\":0,\"eip158Block\":0,\"byzantiumBlock\":0,\"constantinopleBlock\":0,\"petersburgBlock\":0,\"istanbulBlock\":0,\"muirGlacierBlock\":0,\"berlinBlock\":0,\"londonBlock\":0,\"depositContractAddress\":\"0x0000000000000000000000000000000000000000\",\"clique\":{\"period\":0,\"epoch\":0},\"arbitrum\":{\"EnableArbOS\":true,\"AllowDebugPrecompiles\":false,\"DataAvailabilityCommittee\":false,\"InitialArbOSVersion\":51,\"InitialChainOwner\":\"0x3f1eae7d46d88f08fc2f8ed27fcb2ab183eb2d0e\",\"GenesisBlockNum\":0,\"MaxCodeSize\":24576,\"MaxInitCodeSize\":49152}}"
+INFO [01-02|10:15:30.153] Initializing                             ancients=0 genesisBlockNr=0
+INFO [01-02|10:15:30.154] addresss table import complete
+INFO [01-02|10:15:30.154] retryables import complete
+INFO [01-02|10:15:30.155] Persisted trie from memory database      nodes=94 flushnodes=0 size=10.79KiB flushsize=0.00B time="529.008µs" flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-02|10:15:30.155] Persisted trie from memory database      nodes=4  flushnodes=0 size=871.00B  flushsize=0.00B time="24.918µs"  flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-02|10:15:30.155] wrote genesis block                      number=0 hash=42d964..b1c87c
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-02|10:15:30.156] Chain ID:  60531373273 (unknown)
+INFO [01-02|10:15:30.156] Consensus: Beacon (proof-of-stake), merged from Clique (proof-of-authority)
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] Pre-Merge hard forks (block based):
+INFO [01-02|10:15:30.156]  - Homestead:                   #0       
+INFO [01-02|10:15:30.156]  - Tangerine Whistle (EIP 150): #0       
+INFO [01-02|10:15:30.156]  - Spurious Dragon/1 (EIP 155): #0       
+INFO [01-02|10:15:30.156]  - Spurious Dragon/2 (EIP 158): #0       
+INFO [01-02|10:15:30.156]  - Byzantium:                   #0       
+INFO [01-02|10:15:30.156]  - Constantinople:              #0       
+INFO [01-02|10:15:30.156]  - Petersburg:                  #0       
+INFO [01-02|10:15:30.156]  - Istanbul:                    #0       
+INFO [01-02|10:15:30.156]  - Muir Glacier:                #0       
+INFO [01-02|10:15:30.156]  - Berlin:                      #0       
+INFO [01-02|10:15:30.156]  - London:                      #0       
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] Merge configured:
+INFO [01-02|10:15:30.156]  - Total terminal difficulty:  <nil>
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] Post-Merge hard forks (timestamp based):
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] All fork specifications can be found at https://ethereum.github.io/execution-specs/src/ethereum/forks/
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] ---------------------------------------------------------------------------------------------------------------------------------------------------------
+INFO [01-02|10:15:30.156] 
+INFO [01-02|10:15:30.156] Loaded most recent local block           number=0 hash=42d964..b1c87c age=57y10mo10h
+WARN [01-02|10:15:30.157] Failed to load snapshot                  err="missing or corrupted snapshot"
+INFO [01-02|10:15:30.157] Rebuilding state snapshot
+INFO [01-02|10:15:30.157] Resuming state snapshot generation       root=534226..902e66 accounts=0 slots=0 storage=0.00B dangling=0 elapsed="593.72µs"
+INFO [01-02|10:15:30.158] Generated state snapshot                 accounts=20 slots=51 storage=5.40KiB dangling=0 elapsed=1.088ms
+INFO [01-02|10:15:30.158] Initialized transaction indexer          range="last 126230400 blocks"
+INFO [01-02|10:15:30.159] Setting rebuilding of wasm store to done
+INFO [01-02|10:15:30.159] Defaulting to pebble as the backing database
+INFO [01-02|10:15:30.159] Allocated cache and file handles         database=/home/user/.arbitrum/rehearsal/nitro/arbitrumdata cache=16.00MiB handles=16 version=v2
+INFO [01-02|10:15:30.161] Writing snapshot state to disk           root=534226..902e66
+INFO [01-02|10:15:30.161] Persisted trie from memory database      nodes=0  flushnodes=0 size=0.00B    flushsize=0.00B time="1.463µs"   flushtime=0s gcnodes=0 gcsize=0.00B gctime=0s livenodes=0 livesize=0.00B
+INFO [01-02|10:15:30.161] Blockchain stopped

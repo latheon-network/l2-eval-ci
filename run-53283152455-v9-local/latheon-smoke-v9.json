@@ -1,0 +1,84 @@
+{
+ "time": "2027-01-02T10:19:27.450Z",
+ "commit": "021358771303ccce1c1218dde7749551ced70be2",
+ "chainId": 60531373273,
+ "relayer": "0x3f7bec4bdf6c65b3e66dd5013f2e13034735fc42",
+ "steps": {
+  "the relayer serves these contracts": true,
+  "deposit of 161 (4 notes) (transaction)": {
+   "hash": "0x8f7f878ff27291bdd8d946c4b1c8133404a6acc813b404c29a41de5e7ad8b4fb",
+   "l2": 5526075,
+   "l1": 99360000,
+   "feeLTH": "0.0104886075"
+  },
+  "161 deposited, found in four notes": true,
+  "payment of 37 (transaction)": {
+   "hash": "0xfe412e52c3a0c1dd5fd6a2fcbd527affe54f66d6d67ab8ec70d0e94d1430ac32",
+   "l2": 11313584,
+   "l1": 169760000,
+   "feeLTH": "0.0181073584",
+   "ms": 2408
+  },
+  "the shop sees 37, the buyer has 124": true,
+  "the same order cannot be paid again": true,
+  "the buyer proves the payment to one checker": true,
+  "refund of 17 (transaction)": {
+   "hash": "0xe5f56d1d645cda24b524add70fc67b0bb893cbab06d7a3a442e75e59d3db08ec",
+   "l2": 8388890,
+   "l1": 141760000,
+   "feeLTH": "0.015014889"
+  },
+  "17 came back": true,
+  "withdrawal of 50 through the relayer (transaction)": {
+   "hash": "0x65dd6508f53327e93f2c7b60bbb95d030382011b8da6c847e83b971a0f86bedd",
+   "l2": 326365,
+   "l1": 49920000,
+   "feeLTH": "0.0050246365"
+  },
+  "50 at an address that never had a coin": true,
+  "withdrawal without the relayer (transaction)": {
+   "hash": "0xc648538631c8f530c516e49cd6e360bb58bb22ae140fcd231fcda0669129a21d",
+   "l2": 2483331,
+   "l1": 9584000000,
+   "feeLTH": "0.9586483331"
+  },
+  "50 without any relayer": true,
+  "withdrawal of 50000 through the relayer (transaction)": {
+   "hash": "0x11a589f5e31ff41013f657fdd0215717ece30e0ee0b7574c72d6c9ba139f240e",
+   "l2": 360576,
+   "l1": 50240000,
+   "feeLTH": "0.0050600576"
+  },
+  "50,000 in one note at a new address, to the last unit": true,
+  "and back to the deployer, 1 LTH left for the fee": true,
+  "16 moved from V8.1 (transaction)": {
+   "hash": "0xce32b48b9b1079a964255d0f9ca46c8a478316d0d4ea5176e2160c051b37c7ba",
+   "l2": 5033005,
+   "l1": 245760000,
+   "feeLTH": "0.0250793005"
+  },
+  "16 moved from V8.1, the old key is empty": true,
+  "11 moved from V8 (transaction)": {
+   "hash": "0xa376ddf6e25b3968998a53927e36c74337844f4684f3cee33c6697255594ef54",
+   "l2": 3521645,
+   "l1": 177920000,
+   "feeLTH": "0.0181441645"
+  },
+  "11 moved from V8, the old key is empty": true,
+  "a payment of the relayer that can still be challenged": true,
+  "a challenge with a bond of 1 LTH (transaction)": {
+   "hash": "0x692e1c35a039699bde06d3ea3642459ea8c2fae05afec3da161f7a080af36d84",
+   "l2": 175117,
+   "l1": 52000000,
+   "feeLTH": "0.0052175117"
+  },
+  "the relayer defended it by itself with the whole proof": true,
+  "the defence (transaction)": {
+   "hash": "0xe2b0b54b4cdc450449e828415b6a2dfbc6ca400c0472c571662213673a4a416d",
+   "l2": 2435873,
+   "l1": 9578720000,
+   "feeLTH": "0.9581155873"
+  },
+  "no contract keeps a coin": true
+ }
+}
