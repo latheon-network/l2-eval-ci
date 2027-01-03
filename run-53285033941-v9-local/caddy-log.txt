@@ -1,0 +1,40 @@
+caddy-1  | {"level":"warn","ts":1798886139.4442663,"msg":"Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies","adapter":"caddyfile","file":"/etc/caddy/Caddyfile","line":5}
+caddy-1  | {"level":"info","ts":1798886139.4450798,"logger":"admin","msg":"admin endpoint started","address":"localhost:2019","enforce_origin":false,"origins":["//[::1]:2019","//127.0.0.1:2019","//localhost:2019"]}
+caddy-1  | {"level":"info","ts":1798886139.4452925,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x31f7d7012300"}
+caddy-1  | {"level":"info","ts":1798886139.4491146,"logger":"http.auto_https","msg":"server is listening only on the HTTPS port but has no TLS connection policies; adding one to enable TLS","server_name":"srv0","https_port":443}
+caddy-1  | {"level":"info","ts":1798886139.4491885,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+caddy-1  | {"level":"info","ts":1798886139.4497886,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4502616,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4505203,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4508204,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4515233,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4518988,"logger":"http.handlers.rate_limit","msg":"rate limit metrics enabled"}
+caddy-1  | {"level":"info","ts":1798886139.4554348,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+caddy-1  | {"level":"info","ts":1798886139.4565449,"logger":"tls","msg":"finished cleaning storage units"}
+caddy-1  | {"level":"warn","ts":1798886139.4678295,"logger":"pki.ca.local","msg":"installing root certificate (you might be prompted for password)","path":"storage:pki/authorities/local/root.crt"}
+caddy-1  | {"level":"info","ts":1798886139.4681578,"msg":"warning: \"certutil\" is not available, install \"certutil\" with \"apt install libnss3-tools\" or \"yum install nss-tools\" and try again"}
+caddy-1  | {"level":"info","ts":1798886139.4681683,"msg":"define JAVA_HOME environment variable to use the Java trust"}
+caddy-1  | {"level":"info","ts":1798886139.501128,"msg":"certificate installed properly in linux trusts"}
+caddy-1  | {"level":"info","ts":1798886139.501317,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+caddy-1  | {"level":"info","ts":1798886139.5014257,"msg":"failed to sufficiently increase receive buffer size (was: 1024 kiB, wanted: 7168 kiB, got: 2048 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+caddy-1  | {"level":"info","ts":1798886139.501523,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+caddy-1  | {"level":"warn","ts":1798886139.501602,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+caddy-1  | {"level":"warn","ts":1798886139.501743,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+caddy-1  | {"level":"info","ts":1798886139.5017893,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+caddy-1  | {"level":"info","ts":1798886139.5018167,"logger":"http","msg":"enabling automatic TLS certificate management","domains":["explorer.localhost","rpc.localhost"]}
+caddy-1  | {"level":"info","ts":1798886139.5023372,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+caddy-1  | {"level":"info","ts":1798886139.502354,"msg":"serving initial configuration"}
+caddy-1  | {"level":"info","ts":1798886139.503715,"logger":"tls.obtain","msg":"acquiring lock","identifier":"rpc.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5048304,"logger":"tls.obtain","msg":"acquiring lock","identifier":"explorer.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5049517,"logger":"tls.obtain","msg":"lock acquired","identifier":"rpc.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5051851,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"rpc.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5054975,"logger":"tls.obtain","msg":"lock acquired","identifier":"explorer.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.505565,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"explorer.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5080335,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"rpc.localhost","issuer":"local"}
+caddy-1  | {"level":"info","ts":1798886139.508054,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"explorer.localhost","issuer":"local"}
+caddy-1  | {"level":"info","ts":1798886139.5080953,"logger":"tls.obtain","msg":"releasing lock","identifier":"rpc.localhost"}
+caddy-1  | {"level":"info","ts":1798886139.5081062,"logger":"tls.obtain","msg":"releasing lock","identifier":"explorer.localhost"}
+caddy-1  | {"level":"error","ts":1798886139.6946757,"logger":"http.log.error","msg":"dial tcp 172.18.0.3:8091: connect: connection refused","request":{"remote_ip":"172.18.0.1","remote_port":"51356","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"explorer.localhost","uri":"/relay9/api/status","headers":{"Accept":["*/*"],"User-Agent":["curl/8.5.0"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"explorer.localhost","ech":false}},"duration":0.001557952,"status":502,"err_id":"5gf894rn7","err_trace":"reverseproxy.statusError (reverseproxy.go:1695)"}
+caddy-1  | {"level":"error","ts":1798886141.7107909,"logger":"http.log.error","msg":"dial tcp 172.18.0.3:8091: connect: connection refused","request":{"remote_ip":"172.18.0.1","remote_port":"51370","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"explorer.localhost","uri":"/relay9/api/status","headers":{"User-Agent":["curl/8.5.0"],"Accept":["*/*"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"explorer.localhost","ech":false}},"duration":0.00090624,"status":502,"err_id":"eyyikhsyi","err_trace":"reverseproxy.statusError (reverseproxy.go:1695)"}
+caddy-1  | {"level":"error","ts":1798886180.0215898,"logger":"http.log.error","msg":"dial tcp 172.18.0.3:8091: connect: connection refused","request":{"remote_ip":"172.18.0.1","remote_port":"60240","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"explorer.localhost","uri":"/relay9/api/status","headers":{"User-Agent":["curl/8.5.0"],"Accept":["*/*"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"explorer.localhost","ech":false}},"duration":0.000899065,"status":502,"err_id":"i2uztq9z5","err_trace":"reverseproxy.statusError (reverseproxy.go:1695)"}
+caddy-1  | {"level":"error","ts":1798886182.0392833,"logger":"http.log.error","msg":"dial tcp 172.18.0.3:8091: connect: connection refused","request":{"remote_ip":"172.18.0.1","remote_port":"60242","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"explorer.localhost","uri":"/relay9/api/status","headers":{"User-Agent":["curl/8.5.0"],"Accept":["*/*"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"explorer.localhost","ech":false}},"duration":0.000909485,"status":502,"err_id":"v948cvp35","err_trace":"reverseproxy.statusError (reverseproxy.go:1695)"}

@@ -1,0 +1,34 @@
+time="2027-01-03T04:40:28Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+time="2027-01-03T04:40:28Z" level=warning msg="The \"CHAIN_ID\" variable is not set. Defaulting to a blank string."
+relayer-v9-1  | 10:35:42 waiting: no key yet: ./v9-cmd.sh relayer-init, then restart the service
+relayer-v9-1  | 10:35:42 listening
+relayer-v9-1  | 10:36:22 listening
+relayer-v9-1  | 10:36:22 ready: 0x2F99e51Dc9978c93e36f8B71c23E3742CB0cc17F
+relayer-v9-1  | 10:36:34 paid 0xf32896428c201cf344e3c1c7542ff18bfadd569b21c5e3d9b9e552c8def7d521
+relayer-v9-1  | 10:36:39 paid 0xddbd65debd03147fb592c6b785ea808282647f543d405b95520aeac7b48ec18c
+relayer-v9-1  | 10:36:41 paid 0x7fd7ffa85c0ec2193207c32d92b425223ea2eb0ba16dd26f2ac996b728b0782e
+relayer-v9-1  | 10:36:43 withdrawn 0xd7096f8bf6b2a46538a776a16b28cdc48c5256618538a66c01ecbc5f3e6494b3
+relayer-v9-1  | 10:36:48 withdrawn 0xe9976f5d8793b690285ba84653b9e9b20b28da2b6a5d3112d6be96f9ce8a72e8
+relayer-v9-1  | 10:36:52 moved 0x3863d301077b5b2df61978559c403ed4dc82718037496f3287832a58c9c1ba87
+relayer-v9-1  | 10:36:55 moved 0x74d27367a8e0e55fadd1dae0082bc9b834c1b82820a41e382edc1d4c10995be1
+relayer-v9-1  | 10:37:22 defend batch 2 of pool 6: 0xaa10a96690d9b357f442076baa366d5cd4fd51a866d1db42fcce3355b38b9fd0
+relayer-v9-1  | 10:37:22 done: defend
+relayer-v9-1  | 10:37:54 test wallet 1 of 45
+relayer-v9-1  | 10:37:54 test wallet 2 of 45
+relayer-v9-1  | 10:37:54 test wallet 3 of 45
+relayer-v9-1  | 10:37:58 paid 0x7b1c4cd4db0c87f77b6f5c18e2eff89bb35686b35682830b2740f3e702ac5eac
+relayer-v9-1  | 10:38:00 paid 0x50ec8e29f51b1e21f5b07446f5da58939717410bc1a5fd7fcefbf93399a7141c
+relayer-v9-1  | 10:38:03 paid 0xa8527c538aa7b3c79e95b1105107106f5dd95cd0ca7a4d06167791eb6fe2290c
+relayer-v9-1  | 10:38:06 paid 0x76fb05bdc78f16666ce32d5fa0a089754d5cd6f75b5a6864e3b8726e776044c9
+relayer-v9-1  | 04:40:19 listening
+relayer-v9-1  | 04:40:19 ready: 0x2F99e51Dc9978c93e36f8B71c23E3742CB0cc17F
+relayer-v9-1  | 04:40:19 finalize batch 1 of pool 0: 0xaceceef8e08ab220c542d00e9f58a206c5f9317cd1b2a0c812c10acce39f335a
+relayer-v9-1  | 04:40:19 finalize batch 1 of pool 3: 0x5a0f613bf37ba541181dce9694b922ba59e8f439e63f934ee108f289d3f5288d
+relayer-v9-1  | 04:40:20 finalize batch 2 of pool 3: 0x1cefefe691b668f89a8e4312a9c42f55439ba1e89f5c9c837ca923de97f52453
+relayer-v9-1  | 04:40:20 finalize batch 3 of pool 3: 0x9871e07fdac667705a994609af6328ca358cc41c4913aaf468745749a19a3462
+relayer-v9-1  | 04:40:20 finalize batch 4 of pool 3: 0xc63068be7e14dd304432bae1a7992380d484e1611fa8490319f3a5137e09e0bc
+relayer-v9-1  | 04:40:20 finalize batch 1 of pool 5: 0xb702ea42c51f3fea4b8effdfdcde94caec6b66991474c8ffdaf197c1692ec340
+relayer-v9-1  | 04:40:21 finalize batch 1 of pool 6: 0xf676c86e4598e2aea9f46da5a7fe796be2a8370de1988d3221ba98de71c38576
+relayer-v9-1  | 04:40:21 finalize batch 2 of pool 6: 0x16456e2cae8a5efe9fce4545e465f7df877a60cb7a34e01cb0d090bf01509d9e
+relayer-v9-1  | 04:40:21 finalize batch 1 of pool 7: 0xe3ab1313d5b569c767e1a2673e43c900d35fed8f2bdf68b839035c9abdf87386
+relayer-v9-1  | 04:40:21 done: finalize, finalize, finalize, finalize, finalize, finalize, finalize, finalize, finalize
